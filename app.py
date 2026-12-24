@@ -1,6 +1,7 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import discovery
 import json,webbrowser,threading,sys,pathlib
-from engine import CHAINS,Network,split
+from engine import CHAINS,Network,split,fetch
 ROOT=pathlib.Path(__file__).parent
 HOST='127.0.0.1:8765'
 class Handler(BaseHTTPRequestHandler):
@@ -16,16 +17,21 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Host')!=HOST or self.path not in ('/','/ui.js'):return self.send({},404)
         self.send((ROOT/('index.html' if self.path=='/' else 'ui.js')).read_bytes(),200,'text/html' if self.path=='/' else 'text/javascript')
     def do_POST(self):
-        if self.path!='/scan' or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
+        if self.path not in ('/scan','/related') or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<4096:raise ValueError()
             d=json.loads(self.rfile.read(n));i=int(d['id'])
-            if i not in CHAINS:raise ValueError()
+            if i not in CHAINS or (self.path=='/related' and i!=2741):raise ValueError()
             a,=split(d['wallet'],1)
             extra=split(d.get('extra',''),15);stakes=split(d.get('stakes',''),5)
         except Exception:return self.send({'error':'Invalid address or network'},400)
-        try:result=Network(i).scan(a,extra,stakes,d.get('myriad') is True)
+        try:
+            network=Network(i)
+            if self.path=='/related':
+                result=discovery.related(network,a,fetch)
+            else:
+                result=network.scan(a,extra,stakes,d.get('myriad') is True)
         except Exception as e:return self.send({'error':'Network check failed · '+str(e)[:130]},502)
         self.send(result)
 if __name__=='__main__':

@@ -14,6 +14,7 @@ import json
 import re
 import urllib.parse
 import urllib.request
+from transport import tls
 
 RPC = os.getenv("RPC_2741","https://api.mainnet.abs.xyz")
 EXPLORER = "https://block-explorer-api.mainnet.abs.xyz/api"
@@ -27,7 +28,7 @@ decimal.getcontext().prec = 90
 def request(url, payload=None):
     req = urllib.request.Request(url, data=None if payload is None else json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "User-Agent": "HippieRecoveryKit/0.2"})
-    with urllib.request.urlopen(req, timeout=25) as response:
+    with urllib.request.urlopen(req, timeout=25, context=tls()) as response:
         return json.load(response)
 
 def rpc(method, params):

@@ -2,26 +2,42 @@
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 import os,json,urllib.request,re,time
-import abstract
+import abstract, discovery
+from pathlib import Path
+
+# Selected reserves from bgd-labs/aave-address-book, src/AaveV3{Network}.sol
+AAVE = json.loads(Path(__file__).with_name('aave.json').read_text())
+from transport import tls
+from threading import Lock
 from abstract import word,words,units,ADDRESS
 CHAINS={
+100:('Gnosis','gnosis-rpc.publicnode.com','gnosis.blockscout.com','gnosisscan.io'),
+43114:('Avalanche C-Chain','avalanche-c-chain-rpc.publicnode.com','avalanche.blockscout.com','snowtrace.io'),
 56:('BNB Chain','bsc-rpc.publicnode.com','bsc.blockscout.com','bscscan.com'),
 137:('Polygon','polygon-bor-rpc.publicnode.com','polygon.blockscout.com','polygonscan.com'),
 59144:('Linea','rpc.linea.build','explorer.linea.build','lineascan.build'),
 1:('Ethereum','ethereum-rpc.publicnode.com','eth.blockscout.com','etherscan.io'),
 324:('zkSync Era','mainnet.era.zksync.io','block-explorer-api.mainnet.zksync.io','explorer.zksync.io'),
 2741:('Abstract','api.mainnet.abs.xyz','block-explorer-api.mainnet.abs.xyz','explorer.mainnet.abs.xyz'),
-10:('Optimism','mainnet.optimism.io','optimism.blockscout.com','optimistic.etherscan.io'),
+10:('Optimism','optimism-rpc.publicnode.com','optimism.blockscout.com','optimistic.etherscan.io'),
 8453:('Base','base-rpc.publicnode.com','base.blockscout.com','basescan.org'),
 42161:('Arbitrum','arbitrum-one-rpc.publicnode.com','arbitrum.blockscout.com','arbiscan.io')}
+BACKUPS = {
+    1: 'eth.drpc.org', 10: 'mainnet.optimism.io', 56: 'bsc-dataseed.bnbchain.org',
+    100: 'rpc.gnosischain.com', 137: 'polygon.drpc.org', 324: 'zksync.drpc.org',
+    8453: 'mainnet.base.org', 42161: 'arb1.arbitrum.io/rpc',
+    43114: 'api.avax.network/ext/bc/C/rpc', 59144: 'linea.drpc.org',
+    2741: 'abstract.drpc.org',
+}
 ROUTES={
 1:('5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f','7a250d5630b4cf539739df2c5dacb4c659f2488d'),
 10:('0c3c1c532f1e39edf36be9fe0be1410313e074bf','4a7b5da61326a6379179b40d00f57e5bbdc962c2'),
 8453:('8909dc15e40173ff4699343b6eb8132c65e18ec6','4752ba5dbc23f44d87826276bf6fd6b1c372ad24'),
 42161:('f1d7cc64fb4452f05c498126312ebe29f30fbcf9','4752ba5dbc23f44d87826276bf6fd6b1c372ad24'),
 324:('0700fb51560cfc8f896b2c812499d17c5b0bf6a7','be7d1fd1f6748bbdefc4fbacafbb11c6fc506d1d')}
+STAKELAND='0xc059a531b4234d05e9ef4ac51028f7e6156e2cce'
 VAULT='0xa3931d71877c0e7a3148cb7eb4463524fec27fbd'
-SEEDS={1:['0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc',VAULT],
+SEEDS={1:[STAKELAND,'0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc',VAULT],
 324:['0xd0ce094412898760c2a5e37abec39b0e785b45ae'],
 2741:[abstract.USDC_E,'0x9ebe3a824ca958e4b3da772d2065518f009cba62']}
 V3={i:'0xc36442b4a4522e871399cd717abdd847ab11fe88' for i in [1,10,42161]}
@@ -29,7 +45,7 @@ V3[8453]='0x03a520b32c04bf3beef7beb72e919cf822ed34f1'
 def fetch(url,payload=None):
     req=urllib.request.Request(url,None if payload is None else json.dumps(payload).encode(),
         {'Content-Type':'application/json','User-Agent':'HippieKit/1.0'})
-    with urllib.request.urlopen(req,timeout=14) as r:return json.loads(r.read(6000000))
+    with urllib.request.urlopen(req,timeout=8,context=tls()) as r:return json.loads(r.read(6000000))
 def addr(n):
     if not 0<n<2**160:raise ValueError('Invalid contract address')
     return '0x'+format(n,'040x')
@@ -46,15 +62,68 @@ class Network:
     def __init__(self,i):
         self.i=i
         self.name,self.host,self.index,self.explorer=CHAINS[i]
-        self.url=os.getenv('RPC_'+str(i),'https://'+self.host)
-        if int(self.rpc('eth_chainId',[]),16)!=i:raise ValueError('Wrong chain ID')
-        self.block=self.rpc('eth_blockNumber',[])
-        self.num=int(self.block,16)
-    def rpc(self,m,p):
-        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs'):raise ValueError('Read only')
-        r=fetch(self.url,dict(id=1,jsonrpc='2.0',method=m,params=p))
-        if 'error'in r:raise RuntimeError(str(r['error'].get('message','RPC error'))[:130])
-        return r['result']
+        override = os.getenv('RPC_'+str(i))
+        self.urls = [override] if override else ['https://'+self.host, 'https://'+BACKUPS[i]]
+        self.lock = Lock()
+        self.current = 0
+        self.verified = False
+        self.block = self.rpc('eth_blockNumber', [])
+        self.num = int(self.block, 16)
+
+    def request(self, url, method, params):
+        r = fetch(url, dict(id=1, jsonrpc='2.0', method=method, params=params))
+        if not isinstance(r, dict) or r.get('id') != 1:
+            raise ValueError('Malformed RPC response')
+        if 'error' in r:
+            msg = str(r['error'].get('message', 'RPC error'))[:130]
+            if 'revert' in msg.lower() or r['error'].get('code') == 3:
+                raise RuntimeError('Contract reverted')
+            raise ValueError('Provider rejected '+method)
+        result = r.get('result')
+        if method == 'eth_getLogs':
+            if not isinstance(result, list):
+                raise ValueError('Malformed log response')
+        elif not isinstance(result, str) or not re.fullmatch('0x[0-9a-fA-F]*', result):
+            raise ValueError('Malformed RPC result')
+        elif method != 'eth_call' and result == '0x':
+            raise ValueError('Missing RPC quantity')
+        return result
+
+    def rpc(self, m, p):
+        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs'):
+            raise ValueError('Read only')
+        # A failed log range should not disable an otherwise healthy endpoint.
+        tried = set()
+        while True:
+            with self.lock:
+                idx = self.current
+                if idx in tried:
+                    idx = next(j for j in range(len(self.urls)) if j not in tried)
+                verified = idx == self.current and self.verified
+            tried.add(idx)
+            url = self.urls[idx]
+            try:
+                if not verified:
+                    if int(self.request(url,'eth_chainId',[]),16) != self.i:
+                        raise ValueError('Wrong chain ID')
+                    with self.lock:
+                        if idx == self.current:
+                            self.verified = True
+                return self.request(url,m,p)
+            except RuntimeError:
+                raise
+            except Exception as exc:
+                if len(tried) == len(self.urls):
+                    if 'CERTIFICATE_VERIFY_FAILED' in str(exc):
+                        raise ConnectionError('TLS certificate check failed. Install certifi with python3 -m pip install -U certifi and restart.') from exc
+                    reason = str(exc) if isinstance(exc, ValueError) else 'HTTP '+str(getattr(exc,'code','unavailable'))
+                    raise ConnectionError(f'{m} failed ({reason}). Retry or set RPC_{self.i}.') from exc
+                if m != 'eth_getLogs':
+                    with self.lock:
+                        if idx == self.current:
+                            self.current = 1 - idx
+                            self.verified = False
+
     def call(self,c,d,a=None):
         tx={'to':c,'data':'0x'+d}
         if a:tx['from']=a
@@ -75,6 +144,7 @@ class Network:
         except Exception:pass
         return short(c)
     def discover(self,a,notes):
+        out=[]
         try:
             url='https://'+self.index
             if self.i in (324,2741):
@@ -82,7 +152,7 @@ class Network:
                 if r.get('status')!='1':raise RuntimeError('Index unavailable')
                 if len(r['result'])>=100:notes.append('Index capped at 100 tokens')
                 return [x['TokenAddress'] for x in r['result'] if x.get('TokenDivisor') not in ('',None) and x['TokenAddress'].lower()!=abstract.NATIVE]
-            out=[];q={'type':'ERC-20'}
+            q={'type':'ERC-20'}
             for _ in range(3):
                 r=fetch(url+'/api/v2/addresses/'+a+'/tokens?'+urlencode(q))
                 for x in r['items']:
@@ -92,14 +162,97 @@ class Network:
             notes.append('Index capped at 3 pages')
             return out
         except Exception:
-            notes.append('Token index unavailable. Checking registry, manual contracts and recent inbound transfers.')
-            try:
-                logs=self.rpc('eth_getLogs',[dict(fromBlock=hex(max(0,self.num-999)),toBlock=self.block,
-                  topics=['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',None,'0x'+aw(a)])])
-                return [x['address'] for x in logs if len(x['topics'])==3]
-            except Exception:
-                notes.append('Recent logs unavailable')
-                return []
+            if self.i not in (324,2741):
+                try:
+                    items = fetch(url+'/api/v2/addresses/'+a+'/token-balances')
+                    if not isinstance(items,list):
+                        raise ValueError()
+                    for item in items:
+                        t = item['token']
+                        if t.get('type') == 'ERC-20':
+                            out.append(t.get('address_hash') or t.get('address'))
+                    if out:
+                        notes.append('Primary index incomplete. Used the alternate balance list.')
+                        return out
+                except Exception:
+                    pass
+            notes.append('Token index incomplete. Checking known contracts and recent transfers.')
+            for size in (1000,100):
+                try:
+                    logs=self.rpc('eth_getLogs',[dict(fromBlock=hex(max(0,self.num-size+1)),toBlock=self.block,
+                      topics=['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',None,'0x'+aw(a)])])
+                    out.extend(x['address'] for x in logs if len(x['topics'])==3)
+                    notes.append(f'Transfer search limited to {size} blocks.')
+                    return out
+                except Exception:
+                    continue
+            notes.append('Recent logs unavailable.')
+            return out
+
+    def history(self,a,notes):
+        # Historical interactions are candidates, never proof of a deposit.
+        out={}
+        try:
+            if self.i in (324,2741):
+                for page in range(1,4):
+                    r=fetch('https://'+self.index+'/api?'+urlencode(dict(module='account',action='txlist',address=a,page=page,offset=100,sort='desc')))
+                    items=r.get('result')
+                    if not isinstance(items,list):raise ValueError('History unavailable')
+                    for x in items:
+                        c=x.get('to','')
+                        if x.get('from','').lower()==a.lower() and x.get('isError')=='0' and x.get('input','') not in ('','0x') and ADDRESS.fullmatch(c):
+                            out[c.lower()]=dict(contract=c.lower(),label='Historical interaction')
+                    if len(items)<100:break
+                else:notes.append('History limited to 300 transactions.')
+            else:
+                q={}
+                for _ in range(3):
+                    r=fetch('https://'+self.index+'/api/v2/addresses/'+a+'/transactions?'+urlencode(q))
+                    for x in r['items']:
+                        dest=x.get('to') or {};src=x.get('from') or {};c=dest.get('hash','')
+                        if src.get('hash','').lower()==a.lower() and dest.get('is_contract') and x.get('status')=='ok' and ADDRESS.fullmatch(c):
+                            out[c.lower()]=dict(contract=c.lower(),label=dest.get('name') or 'Historical interaction')
+                    q=r.get('next_page_params')
+                    if not q:break
+                else:notes.append('History limited to 3 pages.')
+        except Exception:
+            notes.append('Primary transaction history incomplete or unavailable.')
+            if self.i==1:
+                try:
+                    for tx in discovery.pages(self,a,'txlist',fetch,notes):
+                        c=discovery.address(tx.get('to'))
+                        if (c and discovery.address(tx.get('from'))==a and
+                            str(tx.get('isError'))=='0' and tx.get('input') not in ('','0x',None)):
+                            out.setdefault(c,dict(contract=c,label='Historical interaction'))
+                except Exception:
+                    notes.append('Ethereum fallback history incomplete.')
+        return list(out.values())
+
+    def aave(self,c,a,b,market):
+        token = market['tokens'][c]
+        pool = market['pool']
+        asset = token['asset']
+        row = dict(kind='Lending', protocol='Aave V3', contract=c, pool=pool,
+                   title=token['symbol'], amount=units(b,token['decimals']), tokens=[asset],
+                   status='Supply balance', guide='Open Aave, select this network and check Your supplies. Check debt and available liquidity before withdrawing.')
+        try:
+            if addr(self.value(c,'b16a19de')) != asset:
+                raise ValueError('Underlying asset mismatch')
+            account = self.call(pool,'bf92857c'+aw(a))
+            if len(account)!=6:
+                raise ValueError('Unexpected account data')
+            if account[1]:
+                row.update(status='Debt outstanding', guide='Check your health factor in Aave. Removing collateral can cause liquidation. Full withdrawal simulation skipped.')
+                return row
+            data = '69328dec'+aw(asset)+word(b)+aw(a)
+            if one(self.call(pool,data,a)) != b:
+                raise ValueError('Unexpected withdrawal amount')
+            row.update(status='Withdraw simulation passed',
+                       draft=dict(chainId=self.i,to=pool,data='0x'+data,value='0x0',recipient=a))
+        except Exception as exc:
+            row.update(status='Withdrawal unconfirmed',reason=str(exc)[:120])
+        return row
+
     def pair(self,c,a,b,t0,t1):
         if t0==t1:raise ValueError('Invalid pair')
         supply=self.value(c,'18160ddd')
@@ -136,6 +289,11 @@ class Network:
     def inspect(self,c,a):
         b=self.value(c,'70a08231'+aw(a))
         if not b:return
+        if self.i == 1 and c == STAKELAND:
+            return dict(raw=str(b),kind='StakeLand',protocol='StakeLand',contract=c,title='Staked MEME (sMEME)',amount=self.amount(c,b)+' MEME',status='Deposit balance verified',guide='Open the official StakeLand dashboard and choose Unstake. No withdrawal simulation performed.')
+        market = AAVE.get(str(self.i))
+        if market and c in market['tokens']:
+            return self.aave(c,a,b,market)
         def probe(sig):
             try:return addr(self.value(c,sig))
             except Exception as e:
@@ -147,6 +305,8 @@ class Network:
         if asset:
             n=min(b,self.value(c,'d905777e'+aw(a)))
             row=dict(kind='ERC-4626',contract=c,title=self.symbol(c)+' → '+self.symbol(asset),tokens=[asset],shares_raw=str(b),redeemable_shares_raw=str(n),status='No redeemable shares',guide='Check vault limits and pending withdrawal periods. Verify the vault issuer separately.',amount='0')
+            if self.i == 1 and c == VAULT:
+                row['protocol'] = 'Sky · sUSDS'
             if n:
                 preview=self.value(c,'4cdad506'+word(n))
                 row.update(amount=self.amount(asset,preview),status='Preview only')
@@ -187,21 +347,44 @@ class Network:
         return row
     def scan(self,a,extra,stakes,myriad=True):
         notes=[];rows=[]
-        out=dict(currency={56:'BNB',137:'POL'}.get(self.i,'ETH'),chain=self.name,id=self.i,block=self.num,wallet=a,explorer='https://'+self.explorer+'/address/',notes=notes,rows=rows)
+        out=dict(currency={56:'BNB',137:'POL',100:'xDAI',43114:'AVAX'}.get(self.i,'ETH'),chain=self.name,id=self.i,block=self.num,wallet=a,explorer='https://'+self.explorer+'/address/',notes=notes,rows=rows)
         try:out['eth']=units(int(self.rpc('eth_getBalance',[a,self.block]),16))
         except Exception:notes.append('Native balance unavailable')
-        found=self.discover(a,notes)
-        cs=list(dict.fromkeys(x.lower() for x in extra+SEEDS.get(self.i,[])+found if isinstance(x,str) and ADDRESS.fullmatch(x)))
-        if len(cs)>40:notes.append('First 40 contracts checked. Add more individually.')
-        out['contracts']=len(cs[:40])
+        with ThreadPoolExecutor(4) as sources:
+            index=sources.submit(self.discover,a,notes)
+            past=sources.submit(self.history,a,notes)
+            transfers=sources.submit(discovery.transfers,self,a,fetch,notes)
+            found=index.result()
+            history=past.result()
+            tokens,out['nfts']=transfers.result()
+            found.extend(tokens)
+        if self.i==1:
+            out['stake']='unavailable'
+
+        out['history']=history
+        nft_contracts={x['contract'] for x in out['nfts']}
+        found += [x['contract'] for x in history if x['contract'] not in (a,abstract.NATIVE,V3.get(self.i)) and x['contract'] not in nft_contracts]
+        known = list(AAVE.get(str(self.i),{}).get('tokens',{}))
+        cs=list(dict.fromkeys(x.lower() for x in extra+SEEDS.get(self.i,[])+known+found if isinstance(x,str) and ADDRESS.fullmatch(x)))
+        if len(cs)>100:notes.append('First 100 contracts checked. Add more individually.')
+        out['contracts']=len(cs[:100])
+        out['checked']=0
         with ThreadPoolExecutor(5) as pool:
-            jobs={pool.submit(self.inspect,c,a):c for c in cs[:40]}
+            jobs={pool.submit(self.inspect,c,a):c for c in cs[:100]}
             for c in stakes:jobs[pool.submit(self.staking,c,a)]=c
             if self.i in V3:jobs[pool.submit(self.v3,a,notes)]='V3'
             if self.i==2741 and myriad:jobs[pool.submit(abstract.scan_myriad,a,self.block)]='Myriad'
             for job,c in jobs.items():
                 try:
                     v=job.result()
+                    if c in cs:out['checked']+=1
+                    if c==STAKELAND and self.i==1:
+                        out['stake']='found' if v else 'empty'
+                        if v:
+                            try:
+                                v['usd']=discovery.stake_quote(int(v['raw']),fetch)
+                            except Exception:
+                                v['usd']=None
                     if c=='Myriad':
                         out['myriad']=v
                         for src in v['errors']:notes.append('Myriad incomplete · '+src)
@@ -213,5 +396,8 @@ class Network:
                     elif isinstance(v,list):rows.extend(v)
                     elif v:rows.append(v)
                 except Exception as e:notes.append(c+' · '+str(e)[:100])
+        if self.current:
+            out['backup']=True
+        notes[:]=list(dict.fromkeys(notes))
         rows.sort(key=lambda r:r['kind']=='Token')
         return out

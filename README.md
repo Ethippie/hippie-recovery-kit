@@ -6,7 +6,7 @@ Find forgotten on-chain positions and investigate ways to recover funds from pro
 
 ## Quick start
 
-Requires Python 3.10+ and an internet connection. No additional packages or API keys.
+Requires Python 3.10+ and an internet connection. No API keys required. If Python cannot verify HTTPS certificates, run `python3 -m pip install -U certifi` and restart. The app loads installed certifi automatically unless SSL_CERT_FILE is set.
 
 1. Download the source from **Code → Download ZIP** and extract it.
 2. Open a terminal in the extracted folder.
@@ -21,9 +21,10 @@ Paste public wallet addresses, choose your networks, and scan. Expand results to
 
 | Capability | Current support |
 | --- | --- |
-| Chains | Ethereum, Abstract, zkSync Era, Base, Arbitrum, Optimism, Linea, Polygon, BNB Chain |
+| Chains | Ethereum, Abstract, zkSync Era, Base, Arbitrum, Optimism, Linea, Polygon, BNB Chain, Gnosis, Avalanche C-Chain |
 | Wallets | Up to 100 public EVM addresses per queue |
 | Asset discovery | Native balances and token index queries, with limited fallback |
+| Aave V3 | 39 selected aTokens on Ethereum, Optimism, Arbitrum, Polygon, Base, Gnosis and Avalanche. Checks underlying asset and account debt before simulating a withdrawal to the same address. |
 | V2 liquidity | Reserve-share estimate; simulation for configured routers with sufficient existing allowance |
 | ERC-4626 vaults | maxRedeem, previewRedeem and redeem simulation |
 | Uniswap V3 | Enumerable position NFT ownership checks on selected chains |
@@ -31,6 +32,10 @@ Paste public wallet addresses, choose your networks, and scan. Expand results to
 | Myriad on Abstract | Supported USDC.e market claims and trace-based payout verification |
 
 The app does not sign, broadcast, or approve any transaction. Supported successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.
+
+The selected aToken addresses, underlying assets and decimals in `aave.json` come from [Aave Address Book](https://github.com/bgd-labs/aave-address-book/tree/main/src). A supply balance is not a withdrawal guarantee. See [Aave withdrawals](https://aave.com/help/supplying/withdraw-tokens). Other supported protocols are described above. Unknown token balances may include unrecognized receipt tokens.
+
+Choose a language before scanning. Changing language reloads the page and clears results. The Russian UI is at http://127.0.0.1:8765/#ru. The main scan retries an alternate RPC after provider errors and checks chain IDs. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
 
 ## Safety and privacy
 
@@ -54,3 +59,11 @@ Contributions are welcome, especially independently verified protocol adapters, 
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+### Portfolio discovery
+
+Ethereum and Abstract are selected by default. You can also enter just the portal address. The scanner checks Abstract delegation and up to 20 native transfer counterparties against the AGW registry. Up to three candidates per input are scanned separately. A transfer does not prove ownership. Never use a candidate as proof of withdrawal rights.
+
+The StakeLand check reads [sMEME](https://www.stakeland.com/about) directly and estimates value from a DefiLlama MEME quote no older than an hour. Rewards and unstake simulation are excluded. NFT transfer candidates are checked by ownerOf or ERC-1155 balance when identified. An NFT can also represent a V3 position. Off-chain points and unsupported protocols may be missing.
+
+Main interaction history covers up to three pages. Token transfer discovery and Routescan fallback on Ethereum cover up to five pages per feed. RPCs and explorers see public addresses. DefiLlama receives only the MEME token identifier. AGW constants follow @abstract-foundation/agw-client 1.12.3.

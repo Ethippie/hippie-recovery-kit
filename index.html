@@ -1,14 +1,26 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hippie · DeFi Recovery Kit</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f28;font:15px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:0 5% 60px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ced5ca}b.logo{font:bold 26px Georgia;letter-spacing:-1px}small,.tag{font:12px/1.5 monospace;letter-spacing:.04em}.tag{background:#e2efd6;border-radius:20px;padding:6px 12px}h1{font:normal clamp(40px,6vw,68px)/1.04 Georgia;letter-spacing:-.05em;margin:40px 0 12px}p{color:#51665d;margin:8px 0 16px}form,article{background:#fffefa;border:1px solid #d5dacd;border-radius:20px;padding:clamp(16px,3vw,30px);margin:22px 0;overflow-wrap:anywhere}textarea{display:block;width:100%;margin:8px 0 18px;font:14px/1.6 monospace;resize:vertical;border-radius:10px;border:1px solid #bec9bd;background:#f9faf5;color:inherit;padding:12px}textarea:focus{outline:2px solid #769e61}button,summary,label{cursor:pointer}button{border:none;background:#203d32;color:white;padding:13px 22px;font:600 15px system-ui;border-radius:12px}button:hover{background:#305d49}button:disabled{opacity:.55}button.alt{background:transparent;color:#365542;padding:6px;text-decoration:underline}#nets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}#nets label{border:1px solid #d5dacd;border-radius:30px;padding:7px 12px}input{accent-color:#234634}#nets label:has(:checked){background:#daf4b0;border-color:#accd7f}details{border-top:1px solid #e4e6dc;padding:14px 0}summary{font-weight:550}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f3f5ef;padding:12px}a{color:#245844}progress{width:100%;accent-color:#44744a}.warn{color:#98480d}h2{font-size:20px;margin:0}footer{font-size:13px;color:#51665d}#status{margin-top:14px}form p{font-size:13px}article summary span{display:block;font:13px monospace;color:#546958;margin:6px 0}article p{font-size:14px}
+
+h1{font-size:clamp(36px,5vw,56px);margin-top:28px}
+h3{font-size:16px;margin:20px 0 8px}
+.balance,.notice{padding:14px 16px;border-radius:12px;background:#f2f5ee;margin:14px 0}
+.notice{background:#fff3df;color:#814216}
+.balance strong{display:block;font:normal 24px Georgia;margin-top:3px}
+.action{display:inline-block;background:#214936;color:white;text-decoration:none;padding:9px 14px;border-radius:10px;margin:4px 0}
+#lang{padding:6px 12px;font-size:13px}
+article details details{padding:10px 0 0;margin-top:12px;font-size:13px}
+article details details summary{color:#51665d}
+#status{overflow-wrap:anywhere}
+@media(max-width:520px){main{padding:0 12px 30px}#nets{gap:5px}#nets label{font-size:13px;padding:7px}article,form{padding:15px}#run{width:100%}}
 </style>
-<main><header><b class="logo">☮ Hippie</b><small>LOCAL EDITION &nbsp; / &nbsp; 01</small></header>
-<h1>DeFi Recovery Kit</h1><p>Find forgotten positions and check how to exit them, even when a protocol’s site is gone.</p>
-<form><label for="wallets"><b>Public wallet addresses</b></label><textarea id="wallets" required rows="3" placeholder="0x…  ·  One address per line, up to 100" autocomplete="off" spellcheck="false"></textarea>
-<div class="line"><b>Networks</b><button type="button" class="alt" id="all">Select all</button></div><div id="nets"></div>
+<main><header><b class="logo">☮ Hippie</b><button id="lang" type="button">Русский</button></header>
+<h1>DeFi Recovery Kit</h1><p>Find DeFi deposits and check exit options. No wallet connection or signing.</p>
+<form><label for="wallets"><b>Public wallet addresses</b></label><textarea id="wallets" rows="2" placeholder="0x…  ·  One address per line, up to 100" autocomplete="off" spellcheck="false"></textarea>
+<label for="agw"><b id="agwlabel">Abstract Global Wallet (optional)</b></label><textarea id="agw" rows="1" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea><p id="agwhint">Abstract checks registered wallets found through transfers and delegation. Add your portal address if known.</p><div class="line"><b id="chains">Networks</b><button type="button" class="alt" id="all">Select all</button></div><div id="nets"></div>
 <details><summary>Check specific contracts</summary><p>These addresses are checked on each selected network. Use one network for a targeted scan.</p><label>Tokens, vaults or V2 pairs · up to 15<textarea id="extra" rows="2"></textarea></label><label>StakingRewards contracts · up to 5<textarea id="stakes" rows="2"></textarea></label><label><input id="myriad" type="checkbox" checked> Include Myriad markets on Abstract</label></details>
-<p>Only paste public addresses. RPC providers, explorers and enabled protocol APIs can see your queries. No wallet connection or signatures.</p>
+<p>Never paste a seed phrase or private key. RPC providers, explorers and enabled protocol APIs can see your queries. No wallet connection or signatures.</p>
 <div class="line"><button id="run">Scan wallets →</button><button type="button" id="stop" hidden>Stop</button><span class="tag">READ ONLY</span></div></form>
-<div class="line"><b id="status" role="status"></b><button hidden id="save">Export JSON ↓</button></div><progress hidden></progress><section></section>
+<div class="line"><b id="status" role="status"></b><button hidden id="save">Export JSON ↓</button></div><progress hidden></progress><aside></aside><section></section>
 <footer>Coverage is partial. An empty scan cannot rule out other funds. A successful simulation does not guarantee a safe transaction or payout. Always verify contracts, recipients and expected balance changes.</footer></main>
 <script src="/ui.js"></script></html>
