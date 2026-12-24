@@ -5,177 +5,676 @@
       "0x4d5f47fa6a74757f35c14fd3a6ef8e3c9bc514e8": {
         "symbol": "WETH",
         "asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
-        "decimals": 18
-      },
-      "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c": {
-        "symbol": "USDC",
-        "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-        "decimals": 6
-      },
-      "0x23878914efe38d27c4d67ab83ed1b93a74d4086a": {
-        "symbol": "USDT",
-        "asset": "0xdac17f958d2ee523a2206206994597c13d831ec7",
-        "decimals": 6
-      },
-      "0x018008bfb33d285247a21d44e50697654f754e63": {
-        "symbol": "DAI",
-        "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
-        "decimals": 18
-      },
-      "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8": {
-        "symbol": "WBTC",
-        "asset": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
-        "decimals": 8
+        "decimals": 18,
+        "debt": "0xea51d7853eefb32b6ee06b1c12e6dcca88be0ffe"
       },
       "0x0b925ed163218f6662a35e0f0371ac234f9e9371": {
         "symbol": "wstETH",
         "asset": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0xc96113eed8cab59cd8a66813bcb0ceb29f06d2e4"
+      },
+      "0x5ee5bf7ae06d1be5997a1a72006fe6c607ec6de8": {
+        "symbol": "WBTC",
+        "asset": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "decimals": 8,
+        "debt": "0x40aabef1aa8f0eec637e0e7d92fbffb2f26a8b7b"
+      },
+      "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c": {
+        "symbol": "USDC",
+        "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "decimals": 6,
+        "debt": "0x72e95b8931767c79ba4eee721354d6e99a61d004"
+      },
+      "0x018008bfb33d285247a21d44e50697654f754e63": {
+        "symbol": "DAI",
+        "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+        "decimals": 18,
+        "debt": "0xcf8d0c70c850859266f5c338b38f9d663181c314"
+      },
+      "0x5e8c8a7243651db1384c0ddfdbe39761e8e7e51a": {
+        "symbol": "LINK",
+        "asset": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "decimals": 18,
+        "debt": "0x4228f8895c7dda20227f6a5c6751b8ebf19a6ba8"
+      },
+      "0xa700b4eb416be35b2911fd5dee80678ff64ff6c9": {
+        "symbol": "AAVE",
+        "asset": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "decimals": 18,
+        "debt": "0xbae535520abd9f8c85e58929e0006a2c8b372f74"
+      },
+      "0x977b6fc5de62598b08c85ac8cf2b745874e8b78c": {
+        "symbol": "cbETH",
+        "asset": "0xbe9895146f7af43049ca1c1ae358b0541ea49704",
+        "decimals": 18,
+        "debt": "0x0c91bca95b5fe69164ce583a2ec9429a569798ed"
+      },
+      "0x23878914efe38d27c4d67ab83ed1b93a74d4086a": {
+        "symbol": "USDT",
+        "asset": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "decimals": 6,
+        "debt": "0x6df1c1e379bc5a00a7b4c6e67a203333772f45a8"
+      },
+      "0xcc9ee9483f662091a1de4795249e24ac0ac2630f": {
+        "symbol": "rETH",
+        "asset": "0xae78736cd615f374d3085123a210448e74fc6393",
+        "decimals": 18,
+        "debt": "0xae8593dd575fe29a9745056aa91c4b746eee62c8"
+      },
+      "0x3fe6a295459fae07df8a0cecc36f37160fe86aa9": {
+        "symbol": "LUSD",
+        "asset": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+        "decimals": 18,
+        "debt": "0x33652e48e4b74d18520f11bfe58edd2ed2cec5a2"
+      },
+      "0x7b95ec873268a6bfc6427e7a28e396db9d0ebc65": {
+        "symbol": "CRV",
+        "asset": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+        "decimals": 18,
+        "debt": "0x1b7d3f4b3c032a5ae656e30eea4e8e1ba376068f"
+      },
+      "0x8a458a9dc9048e005d22849f470891b840296619": {
+        "symbol": "MKR",
+        "asset": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+        "decimals": 18,
+        "debt": "0x6efc73e54e41b27d2134ff9f98f15550f30df9b1"
+      },
+      "0xc7b4c17861357b8abb91f25581e7263e08dcb59c": {
+        "symbol": "SNX",
+        "asset": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+        "decimals": 18,
+        "debt": "0x8d0de040e8aad872ec3c33a3776de9152d3c34ca"
+      },
+      "0x2516e7b3f76294e03c42aa4c5b5b4dce9c436fb8": {
+        "symbol": "BAL",
+        "asset": "0xba100000625a3754423978a60c9317c58a424e3d",
+        "decimals": 18,
+        "debt": "0x3d3efceb4ff0966d34d9545d3a2fa2dcdbf451f2"
+      },
+      "0xf6d2224916ddfbbab6e6bd0d1b7034f4ae0cab18": {
+        "symbol": "UNI",
+        "asset": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "decimals": 18,
+        "debt": "0xf64178ebd2e2719f2b1233bcb5ef6db4bcc4d09a"
+      },
+      "0x9a44fd41566876a39655f74971a3a6ea0a17a454": {
+        "symbol": "LDO",
+        "asset": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+        "decimals": 18,
+        "debt": "0xc30808705c01289a3d306ca9cab081ba9114ec82"
+      },
+      "0x545bd6c032efdde65a377a6719def2796c8e0f2e": {
+        "symbol": "ENS",
+        "asset": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+        "decimals": 18,
+        "debt": "0xd180d7fdd4092f07428efe801e17bc03576b3192"
+      },
+      "0x71aef7b30728b9bb371578f36c5a1f1502a5723e": {
+        "symbol": "ONE_INCH",
+        "asset": "0x111111111117dc0aa78b770fa6a738034120c302",
+        "decimals": 18,
+        "debt": "0xa38fca8c6bf9bda52e76eb78f08caa3be7c5a970"
+      },
+      "0xd4e245848d6e1220dbe62e155d89fa327e43cb06": {
+        "symbol": "FRAX",
+        "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+        "decimals": 18,
+        "debt": "0x88b8358f5bc87c2d7e116cca5b65a9eeb2c5ea3f"
+      },
+      "0x00907f9921424583e7ffbfedf84f92b7b2be4977": {
+        "symbol": "GHO",
+        "asset": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+        "decimals": 18,
+        "debt": "0x786dbff3f1292ae8f92ea68cf93c30b34b1ed04b"
+      },
+      "0xb76cf92076adbf1d9c39294fa8e7a67579fde357": {
+        "symbol": "RPL",
+        "asset": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+        "decimals": 18,
+        "debt": "0x8988eca19d502fd8b9ccd03fa3bd20a6f599bc2a"
+      },
+      "0x4c612e3b15b96ff9a6faed838f8d07d479a8dd4c": {
+        "symbol": "sDAI",
+        "asset": "0x83f20f44975d03b1b09e64809b757c47f942beea",
+        "decimals": 18,
+        "debt": "0x8db9d35e117d8b93c6ca9b644b25bad5d9908141"
+      },
+      "0x1ba9843bd4327c6c77011406de5fa8749f7e3479": {
+        "symbol": "STG",
+        "asset": "0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6",
+        "decimals": 18,
+        "debt": "0x655568bdd6168325ec7e58bf39b21a856f906dc2"
+      },
+      "0x5b502e3796385e1e9755d7043b9c945c3accec9c": {
+        "symbol": "KNC",
+        "asset": "0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202",
+        "decimals": 18,
+        "debt": "0x253127ffc04981cea8932f406710661c2f2c3fd2"
+      },
+      "0x82f9c5ad306bba1ad0de49bb5fa6f01bf61085ef": {
+        "symbol": "FXS",
+        "asset": "0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0",
+        "decimals": 18,
+        "debt": "0x68e9f0ad4e6f8f5db70f6923d4d6d5b225b83b16"
+      },
+      "0xb82fa9f31612989525992fcfbb09ab22eff5c85a": {
+        "symbol": "crvUSD",
+        "asset": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+        "decimals": 18,
+        "debt": "0x028f7886f3e937f8479efad64f31b3fe1119857a"
+      },
+      "0x0c0d01abf3e6adfca0989ebba9d6e85dd58eab1e": {
+        "symbol": "PYUSD",
+        "asset": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+        "decimals": 6,
+        "debt": "0x57b67e4de077085fd0af2174e9c14871be664546"
+      },
+      "0xbdfa7b7893081b35fb54027489e2bc7a38275129": {
+        "symbol": "weETH",
+        "asset": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+        "decimals": 18,
+        "debt": "0x77ad9bf13a52517ad698d65913e8d381300c8bf3"
+      },
+      "0x927709711794f3de5ddbf1d176bee2d55ba13c21": {
+        "symbol": "osETH",
+        "asset": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+        "decimals": 18,
+        "debt": "0x8838eeff2af391863e1bb8b1df563f86743a8470"
+      },
+      "0x4f5923fc5fd4a93352581b38b7cd26943012decf": {
+        "symbol": "USDe",
+        "asset": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+        "decimals": 18,
+        "debt": "0x015396e1f286289ae23a762088e863b3ec465145"
+      },
+      "0x1c0e06a0b1a4c160c17545ff2a951bfca57c0002": {
+        "symbol": "ETHx",
+        "asset": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+        "decimals": 18,
+        "debt": "0x08a8dc81aea67f84745623ac6c72cda3967aab8b"
+      },
+      "0x4579a27af00a62c0eb156349f31b345c08386419": {
+        "symbol": "sUSDe",
+        "asset": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+        "decimals": 18,
+        "debt": "0xeffde9bfa8ec77c14c364055a200746d6e12bed6"
+      },
+      "0x10ac93971cdb1f5c778144084242374473c350da": {
+        "symbol": "tBTC",
+        "asset": "0x18084fba666a33d37592fa2633fd49a74dd93a88",
+        "decimals": 18,
+        "debt": "0xac50890a80a2731eb1ea2e9b4f29569ceb06d960"
+      },
+      "0x5c647ce0ae10658ec44fa4e11a51c96e94efd1dd": {
+        "symbol": "cbBTC",
+        "asset": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "decimals": 8,
+        "debt": "0xeb284a70557efe3591b9e6d9d720040e02c54a4d"
+      },
+      "0x32a6268f9ba3642dda7892add74f1d34469a4259": {
+        "symbol": "USDS",
+        "asset": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+        "decimals": 18,
+        "debt": "0x490e0e6255bf65b43e2e02f7acb783c5e04572ff"
+      },
+      "0x2d62109243b87c4ba3ee7ba1d91b0dd0a074d7b1": {
+        "symbol": "rsETH",
+        "asset": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+        "decimals": 18,
+        "debt": "0x6de3e52a1b7294a34e271a508082b1ff4a37e30e"
+      },
+      "0x65906988adee75306021c417a1a3458040239602": {
+        "symbol": "LBTC",
+        "asset": "0x8236a87084f8b84306f72007f36f2618a5634494",
+        "decimals": 8,
+        "debt": "0x68aeb290c7727d899b47c56d1c96aeac475cd0dd"
+      },
+      "0x5fefd7069a7d91d01f269dade14526ccf3487810": {
+        "symbol": "eBTC",
+        "asset": "0x657e8c867d8b37dcc18fa4caead9c45eb088c642",
+        "decimals": 8,
+        "debt": "0x47ed0509e64615c0d5c6d39af1b38d02bc9fe58f"
+      },
+      "0xfa82580c16a31d0c1bc632a36f82e83efef3eec0": {
+        "symbol": "RLUSD",
+        "asset": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+        "decimals": 18,
+        "debt": "0xbdfe7ad7976d5d7e0965ea83a81ca1bcff7e84a9"
+      },
+      "0x4b0821e768ed9039a70ed1e80e15e76a5be5df5f": {
+        "symbol": "PT_eUSDE_29MAY2025",
+        "asset": "0x50d2c7992b802eef16c04feadab310f31866a545",
+        "decimals": 18,
+        "debt": "0x3c20fbfd32243dd9899301c84bce17413eee0a0c"
+      },
+      "0xde6ef6cb4abd3a473ffc2942eef5d84536f8e864": {
+        "symbol": "PT_sUSDE_31JUL2025",
+        "asset": "0x3b3fb9c57858ef816833dc91565efcd85d96f634",
+        "decimals": 18,
+        "debt": "0x8c6feaf5d58ba1a6541f9c4af685f62bfcbac3b1"
+      },
+      "0xec4ef66d4fceeba34abb4de69db391bc5476ccc8": {
+        "symbol": "USDtb",
+        "asset": "0xc139190f447e929f090edeb554d95abb8b18ac1c",
+        "decimals": 18,
+        "debt": "0xea85a065f87fe28aa8fbf0d6c7dec472b106252c"
+      },
+      "0x312ffc57778cefa11989733e6e08143e7e229c1c": {
+        "symbol": "PT_USDe_31JUL2025",
+        "asset": "0x917459337caac939d41d7493b3999f571d20d667",
+        "decimals": 18,
+        "debt": "0xd90da2df915b87fe1621a7f2201fbf4ff2cca031"
+      },
+      "0x2edff5af94334fbd7c38ae318edf1c40e072b73b": {
+        "symbol": "PT_eUSDE_14AUG2025",
+        "asset": "0x14bdc3a3ae09f5518b923b69489cbcafb238e617",
+        "decimals": 18,
+        "debt": "0x22517fe16ded08e52e7ea3423a2ea4995b1f1731"
+      },
+      "0x5f9190496e0dfc831c3bd307978de4a245e2f5cd": {
+        "symbol": "eUSDe",
+        "asset": "0x90d2af7d622ca3141efa4d8f1f24d86e5974cc8f",
+        "decimals": 18,
+        "debt": "0x48351fcc9536da440ae9471220f6dc921b0eb703"
+      },
+      "0xcca43cef272c30415866914351fdfc3e881bb7c2": {
+        "symbol": "FBTC",
+        "asset": "0xc96de26018a54d51c097160568752c4e3bd6c364",
+        "decimals": 8,
+        "debt": "0x4a35fd7f93324cc48bc12190d3f37493437b1eff"
+      },
+      "0xaa6e91c82942aeae040303bf96c15a6dbcb82ca0": {
+        "symbol": "EURC",
+        "asset": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+        "decimals": 6,
+        "debt": "0x6c82c66622eb360fc973d3f492f9d8e9ea538b08"
+      },
+      "0x5f4a0873a3a02f7c0cb0e13a1d4362a1ad90e751": {
+        "symbol": "PT_sUSDE_25SEP2025",
+        "asset": "0x9f56094c450763769ba0ea9fe2876070c0fd5f77",
+        "decimals": 18,
+        "debt": "0xc9ad8dd111e6384128146467aaf92b81ec422848"
+      },
+      "0x38a5357ce55c81add62abc84fb32981e2626adef": {
+        "symbol": "PT_USDe_25SEP2025",
+        "asset": "0xbc6736d346a5ebc0debc997397912cd9b8fae10a",
+        "decimals": 18,
+        "debt": "0x0d8486e1cabf3c9407b3dda0cfc4d9c3101fb683"
+      },
+      "0x481a2acf3a72ffdc602a9541896ca1db87f86cf7": {
+        "symbol": "tETH",
+        "asset": "0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8",
+        "decimals": 18,
+        "debt": "0x7ec9afe70f8fd603282ebacbc9058a83623e2899"
+      },
+      "0x4e2a4d9b3df7aae73b418bd39f3af9e148e3f479": {
+        "symbol": "ezETH",
+        "asset": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+        "decimals": 18,
+        "debt": "0x730318db7b830d324fc3feddb1d212ec64bd3141"
+      },
+      "0x8a2b6f94ff3a89a03e8c02ee92b55af90c9454a2": {
+        "symbol": "XAUt",
+        "asset": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+        "decimals": 6,
+        "debt": "0xa665bb258d2a732c170dfd505924214c0b1ac74f"
+      },
+      "0x285866acb0d60105b4ed350a463361c2d9afa0e2": {
+        "symbol": "PT_sUSDE_27NOV2025",
+        "asset": "0xe6a934089bbee34f832060ce98848359883749b3",
+        "decimals": 18,
+        "debt": "0x690df181701c11c53ea33bbf303c25834b66bd14"
+      },
+      "0x38c503a438185cde29b5cf4dc1442fd6f074f1cc": {
+        "symbol": "PT_USDe_27NOV2025",
+        "asset": "0x62c6e813b9589c3631ba0cdb013acdb8544038b7",
+        "decimals": 18,
+        "debt": "0x2ce7e7b238985a8ad3863de03f200b245b0c1216"
+      },
+      "0xe728577e9a1fe7032bc309b4541f58f45443866e": {
+        "symbol": "PT_USDe_5FEB2026",
+        "asset": "0x1f84a51296691320478c98b8d77f2bbd17d34350",
+        "decimals": 18,
+        "debt": "0x9d244a99801dc05cbc04183769c17056b8a1ad53"
+      },
+      "0xbe54767735fb7acca2aa7e2d209a6f705073536d": {
+        "symbol": "PT_sUSDE_5FEB2026",
+        "asset": "0xe8483517077afa11a9b07f849cee2552f040d7b2",
+        "decimals": 18,
+        "debt": "0xa803414f84fcef00e745be7cc2a315908927f15d"
+      },
+      "0xaa0200d169ff3ba9385c12e073c5d1d30434ae7b": {
+        "symbol": "mUSD",
+        "asset": "0xaca92e438df0b2401ff60da7e4337b687a2435da",
+        "decimals": 6,
+        "debt": "0xe35e6a0d3abc28289f5d4c2d262a133df936b98d"
+      },
+      "0x24ab03a9a5bc2c49e5523e8d915a3536ac38b91d": {
+        "symbol": "syrupUSDT",
+        "asset": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d",
+        "decimals": 6,
+        "debt": "0xaef73b04654931b94920a3d7ae62032b79fb6d0c"
+      },
+      "0x7c0477d085ecb607cf8429f3ec91ae5e1e460f4f": {
+        "symbol": "USDG",
+        "asset": "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+        "decimals": 6,
+        "debt": "0x4f97b950a30321c181e974971e156e19fad184a3"
+      },
+      "0xe036478da9a7ed89b56fe39a06e1fc1a4b38d4ea": {
+        "symbol": "PT_USDe_7MAY2026",
+        "asset": "0xaebf0bb9f57e89260d57f31af34eb58657d96ce0",
+        "decimals": 18,
+        "debt": "0x04142fc546d59838852873bba5c8827601a13fc8"
+      },
+      "0x81b76ff3fed28ba0b4a5d4c76bd5c13bd0641d86": {
+        "symbol": "PT_sUSDE_7MAY2026",
+        "asset": "0x3de0ff76e8b528c092d47b9dac775931cef80f49",
+        "decimals": 18,
+        "debt": "0x762edb8d79b97487f82093f85059e42eeef61e9e"
+      },
+      "0x1241ec22c9bdf16ba1eb636f2a8de7e28a4343cf": {
+        "symbol": "PT_srUSDe_2APR2026",
+        "asset": "0x9bf45ab47747f4b4dd09b3c2c73953484b4eb375",
+        "decimals": 18,
+        "debt": "0xacd3d3facea0424984f662827b988f4581a3ce31"
+      },
+      "0xc035a7cf15375ce2706766804551791ad035e0c2": {
+        "symbol": "wstETH",
+        "asset": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+        "decimals": 18,
+        "debt": "0xe439edd2625772aa635b437c099c607b6eb7d35f",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0xfa1fdbbd71b0aa16162d76914d69cd8cb3ef92da": {
+        "symbol": "WETH",
+        "asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "decimals": 18,
+        "debt": "0x91b7d78bf92db564221f6b5aee744d1727d1dd1e",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x09aa30b182488f769a9824f15e6ce58591da4781": {
+        "symbol": "USDS",
+        "asset": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+        "decimals": 18,
+        "debt": "0x2d9fe18b6c35fe439cc15d932cc5c943bf2d901e",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x2a1fbcb52ed4d9b23dad17e1e8aed4bb0e6079b8": {
+        "symbol": "USDC",
+        "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "decimals": 6,
+        "debt": "0xed90de2d824ee766c6fd22e90b12e598f681dc9f",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x74e5664394998f13b07af42446380acef637969f": {
+        "symbol": "ezETH",
+        "asset": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+        "decimals": 18,
+        "debt": "0x08e1bba76d27841dd91fab4b3a636a0d5cf8c3e9",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0xc2015641564a5914a17cb9a92ec8d8fecfa8f2d0": {
+        "symbol": "sUSDe",
+        "asset": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+        "decimals": 18,
+        "debt": "0x2abbaab3ef4e4a899d39e7ec996b5715e76b399a",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x18efe565a5373f430e2f809b97de30335b3ad96a": {
+        "symbol": "GHO",
+        "asset": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+        "decimals": 18,
+        "debt": "0x18577f0f4a0b2ee6f4048db51c7acd8699f97db8",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x56d919e7b25aa42f3f8a4bc77b8982048f2e84b4": {
+        "symbol": "rsETH",
+        "asset": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+        "decimals": 18,
+        "debt": "0x2c2163f120cf58631368981bc16e90190bc6c644",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0xce8c60fd8390efcc3fc66a3f0bd64beb969e750e": {
+        "symbol": "tETH",
+        "asset": "0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8",
+        "decimals": 18,
+        "debt": "0xe7ea6125490ae4594ad9b44d05dff9f2a4343134",
+        "pool": "0x4e033931ad43597d96d6bcc25c280717730b58b1"
+      },
+      "0x946281a2d0dd6e650d08f74833323d66ae4c8b12": {
+        "symbol": "GHO",
+        "asset": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+        "decimals": 18,
+        "debt": "0xdec2401c9b0b2e480e627e2a712c11addbf46e3e",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0x68215b6533c47ff9f7125ac95adf00fe4a62f79e": {
+        "symbol": "USDC",
+        "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "decimals": 6,
+        "debt": "0x4139ecbe83d78ef5eff0a6eda6f894be9d590fc7",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0xe3190143eb552456f88464662f0c0c4ac67a77eb": {
+        "symbol": "RLUSD",
+        "asset": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+        "decimals": 18,
+        "debt": "0xace8a1c0ec12ae81814377491265b47f4ee5d3dd",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0x4e58a2e433a739726134c83d2f07b2562e8dfdb3": {
+        "symbol": "USTB",
+        "asset": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e",
+        "decimals": 6,
+        "debt": "0xc435b02dcbef2e9bde55e28d39f53ddbe0760a2c",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0x08b798c40b9ab931356d9ab4235f548325c4cb80": {
+        "symbol": "USCC",
+        "asset": "0x14d60e7fdc0d71d8611742720e4c50e7a974020c",
+        "decimals": 6,
+        "debt": "0xa0ec4758d806a3f41532c8e97ea0c85940182b0f",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0xc167932ac4eec2b65844ef00d31b4550250536a5": {
+        "symbol": "USYC",
+        "asset": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b",
+        "decimals": 6,
+        "debt": "0x818d560bf1e54f92d1089710f9f4b29c2e6c9248",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0x844f07ab09aa5dbdce6a9b1206ce150e1eadaccb": {
+        "symbol": "JTRSY",
+        "asset": "0x8c213ee79581ff4984583c6a801e5263418c4b86",
+        "decimals": 6,
+        "debt": "0x327f61fa4be6f578db5cc51e40da4ec4361a349c",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0xb0ec6c4482ac1ef77be239c0ac833cf37a27c876": {
+        "symbol": "JAAA",
+        "asset": "0x5a0f93d040de44e78f251b03c43be9cf317dcf64",
+        "decimals": 6,
+        "debt": "0x7bd81b1e0137fc0fa013b1de2be81180814c5deb",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0xe1cfd16b8e4b1c86bb5b7a104cfefbc7b09326dd": {
+        "symbol": "VBILL",
+        "asset": "0x2255718832bc9fd3be1caf75084f4803da14ff01",
+        "decimals": 6,
+        "debt": "0xeaf93fd541f11d2617c2915d02f7fe67bca71d4f",
+        "pool": "0xae05cd22df81871bc7cc2a04becfb516bfe332c8"
+      },
+      "0xbe1f842e7e0afd2c2322aae5d34ba899544b29db": {
+        "symbol": "weETH",
+        "asset": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+        "decimals": 18,
+        "debt": "0x16264412cb72f0d16a446f7d928dd0d822810048",
+        "pool": "0x0aa97c284e98396202b6a04024f5e2c65026f3c0"
+      },
+      "0x7380c583cde4409eff5dd3320d93a45d96b80e2e": {
+        "symbol": "USDC",
+        "asset": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "decimals": 6,
+        "debt": "0x9355032d747f1e08f8720cd01950e652ee15cdb7",
+        "pool": "0x0aa97c284e98396202b6a04024f5e2c65026f3c0"
+      },
+      "0xdf7f48892244c6106ea784609f7de10ab36f9c7e": {
+        "symbol": "PYUSD",
+        "asset": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+        "decimals": 6,
+        "debt": "0xd2cf07dee40d3d530d15b88d689f5cd97a31fc3d",
+        "pool": "0x0aa97c284e98396202b6a04024f5e2c65026f3c0"
+      },
+      "0x6914eccf50837dc61b43ee478a9bd9b439648956": {
+        "symbol": "FRAX",
+        "asset": "0x853d955acef822db058eb8505911ed77f175b99e",
+        "decimals": 18,
+        "debt": "0xfd3ada5aabdc6531c7c2ac46c00ebf870f5a0e6b",
+        "pool": "0x0aa97c284e98396202b6a04024f5e2c65026f3c0"
       }
     }
   },
   "10": {
     "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
     "tokens": {
-      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
-        "symbol": "WETH",
-        "asset": "0x4200000000000000000000000000000000000006",
-        "decimals": 18
-      },
-      "0x38d693ce1df5aadf7bc62595a37d667ad57922e5": {
-        "symbol": "USDCn",
-        "asset": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
-        "decimals": 6
-      },
-      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
-        "symbol": "USDCe",
-        "asset": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
-        "decimals": 6
-      },
-      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
-        "symbol": "USDT",
-        "asset": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
-        "decimals": 6
-      },
       "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
         "symbol": "DAI",
         "asset": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0x8619d80fb0141ba7f184cbf22fd724116d9f7ffc"
+      },
+      "0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+        "symbol": "LINK",
+        "asset": "0x350a791bfc2c21f9ed5d10980dad2e2638ffa7f6",
+        "decimals": 18,
+        "debt": "0x953a573793604af8d41f306feb8274190db4ae0e"
+      },
+      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
+        "symbol": "USDC",
+        "asset": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+        "decimals": 6,
+        "debt": "0xfccf3cabbe80101232d343252614b6a3ee81c989"
       },
       "0x078f358208685046a11c85e8ad32895ded33a249": {
         "symbol": "WBTC",
         "asset": "0x68f180fcce6836688e9084f035309e29bf0a2095",
-        "decimals": 8
+        "decimals": 8,
+        "debt": "0x92b42c66840c7ad907b4bf74879ff3ef7c529473"
+      },
+      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
+        "symbol": "WETH",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "decimals": 18,
+        "debt": "0x0c84331e39d6658cd6e6b9ba04736cc4c4734351"
+      },
+      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
+        "symbol": "USDT",
+        "asset": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+        "decimals": 6,
+        "debt": "0xfb00ac187a8eb5afae4eace434f493eb62672df7"
+      },
+      "0xf329e36c7bf6e5e86ce2150875a84ce77f477375": {
+        "symbol": "AAVE",
+        "asset": "0x76fb31fb4af56892a25e32cfc43de717950c9278",
+        "decimals": 18,
+        "debt": "0xe80761ea617f66f96274ea5e8c37f03960ecc679"
+      },
+      "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97": {
+        "symbol": "sUSD",
+        "asset": "0x8c6f28f2f1a3c87f0f938b96d27520d9751ec8d9",
+        "decimals": 18,
+        "debt": "0x4a1c3ad6ed28a636ee1751c69071f6be75deb8b8"
+      },
+      "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff": {
+        "symbol": "OP",
+        "asset": "0x4200000000000000000000000000000000000042",
+        "decimals": 18,
+        "debt": "0x77ca01483f379e58174739308945f044e1a764dc"
       },
       "0xc45a479877e1e9dfe9fcd4056c699575a1045daa": {
         "symbol": "wstETH",
         "asset": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
-        "decimals": 18
-      }
-    }
-  },
-  "137": {
-    "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
-    "tokens": {
-      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
-        "symbol": "WETH",
-        "asset": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0x34e2ed44ef7466d5f9e0b782b5c08b57475e7907"
       },
-      "0xa4d94019934d8333ef880abffbf2fdd611c762bd": {
-        "symbol": "USDCn",
-        "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
-        "decimals": 6
+      "0x8eb270e296023e9d92081fdf967ddd7878724424": {
+        "symbol": "LUSD",
+        "asset": "0xc40f949f8a4e094d1b49a23ea9241d289b7b2819",
+        "decimals": 18,
+        "debt": "0xce186f6cccb0c955445bb9d10c59cae488fea559"
       },
-      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
-        "symbol": "USDCe",
-        "asset": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
-        "decimals": 6
-      },
-      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
-        "symbol": "USDT0",
-        "asset": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
-        "decimals": 6
-      },
-      "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
-        "symbol": "DAI",
-        "asset": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
-        "decimals": 18
-      },
-      "0x078f358208685046a11c85e8ad32895ded33a249": {
-        "symbol": "WBTC",
-        "asset": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
-        "decimals": 8
-      },
-      "0xf59036caebea7dc4b86638dfa2e3c97da9fccd40": {
-        "symbol": "wstETH",
-        "asset": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
-        "decimals": 18
-      },
-      "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97": {
-        "symbol": "WPOL",
-        "asset": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
-        "decimals": 18
-      }
-    }
-  },
-  "8453": {
-    "pool": "0xa238dd80c259a72e81d7e4664a9801593f98d1c5",
-    "tokens": {
-      "0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7": {
-        "symbol": "WETH",
-        "asset": "0x4200000000000000000000000000000000000006",
-        "decimals": 18
-      },
-      "0x4e65fe4dba92790696d040ac24aa414708f5c0ab": {
-        "symbol": "USDC",
-        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-        "decimals": 6
-      },
-      "0x99cbc45ea5bb7ef3a5bc08fb1b7e56bb2442ef0d": {
-        "symbol": "wstETH",
-        "asset": "0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452",
-        "decimals": 18
-      }
-    }
-  },
-  "42161": {
-    "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
-    "tokens": {
-      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
-        "symbol": "WETH",
-        "asset": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
-        "decimals": 18
+      "0x8ffdf2de812095b1d19cb146e4c004587c0a0692": {
+        "symbol": "MAI",
+        "asset": "0xdfa46478f9e5ea86d57387849598dbfb2e964b02",
+        "decimals": 18,
+        "debt": "0xa8669021776bc142dfca87c21b4a52595bcbb40a"
       },
       "0x724dc807b04555b71ed48a6896b6f41593b8c637": {
+        "symbol": "rETH",
+        "asset": "0x9bcef72be871e61ed4fbbc7630889bee758eb81d",
+        "decimals": 18,
+        "debt": "0xf611aeb5013fd2c0511c9cd55c7dc5c1140741a6"
+      },
+      "0x38d693ce1df5aadf7bc62595a37d667ad57922e5": {
         "symbol": "USDCn",
-        "asset": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-        "decimals": 6
+        "asset": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+        "decimals": 6,
+        "debt": "0x5d557b07776d12967914379c71a1310e917c7555"
+      }
+    }
+  },
+  "56": {
+    "pool": "0x6807dc923806fe8fd134338eabca509979a7e0cb",
+    "tokens": {
+      "0x4199cc1f5ed0d796563d7ccb2e036253e2c18281": {
+        "symbol": "Cake",
+        "asset": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+        "decimals": 18,
+        "debt": "0xe20dbc7119c635b1b51462f844861258770e0699"
       },
-      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
-        "symbol": "USDCe",
-        "asset": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
-        "decimals": 6
+      "0x9b00a09492a626678e5a3009982191586c444df9": {
+        "symbol": "WBNB",
+        "asset": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+        "decimals": 18,
+        "debt": "0x0e76414d433ddfe8004d2a7505d218874875a996"
       },
-      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
+      "0x56a7ddc4e848ebf43845854205ad71d5d5f72d3d": {
+        "symbol": "BTCB",
+        "asset": "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
+        "decimals": 18,
+        "debt": "0x7b1e82f4f542fbb25d64c5523fe3e44abe4f2702"
+      },
+      "0x2e94171493fabe316b6205f1585779c887771e2f": {
+        "symbol": "ETH",
+        "asset": "0x2170ed0880ac9a755fd29b2688956bd959f933f8",
+        "decimals": 18,
+        "debt": "0x8fdea7891b4d6dbdc746309245b316af691a636c"
+      },
+      "0x00901a076785e0906d1028c7d6372d247bec7d61": {
+        "symbol": "USDC",
+        "asset": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+        "decimals": 18,
+        "debt": "0xcdbbed5606d9c5c98eeedd67933991dc17f0c68d"
+      },
+      "0xa9251ca9de909cb71783723713b21e4233fbf1b1": {
         "symbol": "USDT",
-        "asset": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
-        "decimals": 6
+        "asset": "0x55d398326f99059ff775485246999027b3197955",
+        "decimals": 18,
+        "debt": "0xf8bb2be50647447fb355e3a77b81be4db64107cd"
       },
-      "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
-        "symbol": "DAI",
-        "asset": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
-        "decimals": 18
+      "0x75bd1a659bdc62e4c313950d44a2416fab43e785": {
+        "symbol": "FDUSD",
+        "asset": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+        "decimals": 18,
+        "debt": "0xe628b8a123e6037f1542e662b9f55141a16945c8"
       },
-      "0x078f358208685046a11c85e8ad32895ded33a249": {
-        "symbol": "WBTC",
-        "asset": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
-        "decimals": 8
-      },
-      "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff": {
+      "0xbdfd4e51d3c14a232135f04988a42576efb31519": {
         "symbol": "wstETH",
-        "asset": "0x5979d7b546e38e414f7e9822514be443a4800529",
-        "decimals": 18
+        "asset": "0x26c5e01524d2e6280a48f2c50ff6de7e52e9611c",
+        "decimals": 18,
+        "debt": "0x2c391998308c56d7572a8f501d58cb56fb9fe1c5"
       }
     }
   },
@@ -185,47 +684,1108 @@
       "0xa818f1b57c201e092c4a2017a91815034326efd1": {
         "symbol": "WETH",
         "asset": "0x6a023ccd1ff6f2045c3309768ead9e68f978f6e1",
-        "decimals": 18
-      },
-      "0xc6b7aca6de8a6044e0e32d0c841a89244a10d284": {
-        "symbol": "USDC",
-        "asset": "0xddafbb505ad214d7b80b1f830fccc89b60fb7a83",
-        "decimals": 6
-      },
-      "0xc0333cb85b59a788d8c7cae5e1fd6e229a3e5a65": {
-        "symbol": "USDCe",
-        "asset": "0x2a22f9c3b484c3629090feed35f17ff8f88f76f0",
-        "decimals": 6
+        "decimals": 18,
+        "debt": "0x0c0fce05f2314540ecb095bf4d069e5e0ed90ff8"
       },
       "0x23e4e76d01b2002be436ce8d6044b0aa2f68b68a": {
         "symbol": "wstETH",
         "asset": "0x6c76971f98945ae98dd7d4dfca8711ebea946ea6",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0x9d881f67f20b49243c98f53d2b9e91e39d02ae09"
+      },
+      "0xa1fa064a85266e2ca82dee5c5ccec84df445760e": {
+        "symbol": "GNO",
+        "asset": "0x9c58bacc331c9aa871afd802db6379a98e80cedb",
+        "decimals": 18,
+        "debt": "0xbc59e99198dba71985a66e1713cc89ffec53f7fc"
+      },
+      "0xc6b7aca6de8a6044e0e32d0c841a89244a10d284": {
+        "symbol": "USDC",
+        "asset": "0xddafbb505ad214d7b80b1f830fccc89b60fb7a83",
+        "decimals": 6,
+        "debt": "0x5f6f7b0a87ca3cf3d0b431ae03ef3305180bff4d"
       },
       "0xd0dd6cef72143e22cced4867eb0d5f2328715533": {
         "symbol": "WXDAI",
         "asset": "0xe91d153e0b41518a2ce8dd3d7944fa863463a97d",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0x281963d7471ecdc3a2bd4503e24e89691cfe420d"
+      },
+      "0xedbc7449a9b594ca4e053d9737ec5dc4cbccbfb2": {
+        "symbol": "EURe",
+        "asset": "0xcb444e90d8198415266c6a2724b7900fb12fc56e",
+        "decimals": 18,
+        "debt": "0xb96404e475f337a7e98e4a541c9b71309bb66c5a"
+      },
+      "0x7a5c3860a77a8dc1b225bd46d0fb2ac1c6d191bc": {
+        "symbol": "sDAI",
+        "asset": "0xaf204776c7245bf4147c2612bf6e5972ee483701",
+        "decimals": 18,
+        "debt": "0x8fe06e1d8aff42bf6812cacf7854a2249a00bed7"
+      },
+      "0xc0333cb85b59a788d8c7cae5e1fd6e229a3e5a65": {
+        "symbol": "USDCe",
+        "asset": "0x2a22f9c3b484c3629090feed35f17ff8f88f76f0",
+        "decimals": 6,
+        "debt": "0x37b9ad6b5dc8ad977ad716e92f49e9d200e58431"
+      },
+      "0x3fdcec11b4f15c79d483aedc56f37d302837cf4d": {
+        "symbol": "GHO",
+        "asset": "0xfc421ad3c883bf9e7c4f42de845c4e4405799e73",
+        "decimals": 18,
+        "debt": "0x2766eefe0311bf7421cc30155b03d210bce30df8"
+      }
+    }
+  },
+  "137": {
+    "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+    "tokens": {
+      "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
+        "symbol": "DAI",
+        "asset": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
+        "decimals": 18,
+        "debt": "0x8619d80fb0141ba7f184cbf22fd724116d9f7ffc"
+      },
+      "0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+        "symbol": "LINK",
+        "asset": "0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
+        "decimals": 18,
+        "debt": "0x953a573793604af8d41f306feb8274190db4ae0e"
+      },
+      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
+        "symbol": "USDC",
+        "asset": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+        "decimals": 6,
+        "debt": "0xfccf3cabbe80101232d343252614b6a3ee81c989"
+      },
+      "0x078f358208685046a11c85e8ad32895ded33a249": {
+        "symbol": "WBTC",
+        "asset": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+        "decimals": 8,
+        "debt": "0x92b42c66840c7ad907b4bf74879ff3ef7c529473"
+      },
+      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
+        "symbol": "WETH",
+        "asset": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+        "decimals": 18,
+        "debt": "0x0c84331e39d6658cd6e6b9ba04736cc4c4734351"
+      },
+      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
+        "symbol": "USDT0",
+        "asset": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+        "decimals": 6,
+        "debt": "0xfb00ac187a8eb5afae4eace434f493eb62672df7"
+      },
+      "0xf329e36c7bf6e5e86ce2150875a84ce77f477375": {
+        "symbol": "AAVE",
+        "asset": "0xd6df932a45c0f255f85145f286ea0b292b21c90b",
+        "decimals": 18,
+        "debt": "0xe80761ea617f66f96274ea5e8c37f03960ecc679"
+      },
+      "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97": {
+        "symbol": "WPOL",
+        "asset": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+        "decimals": 18,
+        "debt": "0x4a1c3ad6ed28a636ee1751c69071f6be75deb8b8"
+      },
+      "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff": {
+        "symbol": "CRV",
+        "asset": "0x172370d5cd63279efa6d502dab29171933a610af",
+        "decimals": 18,
+        "debt": "0x77ca01483f379e58174739308945f044e1a764dc"
+      },
+      "0xc45a479877e1e9dfe9fcd4056c699575a1045daa": {
+        "symbol": "SUSHI",
+        "asset": "0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a",
+        "decimals": 18,
+        "debt": "0x34e2ed44ef7466d5f9e0b782b5c08b57475e7907"
+      },
+      "0x8eb270e296023e9d92081fdf967ddd7878724424": {
+        "symbol": "GHST",
+        "asset": "0x385eeac5cb85a38a9a07a70c73e0a3271cfb54a7",
+        "decimals": 18,
+        "debt": "0xce186f6cccb0c955445bb9d10c59cae488fea559"
+      },
+      "0x8ffdf2de812095b1d19cb146e4c004587c0a0692": {
+        "symbol": "BAL",
+        "asset": "0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3",
+        "decimals": 18,
+        "debt": "0xa8669021776bc142dfca87c21b4a52595bcbb40a"
+      },
+      "0x724dc807b04555b71ed48a6896b6f41593b8c637": {
+        "symbol": "DPI",
+        "asset": "0x85955046df4668e1dd369d2de9f3aeb98dd2a369",
+        "decimals": 18,
+        "debt": "0xf611aeb5013fd2c0511c9cd55c7dc5c1140741a6"
+      },
+      "0x38d693ce1df5aadf7bc62595a37d667ad57922e5": {
+        "symbol": "EURS",
+        "asset": "0xe111178a87a3bff0c8d18decba5798827539ae99",
+        "decimals": 2,
+        "debt": "0x5d557b07776d12967914379c71a1310e917c7555"
+      },
+      "0x6533afac2e7bccb20dca161449a13a32d391fb00": {
+        "symbol": "jEUR",
+        "asset": "0x4e3decbb3645551b8a19f0ea1678079fcb33fb4c",
+        "decimals": 18,
+        "debt": "0x44705f578135cc5d703b4c9c122528c73eb87145"
+      },
+      "0x8437d7c167dfb82ed4cb79cd44b7a32a1dd95c77": {
+        "symbol": "EURA",
+        "asset": "0xe0b52e49357fd4daf2c15e02058dce6bc0057db4",
+        "decimals": 18,
+        "debt": "0x3ca5fa07689f266e907439afd1fbb59c44fe12f6"
+      },
+      "0xebe517846d0f36eced99c735cbf6131e1feb775d": {
+        "symbol": "miMATIC",
+        "asset": "0xa3fa99a148fa48d14ed51d610c367c61876997f1",
+        "decimals": 18,
+        "debt": "0x18248226c16bf76c032817854e7c83a2113b4f06"
+      },
+      "0xea1132120ddcdda2f119e99fa7a27a0d036f7ac9": {
+        "symbol": "stMATIC",
+        "asset": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+        "decimals": 18,
+        "debt": "0x6b030ff3fb9956b1b69f475b77ae0d3cf2cc5afa"
+      },
+      "0x80ca0d8c38d2e2bcbab66aa1648bd1c7160500fe": {
+        "symbol": "MaticX",
+        "asset": "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+        "decimals": 18,
+        "debt": "0xb5b46f918c2923fc7f26db76e8a6a6e9c4347cf9"
+      },
+      "0xf59036caebea7dc4b86638dfa2e3c97da9fccd40": {
+        "symbol": "wstETH",
+        "asset": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
+        "decimals": 18,
+        "debt": "0x77fa66882a8854d883101fb8501bd3cad347fc32"
+      },
+      "0xa4d94019934d8333ef880abffbf2fdd611c762bd": {
+        "symbol": "USDCn",
+        "asset": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+        "decimals": 6,
+        "debt": "0xe701126012ec0290822eea17b794454d1af8b030"
+      }
+    }
+  },
+  "146": {
+    "pool": "0x5362dbb1e601abf3a4c14c22ffeda64042e5eaa3",
+    "tokens": {
+      "0xe18ab82c81e7eecff32b8a82b1b7d2d23f1ece96": {
+        "symbol": "WETH",
+        "asset": "0x50c42deacd8fc9773493ed674b675be577f2634b",
+        "decimals": 18,
+        "debt": "0x07b1adfb7d5795cf21bae8a77eceb222f2fafbce",
+        "pool": "0x5362dbb1e601abf3a4c14c22ffeda64042e5eaa3"
+      },
+      "0x578ee1ca3a8e1b54554da1bf7c583506c4cd11c6": {
+        "symbol": "USDC",
+        "asset": "0x29219dd400f2bf60e5a23d13be72b486d4038894",
+        "decimals": 6,
+        "debt": "0x2273cabad63b7d247a6b107e723c803fc49953a0",
+        "pool": "0x5362dbb1e601abf3a4c14c22ffeda64042e5eaa3"
+      },
+      "0x6c5e14a212c1c3e4baf6f871ac9b1a969918c131": {
+        "symbol": "wS",
+        "asset": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+        "decimals": 18,
+        "debt": "0xf6089b790fbf8f4812a79a31cfabeb00b06ba7bd",
+        "pool": "0x5362dbb1e601abf3a4c14c22ffeda64042e5eaa3"
+      },
+      "0xeaa74d7f42267eb907092af4bc700f667eed0b8b": {
+        "symbol": "stS",
+        "asset": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+        "decimals": 18,
+        "debt": "0x333cfdcb6457c409e4f0c88f3806252bee5fe425",
+        "pool": "0x5362dbb1e601abf3a4c14c22ffeda64042e5eaa3"
+      }
+    }
+  },
+  "324": {
+    "pool": "0x78e30497a3c7527d953c6b1e3541b021a98ac43c",
+    "tokens": {
+      "0xe977f9b2a5ccf0457870a67231f23be4daecfbdb": {
+        "symbol": "USDC",
+        "asset": "0x1d17cbcf0d6d143135ae902365d2e5e2a16538d4",
+        "decimals": 6,
+        "debt": "0x0049250d15a8550c5a14baa5af5b662a93a525b9"
+      },
+      "0xc48574bc5358c967d9447e7df70230fdb469e4e7": {
+        "symbol": "USDT",
+        "asset": "0x493257fd37edb34451f62edf8d2a0c418852ba4c",
+        "decimals": 6,
+        "debt": "0x8992db58077fe8c7b80c1b3a738eae8a7bddba34"
+      },
+      "0xb7b93bcf82519bb757fd18b23a389245dbd8ca64": {
+        "symbol": "WETH",
+        "asset": "0x5aea5775959fbc2557cc8789bc1bf90a239d9a91",
+        "decimals": 18,
+        "debt": "0x98dc737ea0e9bcb254c3f98510a71c5e11f74238"
+      },
+      "0xd4e607633f3d984633e946aea4eb71f92564c1c9": {
+        "symbol": "wstETH",
+        "asset": "0x703b52f2b28febcb60e1372858af5b18849fe867",
+        "decimals": 18,
+        "debt": "0x6ad279f6523f6421fd5b0324a97d8f62eecd80c8"
+      },
+      "0xd6cd2c0fc55936498726cacc497832052a9b2d1b": {
+        "symbol": "ZK",
+        "asset": "0x5a7d6b2f92c77fad6ccabd7ee0624e64907eaf3e",
+        "decimals": 18,
+        "debt": "0x6450fd7f877b5bb726f7bc6bf0e6ffabd48d72ad"
+      },
+      "0xe818a67ee5c0531afaa31aa6e20bcac36227a641": {
+        "symbol": "weETH",
+        "asset": "0xc1fa6e2e8667d9be0ca938a54c7e0285e9df924a",
+        "decimals": 18,
+        "debt": "0xf31e1599b4480d07fa96a7248c4f05ca84da7fa8"
+      },
+      "0xf3c9d58b76ac6ee6811520021e9a9318c49e4cfa": {
+        "symbol": "sUSDe",
+        "asset": "0xad17da2f6ac76746ef261e835c50b2651ce36da8",
+        "decimals": 18,
+        "debt": "0xdebb4ddaaab1676775214552a7a05d6a13f905da"
+      },
+      "0x5722921bb6c37eaeb78b993765aa5d79cc50052f": {
+        "symbol": "wrsETH",
+        "asset": "0xd4169e045bcf9a86cc00101225d9ed61d2f51af2",
+        "decimals": 18,
+        "debt": "0x97dec07366be72884331be21704fd93bf35286f9"
+      }
+    }
+  },
+  "1088": {
+    "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57",
+    "tokens": {
+      "0x85abaddcae06efee2cb5f75f33b6471759efde24": {
+        "symbol": "mDAI",
+        "asset": "0x4c078361fc9bbb78df910800a991c7c3dd2f6ce0",
+        "decimals": 18,
+        "debt": "0x13bd89af338f3c7eae9a75852fc2f1ca28b4ddbf",
+        "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57"
+      },
+      "0x7314ef2ca509490f65f52cc8fc9e0675c66390b8": {
+        "symbol": "Metis",
+        "asset": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead0000",
+        "decimals": 18,
+        "debt": "0x0110174183e13d5ea59d7512226c5d5a47ba2c40",
+        "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57"
+      },
+      "0x885c8aec5867571582545f894a5906971db9bf27": {
+        "symbol": "mUSDC",
+        "asset": "0xea32a96608495e54156ae48931a7c20f0dcc1a21",
+        "decimals": 6,
+        "debt": "0x571171a7ef1e3c8c83d47ef1a50e225e9c351380",
+        "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57"
+      },
+      "0xd9fa75d14c26720d5ce7ee2530793a823e8f07b9": {
+        "symbol": "mUSDT",
+        "asset": "0xbb06dca3ae6887fabf931640f67cab3e3a16f4dc",
+        "decimals": 6,
+        "debt": "0x6b45dce8af4fe5ab3bfcf030d8fb57718eab54e5",
+        "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57"
+      },
+      "0x8acae35059c9ae27709028ff6689386a44c09f3a": {
+        "symbol": "WETH",
+        "asset": "0x420000000000000000000000000000000000000a",
+        "decimals": 18,
+        "debt": "0x8bb19e3dd277a73d4a95ee434f14ce4b92898421",
+        "pool": "0x90df02551bb792286e8d4f13e0e357b4bf1d6a57"
+      }
+    }
+  },
+  "1868": {
+    "pool": "0xdd3d7a7d03d9fd9ef45f3e587287922ef65ca38b",
+    "tokens": {
+      "0x1bd45cc20ce61be344a64218e6ade01e72b08f39": {
+        "symbol": "WETH",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "decimals": 18,
+        "debt": "0xc52375a5a04c0abe5a6ca5f3a344be2415ef54db",
+        "pool": "0xdd3d7a7d03d9fd9ef45f3e587287922ef65ca38b"
+      },
+      "0xb2c9e934a55b58d20496a5019f8722a96d8a44d8": {
+        "symbol": "USDCe",
+        "asset": "0xba9986d2381edf1da03b0b9c1f8b00dc4aacc369",
+        "decimals": 6,
+        "debt": "0xcce2594ea5bc482db9b4826ce25d0764fe56bfd8",
+        "pool": "0xdd3d7a7d03d9fd9ef45f3e587287922ef65ca38b"
+      },
+      "0xbab0366adda6d2845c6bb5db4339a824350d24f7": {
+        "symbol": "USDT",
+        "asset": "0x3a337a6ada9d885b6ad95ec48f9b75f197b5ae35",
+        "decimals": 6,
+        "debt": "0xb3b6f42ef71ddd9348136ffbdf02b545c0d2b799",
+        "pool": "0xdd3d7a7d03d9fd9ef45f3e587287922ef65ca38b"
+      }
+    }
+  },
+  "4326": {
+    "pool": "0x7e324abc5de01d112afc03a584966ff199741c28",
+    "tokens": {
+      "0xa31e6b433382062e8a1da41485f7b234d97c3f4d": {
+        "symbol": "WETH",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "decimals": 18,
+        "debt": "0x09adccc7af2abd356c18a4cadf2e5cc250f300e9",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0x0889d59ea7178ee5b71da01949a5cb42aafbe337": {
+        "symbol": "BTCb",
+        "asset": "0xb0f70c0bd6fd87dbeb7c10dc692a2a6106817072",
+        "decimals": 8,
+        "debt": "0x15b550784928c5b1a93849ca5d6caa18b2545b6d",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0xe2283e01a667b512c340f19b499d86fbc885d5ef": {
+        "symbol": "USDT0",
+        "asset": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+        "decimals": 6,
+        "debt": "0xb951225133b5eed3d88645e4bb1360136ff70d9a",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0x5df82810cb4b8f3e0da3c031ccc9208ee9cf9500": {
+        "symbol": "USDm",
+        "asset": "0xfafddbb3fc7688494971a79cc65dca3ef82079e7",
+        "decimals": 18,
+        "debt": "0x6b408d6c479c304794abc60a4693a3ad2d3c2d0d",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0xad2de503b5c723371d6b38a5224a2e12e103dfb8": {
+        "symbol": "wstETH",
+        "asset": "0x601ac63637933d88285a025c685ac4e9a92a98da",
+        "decimals": 18,
+        "debt": "0x259a9cd7628f6d15ef384887dd90bb7a0283fef9",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0xb8578af311353b44b14bb4480ebb4de608ec7e1b": {
+        "symbol": "wrsETH",
+        "asset": "0x4fc44be15e9b6e30c1e774e2c87a21d3e8b5403f",
+        "decimals": 18,
+        "debt": "0xd7b71d855bbacd3f11f623400bc870ab3448aff7",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      },
+      "0x03c99cce547b1c2e74442b73e6f588a66d19597e": {
+        "symbol": "ezETH",
+        "asset": "0x09601a65e7de7bc8a19813d263dd9e98bfdc3c57",
+        "decimals": 18,
+        "debt": "0x1505f48bd4db0ff8b28817d2c0fb95abcb8eebbc",
+        "pool": "0x7e324abc5de01d112afc03a584966ff199741c28"
+      }
+    }
+  },
+  "5000": {
+    "pool": "0x458f293454fe0d67ec0655f3672301301dd51422",
+    "tokens": {
+      "0xeac30ed8609f564ae65c809c4bf42db2ff426d2c": {
+        "symbol": "WETH",
+        "asset": "0xdeaddeaddeaddeaddeaddeaddeaddeaddead1111",
+        "decimals": 18,
+        "debt": "0x0baf5974838114e7001d02782e6b1d8aee1fc626"
+      },
+      "0x85d86061e94ce01d3da0f9efa289c86ff136125a": {
+        "symbol": "WMNT",
+        "asset": "0x78c1b0c915c4faa5fffa6cabf0219da63d7f4cb8",
+        "decimals": 18,
+        "debt": "0x9c27a8ffacabdee0ac5c415e018d295bb6444f0e"
+      },
+      "0x7053bad224f0c021839f6ac645bdae5f8b585b69": {
+        "symbol": "USDT0",
+        "asset": "0x779ded0c9e1022225f8e0630b35a9b54be713736",
+        "decimals": 6,
+        "debt": "0x5d9e4663d3d532179c404dbe9edf93045f89aded"
+      },
+      "0xcb8164415274515867ec43cbd284ab5d6d2b304f": {
+        "symbol": "USDC",
+        "asset": "0x09bc4e0d864854c6afb6eb9a9cdf58ac190d0df9",
+        "decimals": 6,
+        "debt": "0xcea474bda7ad0a8f62e938a5563edfaef7368fc0"
+      },
+      "0xb9aca933c9c0aa854a6dbb7b12f0cc3fdac15ee7": {
+        "symbol": "USDe",
+        "asset": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+        "decimals": 18,
+        "debt": "0x0169fd279c8c656037e5d199cff8137f1e2d807c"
+      },
+      "0xaf972f332ff79bd32a6cb6b54f903ea0f9b16c2a": {
+        "symbol": "sUSDe",
+        "asset": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+        "decimals": 18,
+        "debt": "0xc42b44c65bbe7aa8e5b02416918688c244ec7847"
+      },
+      "0xfa14c9de267b59a586043372bd98ed99e3ee0533": {
+        "symbol": "FBTC",
+        "asset": "0xc96de26018a54d51c097160568752c4e3bd6c364",
+        "decimals": 8,
+        "debt": "0x691abcd512c1cfef99442b0acd3ed98ee7f4e64e"
+      },
+      "0xf8400f3fa9cd9f9e84e93cd9de9f14eb7b5b59b5": {
+        "symbol": "syrupUSDT",
+        "asset": "0x051665f2455116e929b9972c36d23070f5054ce0",
+        "decimals": 6,
+        "debt": "0x2e20c5291cd675bfe52a533a6208588f5484999e"
+      },
+      "0x5cc6999ac46f4627309a7ce0f321a3f45d138ed5": {
+        "symbol": "wrsETH",
+        "asset": "0x93e855643e940d025be2e529272e4dbd15a2cf74",
+        "decimals": 18,
+        "debt": "0x7c5549de0deb930bab1e11b075151a19e400605c"
+      },
+      "0x8917d4ee4609f991b559daf8d0ad1b892c13b127": {
+        "symbol": "GHO",
+        "asset": "0xfc421ad3c883bf9e7c4f42de845c4e4405799e73",
+        "decimals": 18,
+        "debt": "0xee1eabe23fa42028809f587b8fe1936b154d2620"
+      }
+    }
+  },
+  "8453": {
+    "pool": "0xa238dd80c259a72e81d7e4664a9801593f98d1c5",
+    "tokens": {
+      "0xd4a0e0b9149bcee3c920d2e00b5de09138fd8bb7": {
+        "symbol": "WETH",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "decimals": 18,
+        "debt": "0x24e6e0795b3c7c71d965fcc4f371803d1c1dca1e"
+      },
+      "0xcf3d55c10db69f28fd1a75bd73f3d8a2d9c595ad": {
+        "symbol": "cbETH",
+        "asset": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+        "decimals": 18,
+        "debt": "0x1dabc36f19909425f654777249815c073e8fd79f"
+      },
+      "0x0a1d576f3efef75b330424287a95a366e8281d54": {
+        "symbol": "USDbC",
+        "asset": "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca",
+        "decimals": 6,
+        "debt": "0x7376b2f323dc56fcd4c191b34163ac8a84702dab"
+      },
+      "0x99cbc45ea5bb7ef3a5bc08fb1b7e56bb2442ef0d": {
+        "symbol": "wstETH",
+        "asset": "0xc1cba3fcea344f92d9239c08c0568f6f2f0ee452",
+        "decimals": 18,
+        "debt": "0x41a7c3f5904ad176dacbb1d99101f59ef0811dc1"
+      },
+      "0x4e65fe4dba92790696d040ac24aa414708f5c0ab": {
+        "symbol": "USDC",
+        "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "decimals": 6,
+        "debt": "0x59dca05b6c26dbd64b5381374aaac5cd05644c28"
+      },
+      "0x7c307e128efa31f540f2e2d976c995e0b65f51f6": {
+        "symbol": "weETH",
+        "asset": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+        "decimals": 18,
+        "debt": "0x8d2e3f1f4b38aa9f1ced22ac06019c7561b03901"
+      },
+      "0xbdb9300b7cde636d9cd4aff00f6f009ffbbc8ee6": {
+        "symbol": "cbBTC",
+        "asset": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "decimals": 8,
+        "debt": "0x05e08702028de6aad395dc6478b554a56920b9ad"
+      },
+      "0xdd5745756c2de109183c6b5bb886f9207bef114d": {
+        "symbol": "ezETH",
+        "asset": "0x2416092f143378750bb29b79ed961ab195cceea5",
+        "decimals": 18,
+        "debt": "0xbc4f5631f2843488792e4f1660d0a51ba489bdbd"
+      },
+      "0x067ae75628177fd257c2b1e500993e1a0babcbd1": {
+        "symbol": "GHO",
+        "asset": "0x6bb7a212910682dcfdbd5bcbb3e28fb4e8da10ee",
+        "decimals": 18,
+        "debt": "0x38e59ade183bbeb94583d44213c8f3297e9933e9"
+      },
+      "0x80a94c36747cf51b2fbabdff045f6d22c1930ed1": {
+        "symbol": "wrsETH",
+        "asset": "0xedfa23602d0ec14714057867a78d01e94176bea0",
+        "decimals": 18,
+        "debt": "0xe9541c77a111bcaa5df56839bbc50894eba7afcb"
+      },
+      "0x90072a4aa69b5eb74984ab823efc5f91e90b3a72": {
+        "symbol": "LBTC",
+        "asset": "0xecac9c5f704e954931349da37f60e39f515c11c1",
+        "decimals": 8,
+        "debt": "0xa2525b3f058846075506903d792d58c5a0d834c9"
+      },
+      "0x90da57e0a6c0d166bf15764e03b83745dc90025b": {
+        "symbol": "EURC",
+        "asset": "0x60a3e35cc302bfa44cb288bc5a4f316fdb1adb42",
+        "decimals": 6,
+        "debt": "0x03d01595769333174036832e18fa2f17c74f8161"
+      },
+      "0x67eaf2bee4384a2f84da9eb8105c661c123736ba": {
+        "symbol": "AAVE",
+        "asset": "0x63706e401c06ac8513145b7687a14804d17f814b",
+        "decimals": 18,
+        "debt": "0xcec1ea95ddef7cfc27d3d9615e05b035af460978"
+      },
+      "0xbcffb4b3beadc989bd1458740952af6ec8fbe431": {
+        "symbol": "tBTC",
+        "asset": "0x236aa50979d5f3de3bd1eeb40e81137f22ab794b",
+        "decimals": 18,
+        "debt": "0x182cdeec1d52ccad869d621ba422f449fa5809f5"
+      },
+      "0xd7424238ccbe7b7198ab3cfe232e0271e22da7bd": {
+        "symbol": "syrupUSDC",
+        "asset": "0x660975730059246a68521a3e2fbd4740173100f5",
+        "decimals": 6,
+        "debt": "0x57b8c05ee2cd9d0143ebc21fbd9288c39b9f716c"
+      }
+    }
+  },
+  "9745": {
+    "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12",
+    "tokens": {
+      "0x5d72a9d9a9510cd8cbdba12ac62593a58930a948": {
+        "symbol": "USDT0",
+        "asset": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+        "decimals": 6,
+        "debt": "0xcbbc427b5658672768e11bfda00879839db4785f",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x7519403e12111ff6b710877fcd821d0c12caf43a": {
+        "symbol": "USDe",
+        "asset": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+        "decimals": 18,
+        "debt": "0xea650893085dad858150915291645f57164a4257",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0xc1a318493ff07a68fe438cee60a7ad0d0dba300e": {
+        "symbol": "sUSDe",
+        "asset": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+        "decimals": 18,
+        "debt": "0xc7a92af2ca7b75fc608a8f0c08640de5b339bfc0",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x5c43d6c075c7cf95fb188fb2977eed3e3f2a92c2": {
+        "symbol": "XAUt0",
+        "asset": "0x1b64b9025eebb9a6239575df9ea4b9ac46d4d193",
+        "decimals": 6,
+        "debt": "0x20091c402c2933144bd9a9b1b07dbebf19c6d5a1",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0xaf1a7a488c8348b41d5860c04162af7d3d38a996": {
+        "symbol": "weETH",
+        "asset": "0xa3d68b74bf0528fdd07263c60d6488749044914b",
+        "decimals": 18,
+        "debt": "0x34542b95efdf2dfbd59978c2f620fbd7275e9323",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0xf1ab7f60128924d69f6d7de25a20ef70bbd43d07": {
+        "symbol": "WETH",
+        "asset": "0x9895d81bb462a195b4922ed7de0e3acd007c32cb",
+        "decimals": 18,
+        "debt": "0x638d7db63cd5c902bdd9a91cf195870551c3c7b3",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0xea601a9fecf80bfc529f08a51bd8cb0d72fc862a": {
+        "symbol": "PT_USDe_15JAN2026",
+        "asset": "0x93b544c330f60a2aa05ced87aeeffb8d38fd8c9a",
+        "decimals": 18,
+        "debt": "0xd73253b18124837465b0c1fcb1a947d0542a991b",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x0b9a412c94f07223752031f75a20dde542d63d5c": {
+        "symbol": "PT_sUSDE_15JAN2026",
+        "asset": "0x02fcc4989b4c9d435b7ced3fe1ba4cf77bbb5dd8",
+        "decimals": 18,
+        "debt": "0xb2a5ad339d9687b5606b21b37f72f350e5bbc622",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x140bc58975dfba4d30fe65c4f6262a6c314683cf": {
+        "symbol": "wstETH",
+        "asset": "0xe48d935e6c9e735463cccf29a7f11e32bc09136e",
+        "decimals": 18,
+        "debt": "0xe476310751953e3ac32bbe4fc6218748fe02c4d2",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x41c7accc0fb97470bfb48014bad52e0d99447e79": {
+        "symbol": "wrsETH",
+        "asset": "0xe561fe05c39075312aa9bc6af79ddae981461359",
+        "decimals": 18,
+        "debt": "0xe5a29d07f3d532cd16bd53376053c2aa5b320cb9",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0xd4ee376c40edc83832aaafc18fc0272660f5e90b": {
+        "symbol": "syrupUSDT",
+        "asset": "0xc4374775489cb9c56003bf2c9b12495fc64f0771",
+        "decimals": 6,
+        "debt": "0xda5d1a9b7f515457638c01db13a18bd3514fc4a6",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x5aa4bc74811d672da5308019da4779f673e60b47": {
+        "symbol": "WXPL",
+        "asset": "0x6100e367285b01f48d07953803a2d8dca5d19873",
+        "decimals": 18,
+        "debt": "0x7ec35d7008682c33dbc6b214e01d919e8d441e48",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x53349cbed7a3f851f0722bf3fa8f1b93fa939bef": {
+        "symbol": "PT_sUSDE_9APR2026",
+        "asset": "0xab509448ad489e2e1341e25cc500f2596464cc82",
+        "decimals": 18,
+        "debt": "0xa4408e7c8b5d4481a2d8ad7aa89f3576a6a4a5d6",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      },
+      "0x9326fa5a71c93d5de313c91c3b80d74d0c3a0f5a": {
+        "symbol": "PT_USDe_9APR2026",
+        "asset": "0x54dc267be2839303ff1e323584a16e86cec4aa44",
+        "decimals": 18,
+        "debt": "0xa746fed5635787e2d97da1979c714bfcdf60fa1a",
+        "pool": "0x925a2a7214ed92428b5b1b090f80b25700095e12"
+      }
+    }
+  },
+  "42161": {
+    "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
+    "tokens": {
+      "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
+        "symbol": "DAI",
+        "asset": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+        "decimals": 18,
+        "debt": "0x8619d80fb0141ba7f184cbf22fd724116d9f7ffc"
+      },
+      "0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+        "symbol": "LINK",
+        "asset": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4",
+        "decimals": 18,
+        "debt": "0x953a573793604af8d41f306feb8274190db4ae0e"
+      },
+      "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
+        "symbol": "USDC",
+        "asset": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+        "decimals": 6,
+        "debt": "0xfccf3cabbe80101232d343252614b6a3ee81c989"
+      },
+      "0x078f358208685046a11c85e8ad32895ded33a249": {
+        "symbol": "WBTC",
+        "asset": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+        "decimals": 8,
+        "debt": "0x92b42c66840c7ad907b4bf74879ff3ef7c529473"
+      },
+      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
+        "symbol": "WETH",
+        "asset": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+        "decimals": 18,
+        "debt": "0x0c84331e39d6658cd6e6b9ba04736cc4c4734351"
+      },
+      "0x6ab707aca953edaefbc4fd23ba73294241490620": {
+        "symbol": "USDT",
+        "asset": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+        "decimals": 6,
+        "debt": "0xfb00ac187a8eb5afae4eace434f493eb62672df7"
+      },
+      "0xf329e36c7bf6e5e86ce2150875a84ce77f477375": {
+        "symbol": "AAVE",
+        "asset": "0xba5ddd1f9d7f570dc94a51479a000e3bce967196",
+        "decimals": 18,
+        "debt": "0xe80761ea617f66f96274ea5e8c37f03960ecc679"
+      },
+      "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97": {
+        "symbol": "EURS",
+        "asset": "0xd22a58f79e9481d1a88e00c343885a588b34b68b",
+        "decimals": 2,
+        "debt": "0x4a1c3ad6ed28a636ee1751c69071f6be75deb8b8"
+      },
+      "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff": {
+        "symbol": "wstETH",
+        "asset": "0x5979d7b546e38e414f7e9822514be443a4800529",
+        "decimals": 18,
+        "debt": "0x77ca01483f379e58174739308945f044e1a764dc"
+      },
+      "0xc45a479877e1e9dfe9fcd4056c699575a1045daa": {
+        "symbol": "MAI",
+        "asset": "0x3f56e0c36d275367b8c502090edf38289b3dea0d",
+        "decimals": 18,
+        "debt": "0x34e2ed44ef7466d5f9e0b782b5c08b57475e7907"
+      },
+      "0x8eb270e296023e9d92081fdf967ddd7878724424": {
+        "symbol": "rETH",
+        "asset": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+        "decimals": 18,
+        "debt": "0xce186f6cccb0c955445bb9d10c59cae488fea559"
+      },
+      "0x8ffdf2de812095b1d19cb146e4c004587c0a0692": {
+        "symbol": "LUSD",
+        "asset": "0x93b346b6bc2548da6a1e7d98e9a421b42541425b",
+        "decimals": 18,
+        "debt": "0xa8669021776bc142dfca87c21b4a52595bcbb40a"
+      },
+      "0x724dc807b04555b71ed48a6896b6f41593b8c637": {
+        "symbol": "USDCn",
+        "asset": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+        "decimals": 6,
+        "debt": "0xf611aeb5013fd2c0511c9cd55c7dc5c1140741a6"
+      },
+      "0x38d693ce1df5aadf7bc62595a37d667ad57922e5": {
+        "symbol": "FRAX",
+        "asset": "0x17fc002b466eec40dae837fc4be5c67993ddbd6f",
+        "decimals": 18,
+        "debt": "0x5d557b07776d12967914379c71a1310e917c7555"
+      },
+      "0x6533afac2e7bccb20dca161449a13a32d391fb00": {
+        "symbol": "ARB",
+        "asset": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+        "decimals": 18,
+        "debt": "0x44705f578135cc5d703b4c9c122528c73eb87145"
+      },
+      "0x8437d7c167dfb82ed4cb79cd44b7a32a1dd95c77": {
+        "symbol": "weETH",
+        "asset": "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+        "decimals": 18,
+        "debt": "0x3ca5fa07689f266e907439afd1fbb59c44fe12f6"
+      },
+      "0xebe517846d0f36eced99c735cbf6131e1feb775d": {
+        "symbol": "GHO",
+        "asset": "0x7dff72693f6a4149b17e7c6314655f6a9f7c8b33",
+        "decimals": 18,
+        "debt": "0x18248226c16bf76c032817854e7c83a2113b4f06"
+      },
+      "0xea1132120ddcdda2f119e99fa7a27a0d036f7ac9": {
+        "symbol": "ezETH",
+        "asset": "0x2416092f143378750bb29b79ed961ab195cceea5",
+        "decimals": 18,
+        "debt": "0x1ffd28689da7d0148ff0fcb669e9f9f0fc13a219"
+      },
+      "0x6b030ff3fb9956b1b69f475b77ae0d3cf2cc5afa": {
+        "symbol": "rsETH",
+        "asset": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+        "decimals": 18,
+        "debt": "0x80ca0d8c38d2e2bcbab66aa1648bd1c7160500fe"
+      },
+      "0x62fc96b27a510cf4977b59ff952dc32378cc221d": {
+        "symbol": "tBTC",
+        "asset": "0x6c84a8f1c29108f47a79964b5fe888d4f4d0de40",
+        "decimals": 18,
+        "debt": "0xb5b46f918c2923fc7f26db76e8a6a6e9c4347cf9"
+      }
+    }
+  },
+  "42220": {
+    "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402",
+    "tokens": {
+      "0xff8309b9e99bfd2d4021bc71a362abd93dbd4785": {
+        "symbol": "USDC",
+        "asset": "0xceba9300f2b948710d2653dd7b07f33a8b32118c",
+        "decimals": 6,
+        "debt": "0xdbe517c0fa6467873b684eccbed77217e471e862",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
+      },
+      "0xdee98402a302e4d707fb9bf2bac66faeec31e8df": {
+        "symbol": "USDT",
+        "asset": "0x48065fbbe25f71c9282ddf5e1cd6d6a887483d5e",
+        "decimals": 6,
+        "debt": "0xe15324a9887999803b931ac45aa89a94a9750052",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
+      },
+      "0x34c02571094e08e935b8cf8dc10f1ad6795f1f81": {
+        "symbol": "EURm",
+        "asset": "0xd8763cba276a3738e6de85b4b3bf5fded6d6ca73",
+        "decimals": 18,
+        "debt": "0x5c2b7eb5886b3cec5cce1019e34493da33291af5",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
+      },
+      "0xbba98352628b0b0c4b40583f593ffcb630935a45": {
+        "symbol": "USDm",
+        "asset": "0x765de816845861e75a25fca122bb6898b8b1282a",
+        "decimals": 18,
+        "debt": "0x05ee3d1fbacbdba1259946033cd7a42fdfcccf0d",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
+      },
+      "0xc3e77dc389537db1eec7c33b95cf3beeca71a209": {
+        "symbol": "CELO",
+        "asset": "0x471ece3750da237f93b8e339c536989b8978a438",
+        "decimals": 18,
+        "debt": "0xaea37b42955de2ba2e4af6581e46349bcd3ea2d6",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
+      },
+      "0xf385280f36e009c157697d25e0b802efabfd789c": {
+        "symbol": "WETH",
+        "asset": "0xd221812de1bd094f35587ee8e174b07b6167d9af",
+        "decimals": 18,
+        "debt": "0x6508cff7c5fba053af00a4e894500e6fa00274b7",
+        "pool": "0x3e59a31363e2ad014dcbc521c4a0d5757d9f3402"
       }
     }
   },
   "43114": {
     "pool": "0x794a61358d6845594f94dc1db02a252b5b4814ad",
     "tokens": {
+      "0x82e64f49ed5ec1bc6e43dad4fc8af9bb3a2312ee": {
+        "symbol": "DAIe",
+        "asset": "0xd586e7f844cea2f87f50152665bcbc2c279d8d70",
+        "decimals": 18,
+        "debt": "0x8619d80fb0141ba7f184cbf22fd724116d9f7ffc"
+      },
+      "0x191c10aa4af7c30e871e70c95db0e4eb77237530": {
+        "symbol": "LINKe",
+        "asset": "0x5947bb275c521040051d82396192181b413227a3",
+        "decimals": 18,
+        "debt": "0x953a573793604af8d41f306feb8274190db4ae0e"
+      },
       "0x625e7708f30ca75bfd92586e17077590c60eb4cd": {
         "symbol": "USDC",
         "asset": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
-        "decimals": 6
+        "decimals": 6,
+        "debt": "0xfccf3cabbe80101232d343252614b6a3ee81c989"
+      },
+      "0x078f358208685046a11c85e8ad32895ded33a249": {
+        "symbol": "WBTCe",
+        "asset": "0x50b7545627a5162f82a992c33b87adc75187b218",
+        "decimals": 8,
+        "debt": "0x92b42c66840c7ad907b4bf74879ff3ef7c529473"
+      },
+      "0xe50fa9b3c56ffb159cb0fca61f5c9d750e8128c8": {
+        "symbol": "WETHe",
+        "asset": "0x49d5c2bdffac6ce2bfdb6640f4f80f226bc10bab",
+        "decimals": 18,
+        "debt": "0x0c84331e39d6658cd6e6b9ba04736cc4c4734351"
       },
       "0x6ab707aca953edaefbc4fd23ba73294241490620": {
         "symbol": "USDt",
         "asset": "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7",
-        "decimals": 6
+        "decimals": 6,
+        "debt": "0xfb00ac187a8eb5afae4eace434f493eb62672df7"
+      },
+      "0xf329e36c7bf6e5e86ce2150875a84ce77f477375": {
+        "symbol": "AAVEe",
+        "asset": "0x63a72806098bd3d9520cc43356dd78afe5d386d9",
+        "decimals": 18,
+        "debt": "0xe80761ea617f66f96274ea5e8c37f03960ecc679"
       },
       "0x6d80113e533a2c0fe82eabd35f1875dcea89ea97": {
         "symbol": "WAVAX",
         "asset": "0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7",
-        "decimals": 18
+        "decimals": 18,
+        "debt": "0x4a1c3ad6ed28a636ee1751c69071f6be75deb8b8"
+      },
+      "0x513c7e3a9c69ca3e22550ef58ac1c0088e918fff": {
+        "symbol": "sAVAX",
+        "asset": "0x2b2c81e08f1af8835a78bb2a90ae924ace0ea4be",
+        "decimals": 18,
+        "debt": "0x77ca01483f379e58174739308945f044e1a764dc"
+      },
+      "0xc45a479877e1e9dfe9fcd4056c699575a1045daa": {
+        "symbol": "FRAX",
+        "asset": "0xd24c2ad096400b6fbcd2ad8b24e7acbc21a1da64",
+        "decimals": 18,
+        "debt": "0x34e2ed44ef7466d5f9e0b782b5c08b57475e7907"
+      },
+      "0x8eb270e296023e9d92081fdf967ddd7878724424": {
+        "symbol": "MAI",
+        "asset": "0x5c49b268c9841aff1cc3b0a418ff5c3442ee3f3b",
+        "decimals": 18,
+        "debt": "0xce186f6cccb0c955445bb9d10c59cae488fea559"
+      },
+      "0x8ffdf2de812095b1d19cb146e4c004587c0a0692": {
+        "symbol": "BTCb",
+        "asset": "0x152b9d0fdc40c096757f570a51e494bd4b943e50",
+        "decimals": 8,
+        "debt": "0xa8669021776bc142dfca87c21b4a52595bcbb40a"
+      },
+      "0x724dc807b04555b71ed48a6896b6f41593b8c637": {
+        "symbol": "AUSD",
+        "asset": "0x00000000efe302beaa2b3e6e1b18d08d69a9012a",
+        "decimals": 6,
+        "debt": "0xdc1fad70953bb3918592b6fcc374fe05f5811b6a"
+      },
+      "0xf611aeb5013fd2c0511c9cd55c7dc5c1140741a6": {
+        "symbol": "GHO",
+        "asset": "0xfc421ad3c883bf9e7c4f42de845c4e4405799e73",
+        "decimals": 18,
+        "debt": "0x38d693ce1df5aadf7bc62595a37d667ad57922e5"
+      },
+      "0x8a9fde6925a839f6b1932d16b36ac026f8d3fbdb": {
+        "symbol": "EURC",
+        "asset": "0xc891eb4cbdeff6e073e859e987815ed1505c2acd",
+        "decimals": 6,
+        "debt": "0x5d557b07776d12967914379c71a1310e917c7555"
+      },
+      "0x6533afac2e7bccb20dca161449a13a32d391fb00": {
+        "symbol": "USDe",
+        "asset": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+        "decimals": 18,
+        "debt": "0x6b4b37618d85db2a7b469983c888040f7f05ea3d"
+      },
+      "0x44705f578135cc5d703b4c9c122528c73eb87145": {
+        "symbol": "sUSDe",
+        "asset": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+        "decimals": 18,
+        "debt": "0x8437d7c167dfb82ed4cb79cd44b7a32a1dd95c77"
+      },
+      "0x40b4baecc69b882e8804f9286b12228c27f8c9bf": {
+        "symbol": "wrsETH",
+        "asset": "0x7bfd4ca2a6cf3a3fddd645d10b323031afe47ff0",
+        "decimals": 18,
+        "debt": "0x3ca5fa07689f266e907439afd1fbb59c44fe12f6"
+      }
+    }
+  },
+  "57073": {
+    "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba",
+    "tokens": {
+      "0x2b35ef056728baffac103e3b81cb029788006ef9": {
+        "symbol": "WETH",
+        "asset": "0x4200000000000000000000000000000000000006",
+        "decimals": 18,
+        "debt": "0xc1457acfbad2332b07b7651a4da3176e8f3bc9e4",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0xc712c3a5624de08ea593fb23270804b47942564e": {
+        "symbol": "kBTC",
+        "asset": "0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98",
+        "decimals": 8,
+        "debt": "0x47d9b89775958f0b5c7734c5570565ce575e7e94",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0x99cbf1ff4527675ed3301671105c9f7748fb8a04": {
+        "symbol": "USDT",
+        "asset": "0x0200c29006150606b650577bbe7b6248f58470c1",
+        "decimals": 6,
+        "debt": "0xa5d61ef3d06234371507e54fb709f401e590719a",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0x4cd13ce4edbb5523fd4849252b5f1bf215129d10": {
+        "symbol": "USDG",
+        "asset": "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+        "decimals": 6,
+        "debt": "0x08443163427bae789774f45198315f6eaefe566c",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0xc629140a8aa21f8f319a21f41b2dc1b0431693c1": {
+        "symbol": "GHO",
+        "asset": "0xfc421ad3c883bf9e7c4f42de845c4e4405799e73",
+        "decimals": 18,
+        "debt": "0x45b30e3f687eec15702dff29069f24173cb69af4",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0x70a38b0c90441e991346b7a0cd98c8528dd1c234": {
+        "symbol": "USDC",
+        "asset": "0x2d270e6886d130d724215a266106e6832161eaed",
+        "decimals": 6,
+        "debt": "0x305c03f74dbb8c6052b7667aabee21dc7c1f0b29",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0x7789888e302bc3288a78a182efe6dfe91da756ec": {
+        "symbol": "weETH",
+        "asset": "0xa3d68b74bf0528fdd07263c60d6488749044914b",
+        "decimals": 18,
+        "debt": "0xf498bfc4439e91042eedb9736767f770f48da474",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0x98f6a9b82799813447e6c00e51af5b325976199a": {
+        "symbol": "wrsETH",
+        "asset": "0x9f0a74a92287e323eb95c1cd9ecdbeb0e397cae4",
+        "decimals": 18,
+        "debt": "0x33d3f390f266a21b0467efd559dc5fecd17db52c",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      },
+      "0xd596b3c15e28795aabf0481daa0ff4ebaa42c5f2": {
+        "symbol": "ezETH",
+        "asset": "0x2416092f143378750bb29b79ed961ab195cceea5",
+        "decimals": 18,
+        "debt": "0x522e93245c2df28904b86103af69bc27ae80fa46",
+        "pool": "0x2816cf15f6d2a220e789aa011d5ee4eb6c47feba"
+      }
+    }
+  },
+  "59144": {
+    "pool": "0xc47b8c00b0f69a36fa203ffeac0334874574a8ac",
+    "tokens": {
+      "0x787897df92703bb3fc4d9ee98e15c0b8130bf163": {
+        "symbol": "WETH",
+        "asset": "0xe5d7c2a44ffddf6b295a15c148167daaaf5cf34f",
+        "decimals": 18,
+        "debt": "0x0e7543a9da61b2e71fc880685ed2945b7426a689"
+      },
+      "0x37f7e06359f98162615e016d0008023d910bb576": {
+        "symbol": "WBTC",
+        "asset": "0x3aab2285ddcddad8edf438c1bab47e1a9d05a9b4",
+        "decimals": 8,
+        "debt": "0x74a1b56f5137b00aa0ada1dd964a3a361ecc32e9"
+      },
+      "0x374d7860c4f2f604de0191298dd393703cce84f3": {
+        "symbol": "USDC",
+        "asset": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+        "decimals": 6,
+        "debt": "0x63ab166e6e1b6fb705b6ca23686fad9705eb3534"
+      },
+      "0x88231dfec71d4ff5c1e466d08c321944a7adc673": {
+        "symbol": "USDT",
+        "asset": "0xa219439258ca9da29e9cc4ce5596924745e12b93",
+        "decimals": 6,
+        "debt": "0x4cedfa47f7d0e9036110b850ce49f4cd47b28a2f"
+      },
+      "0x58943d20e010d9e34c4511990e232783460d0219": {
+        "symbol": "wstETH",
+        "asset": "0xb5bedd42000b71fdde22d3ee8a79bd49a568fc8f",
+        "decimals": 18,
+        "debt": "0x81c1a619be23050b3242b41a739e6b6cfda56687"
+      },
+      "0x935efcbefc1df0541afc3fe145134f8c9a0beb89": {
+        "symbol": "ezETH",
+        "asset": "0x2416092f143378750bb29b79ed961ab195cceea5",
+        "decimals": 18,
+        "debt": "0x1fe3452cef885724f8adf1382ee17d05d7e01cab"
+      },
+      "0x0c7921ab4888fd06731898b3ffffeb06781d5f4f": {
+        "symbol": "weETH",
+        "asset": "0x1bf74c010e6320bab11e2e5a532b5ac15e0b8aa6",
+        "decimals": 18,
+        "debt": "0x37a843725508243952950307ceace7a9f5d5c280"
+      },
+      "0xcdd80e6211fc767352b198f827200c7e93d7bb04": {
+        "symbol": "wrsETH",
+        "asset": "0xd2671165570f41bbb3b0097893300b6eb6101e6c",
+        "decimals": 18,
+        "debt": "0xf3c806a402e4e9101373f76c05880eeac91bb5b9"
+      },
+      "0x61b19879f4033c2b5682a969cccc9141e022823c": {
+        "symbol": "mUSD",
+        "asset": "0xaca92e438df0b2401ff60da7e4337b687a2435da",
+        "decimals": 6,
+        "debt": "0x8619b395fd96dcfe3f2711d8bf84b26338db0294"
+      }
+    }
+  },
+  "534352": {
+    "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe",
+    "tokens": {
+      "0xf301805be1df81102c957f6d4ce29d2b8c056b2a": {
+        "symbol": "WETH",
+        "asset": "0x5300000000000000000000000000000000000004",
+        "decimals": 18,
+        "debt": "0xfd7344ceb1df9cf238ecd667f4a6f99c6ef44a56",
+        "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe"
+      },
+      "0x1d738a3436a8c49ceffbab7fbf04b660fb528cbd": {
+        "symbol": "USDC",
+        "asset": "0x06efdbff2a14a7c8e15944d1f4a48f9f95f663a4",
+        "decimals": 6,
+        "debt": "0x3d2e209af5bfa79297c88d6b57f89d792f6e28ee",
+        "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe"
+      },
+      "0x5b1322eeb46240b02e20062b8f0f9908d525b09c": {
+        "symbol": "wstETH",
+        "asset": "0xf610a9dfb7c89644979b4a0f27063e9e7d7cda32",
+        "decimals": 18,
+        "debt": "0x8a035644322129800c3f747f54db0f4d3c0a2877",
+        "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe"
+      },
+      "0xd80a5e16dbdc52bd1c947cedfa22c562be9129c8": {
+        "symbol": "weETH",
+        "asset": "0x01f0a31698c4d065659b9bdc21b3610292a1c506",
+        "decimals": 18,
+        "debt": "0x009d88c6a6b4caa240b71c98ba93732e26f2a55a",
+        "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe"
+      },
+      "0x25718130c2a8eb94e2e1fafb5f1cdd4b459acf64": {
+        "symbol": "SCR",
+        "asset": "0xd29687c813d741e2f938f4ac377128810e217b1b",
+        "decimals": 18,
+        "debt": "0xffba405bbf25b2e6c454d18165f2fd8786858c6b",
+        "pool": "0x11fcfe756c05ad438e312a7fd934381537d3cffe"
       }
     }
   }

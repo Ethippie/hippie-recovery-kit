@@ -17,14 +17,22 @@ Windows users can also run `Start.bat`. Keep the terminal open while using the a
 
 Paste public wallet addresses, choose your networks, and scan. Expand results to see contracts, estimated amounts, simulation status, and guidance. Export the report as JSON. [Russian instructions](README.ru.md) are available.
 
+## Search modes
+
+Quick checks supported contracts directly. These include StakeLand, Arbswap on Arbitrum (up to 500 pairs), selected Stargate pools and farms, Aave supplies and variable debt, Euler collateral, controllers and rEUL balances, and the Veranta avUSDC vault on Base. Pendle market candidates come from the Pendle API and are checked against portfolio token balances. Abstract also runs discovery in Quick mode.
+
+Deep adds token and NFT discovery, history, possible farm deposits and up to 2,000 Euler vaults per supported network. Check partial scan warnings. A reward token held by the wallet may still be locked. Dollar estimates from DefiLlama use token addresses and can be missing. Historical interactions alone do not count as positions.
+
+Pendle receives the public wallet address. Optionally set DEBANK_ACCESS_KEY in your local environment for a separate DeBank Pro report on supported chains. This sends public addresses to DeBank and may consume paid API credits on each scan. External results can overlap direct checks. Keep your key out of reports and source control.
+
 ## Coverage
 
 | Capability | Current support |
 | --- | --- |
-| Chains | Ethereum, Abstract, zkSync Era, Base, Arbitrum, Optimism, Linea, Polygon, BNB Chain, Gnosis, Avalanche C-Chain |
+| Chains | 25 networks listed in engine.py. Protocol support varies by network. |
 | Wallets | Up to 100 public EVM addresses per queue |
 | Asset discovery | Native balances and token index queries, with limited fallback |
-| Aave V3 | 39 selected aTokens on Ethereum, Optimism, Arbitrum, Polygon, Base, Gnosis and Avalanche. Checks underlying asset and account debt before simulating a withdrawal to the same address. |
+| Aave V3 | 270 selected reserves across 19 networks (address book 4.44.22, see NOTICE-Aave.txt). Checks underlying asset and account debt before simulating a withdrawal to the same address. |
 | V2 liquidity | Reserve-share estimate; simulation for configured routers with sufficient existing allowance |
 | ERC-4626 vaults | maxRedeem, previewRedeem and redeem simulation |
 | Uniswap V3 | Enumerable position NFT ownership checks on selected chains |
@@ -62,7 +70,7 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 ### Portfolio discovery
 
-Ethereum and Abstract are selected by default. You can also enter just the portal address. The scanner checks Abstract delegation and up to 20 native transfer counterparties against the AGW registry. Up to three candidates per input are scanned separately. A transfer does not prove ownership. Never use a candidate as proof of withdrawal rights.
+Eight networks are selected by default. You can also enter just the portal address. The scanner checks Abstract delegation and up to 20 native transfer counterparties against the AGW registry. Up to three candidates per input are scanned separately. A transfer does not prove ownership. Never use a candidate as proof of withdrawal rights.
 
 The StakeLand check reads [sMEME](https://www.stakeland.com/about) directly and estimates value from a DefiLlama MEME quote no older than an hour. Rewards and unstake simulation are excluded. NFT transfer candidates are checked by ownerOf or ERC-1155 balance when identified. An NFT can also represent a V3 position. Off-chain points and unsupported protocols may be missing.
 

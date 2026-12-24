@@ -2,7 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 import os,json,urllib.request,re,time
-import abstract, discovery
+import abstract, discovery, portfolio
 from pathlib import Path
 
 # Selected reserves from bgd-labs/aave-address-book, src/AaveV3{Network}.sol
@@ -11,6 +11,7 @@ from transport import tls
 from threading import Lock
 from abstract import word,words,units,ADDRESS
 CHAINS={
+5000:('Mantle','rpc.mantle.xyz','explorer.mantle.xyz','mantlescan.xyz'),
 100:('Gnosis','gnosis-rpc.publicnode.com','gnosis.blockscout.com','gnosisscan.io'),
 43114:('Avalanche C-Chain','avalanche-c-chain-rpc.publicnode.com','avalanche.blockscout.com','snowtrace.io'),
 56:('BNB Chain','bsc-rpc.publicnode.com','bsc.blockscout.com','bscscan.com'),
@@ -23,12 +24,30 @@ CHAINS={
 8453:('Base','base-rpc.publicnode.com','base.blockscout.com','basescan.org'),
 42161:('Arbitrum','arbitrum-one-rpc.publicnode.com','arbitrum.blockscout.com','arbiscan.io')}
 BACKUPS = {
+    5000: 'mantle-rpc.publicnode.com',
     1: 'eth.drpc.org', 10: 'mainnet.optimism.io', 56: 'bsc-dataseed.bnbchain.org',
     100: 'rpc.gnosischain.com', 137: 'polygon.drpc.org', 324: 'zksync.drpc.org',
     8453: 'mainnet.base.org', 42161: 'arb1.arbitrum.io/rpc',
     43114: 'api.avax.network/ext/bc/C/rpc', 59144: 'linea.drpc.org',
     2741: 'abstract.drpc.org',
 }
+MORE={
+534352:('Scroll','rpc.scroll.io','scroll.blockscout.com','scrollscan.com','scroll-rpc.publicnode.com','ETH'),
+146:('Sonic','rpc.soniclabs.com','sonic.blockscout.com','sonicscan.org','sonic-rpc.publicnode.com','S'),
+9745:('Plasma','rpc.plasma.to','plasma.blockscout.com','plasmascan.to','plasma-rpc.publicnode.com','XPL'),
+42220:('Celo','forno.celo.org','celo.blockscout.com','celoscan.io','celo-rpc.publicnode.com','CELO'),
+1088:('Metis','andromeda.metis.io/?owner=1088','metis.blockscout.com','andromeda-explorer.metis.io','metis.drpc.org','METIS'),
+1868:('Soneium','rpc.soneium.org','soneium.blockscout.com','soneium.blockscout.com','soneium.drpc.org','ETH'),
+57073:('Ink','rpc-gel.inkonchain.com','explorer.inkonchain.com','explorer.inkonchain.com','ink.drpc.org','ETH'),
+4326:('MegaETH','mainnet.megaeth.com/rpc','megaeth.blockscout.com','mega.etherscan.io','megaeth.drpc.org','ETH'),
+130:('Unichain','mainnet.unichain.org','unichain.blockscout.com','uniscan.xyz','unichain-rpc.publicnode.com','ETH'),
+143:('Monad','rpc.monad.xyz','monad.blockscout.com','monadscan.com','monad-rpc.publicnode.com','MON'),
+60808:('BOB','rpc.gobob.xyz','explorer.gobob.xyz','explorer.gobob.xyz','bob.drpc.org','ETH'),
+80094:('Berachain','rpc.berachain.com','berachain.blockscout.com','berascan.com','berachain-rpc.publicnode.com','BERA'),
+999:('HyperEVM','rpc.hyperliquid.xyz/evm','hyperevm.blockscout.com','hyperevmscan.io','hyperliquid.drpc.org','HYPE'),
+}
+CHAINS.update({i:m[:4] for i,m in MORE.items()})
+BACKUPS.update({i:m[4] for i,m in MORE.items()})
 ROUTES={
 1:('5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f','7a250d5630b4cf539739df2c5dacb4c659f2488d'),
 10:('0c3c1c532f1e39edf36be9fe0be1410313e074bf','4a7b5da61326a6379179b40d00f57e5bbdc962c2'),
@@ -45,7 +64,7 @@ V3[8453]='0x03a520b32c04bf3beef7beb72e919cf822ed34f1'
 def fetch(url,payload=None):
     req=urllib.request.Request(url,None if payload is None else json.dumps(payload).encode(),
         {'Content-Type':'application/json','User-Agent':'HippieKit/1.0'})
-    with urllib.request.urlopen(req,timeout=8,context=tls()) as r:return json.loads(r.read(6000000))
+    with urllib.request.urlopen(req,timeout=14,context=tls()) as r:return json.loads(r.read(6000000))
 def addr(n):
     if not 0<n<2**160:raise ValueError('Invalid contract address')
     return '0x'+format(n,'040x')
@@ -135,9 +154,9 @@ class Network:
             if dec>36:raise ValueError()
             return units(n,dec)
         except Exception:return str(n)+' raw'
-    def symbol(self,c):
+    def symbol(self,c,w=None):
         try:
-            w=self.call(c,'95d89b41')
+            if w is None:w=self.call(c,'95d89b41')
             raw=b''.join(x.to_bytes(32,'big') for x in w)
             s=(raw[64:64+w[1]] if len(w)>1 and w[0]==32 else raw).rstrip(b'\0').decode()
             if re.fullmatch(r'[A-Za-z0-9 ._+:/-]{1,24}',s):return s
@@ -201,7 +220,7 @@ class Network:
                     for x in items:
                         c=x.get('to','')
                         if x.get('from','').lower()==a.lower() and x.get('isError')=='0' and x.get('input','') not in ('','0x') and ADDRESS.fullmatch(c):
-                            out[c.lower()]=dict(contract=c.lower(),label='Historical interaction')
+                            portfolio.record(out,c.lower(),None,x.get('input'))
                     if len(items)<100:break
                 else:notes.append('History limited to 300 transactions.')
             else:
@@ -211,7 +230,7 @@ class Network:
                     for x in r['items']:
                         dest=x.get('to') or {};src=x.get('from') or {};c=dest.get('hash','')
                         if src.get('hash','').lower()==a.lower() and dest.get('is_contract') and x.get('status')=='ok' and ADDRESS.fullmatch(c):
-                            out[c.lower()]=dict(contract=c.lower(),label=dest.get('name') or 'Historical interaction')
+                            portfolio.record(out,c.lower(),dest.get('name'),x.get('raw_input'))
                     q=r.get('next_page_params')
                     if not q:break
                 else:notes.append('History limited to 3 pages.')
@@ -223,14 +242,14 @@ class Network:
                         c=discovery.address(tx.get('to'))
                         if (c and discovery.address(tx.get('from'))==a and
                             str(tx.get('isError'))=='0' and tx.get('input') not in ('','0x',None)):
-                            out.setdefault(c,dict(contract=c,label='Historical interaction'))
+                            portfolio.record(out,c,None,tx.get('input'))
                 except Exception:
                     notes.append('Ethereum fallback history incomplete.')
         return list(out.values())
 
     def aave(self,c,a,b,market):
         token = market['tokens'][c]
-        pool = market['pool']
+        pool = token.get('pool',market['pool'])
         asset = token['asset']
         row = dict(kind='Lending', protocol='Aave V3', contract=c, pool=pool,
                    title=token['symbol'], amount=units(b,token['decimals']), tokens=[asset],
@@ -261,11 +280,18 @@ class Network:
         amounts=[r*b//supply for r in reserves[:2]]
         row=dict(kind='V2 LP',contract=c,tokens=[t0,t1],lp_raw=str(b),status='Estimated share',guide='Verify the factory and withdrawal router independently. No trusted route configured.')
         row['title']=self.symbol(t0)+' / '+self.symbol(t1)
-        row['amount']=' + '.join(self.amount(t,n) for t,n in zip([t0,t1],amounts))
+        row['parts']=[self.amount(t,n) for t,n in zip([t0,t1],amounts)]
+        row['amount']=' + '.join(row['parts'])
         try:
             f=addr(self.value(c,'c45a0155'))
             row['factory']=f
             if addr(self.value(f,'e6a43905'+aw(t0)+aw(t1)))!=c:raise ValueError('Pair mismatch')
+            if self.i==42161 and f==portfolio.FACTORY:
+                row.update(protocol='Arbswap',guide='Verify the pair, router and both minimum outputs. No exit simulated.')
+                if addr(self.value('0xd01319f4b65b79124549de409d36f25e04b3e551','c45a0155'))!=f:
+                    raise ValueError('Router mismatch')
+                row['router']='0xd01319f4b65b79124549de409d36f25e04b3e551'
+                return row
             if self.i not in ROUTES or f[2:]!=ROUTES[self.i][0]:return row
             router='0x'+ROUTES[self.i][1]
             if addr(self.value(router,'c45a0155'))!=f:raise ValueError('Router mismatch')
@@ -286,8 +312,11 @@ class Network:
             row.update(status='Router simulation passed',simulated_raw=list(map(str,result)))
         except Exception as e:row.update(status='Route unconfirmed',reason=str(e)[:150])
         return row
-    def inspect(self,c,a):
-        b=self.value(c,'70a08231'+aw(a))
+    def inspect(self,c,a,b=None):
+        if b and self.i==42161 and c not in AAVE['42161']['tokens']:
+            pair=portfolio.pair_details(self,c,b)
+            if pair:return pair
+        if b is None:b=self.value(c,'70a08231'+aw(a))
         if not b:return
         if self.i == 1 and c == STAKELAND:
             return dict(raw=str(b),kind='StakeLand',protocol='StakeLand',contract=c,title='Staked MEME (sMEME)',amount=self.amount(c,b)+' MEME',status='Deposit balance verified',guide='Open the official StakeLand dashboard and choose Unstake. No withdrawal simulation performed.')
@@ -305,6 +334,8 @@ class Network:
         if asset:
             n=min(b,self.value(c,'d905777e'+aw(a)))
             row=dict(kind='ERC-4626',contract=c,title=self.symbol(c)+' → '+self.symbol(asset),tokens=[asset],shares_raw=str(b),redeemable_shares_raw=str(n),status='No redeemable shares',guide='Check vault limits and pending withdrawal periods. Verify the vault issuer separately.',amount='0')
+            if self.i==8453 and c==portfolio.VERANTA:
+                row['protocol']='Veranta'
             if self.i == 1 and c == VAULT:
                 row['protocol'] = 'Sky · sUSDS'
             if n:
@@ -345,32 +376,51 @@ class Network:
                 row['status']='Withdraw call passed · payout unverified'
             except Exception as e:row['reason']=str(e)[:120]
         return row
-    def scan(self,a,extra,stakes,myriad=True):
+    def scan(self,a,extra,stakes,myriad=True,deep=True):
         notes=[];rows=[]
-        out=dict(currency={56:'BNB',137:'POL',100:'xDAI',43114:'AVAX'}.get(self.i,'ETH'),chain=self.name,id=self.i,block=self.num,wallet=a,explorer='https://'+self.explorer+'/address/',notes=notes,rows=rows)
+        out=dict(currency={56:'BNB',137:'POL',100:'xDAI',43114:'AVAX',5000:'MNT',**{k:v[5] for k,v in MORE.items()}}.get(self.i,'ETH'),chain=self.name,id=self.i,block=self.num,wallet=a,explorer='https://'+self.explorer+'/address/',notes=notes,rows=rows)
         try:out['eth']=units(int(self.rpc('eth_getBalance',[a,self.block]),16))
         except Exception:notes.append('Native balance unavailable')
-        with ThreadPoolExecutor(4) as sources:
-            index=sources.submit(self.discover,a,notes)
-            past=sources.submit(self.history,a,notes)
-            transfers=sources.submit(discovery.transfers,self,a,fetch,notes)
-            found=index.result()
-            history=past.result()
-            tokens,out['nfts']=transfers.result()
-            found.extend(tokens)
+        out['mode']='deep' if deep else 'quick'
+        market=AAVE.get(str(self.i))
+        found,history,out['nfts']=[],[],[]
+        with ThreadPoolExecutor(5) as sources:
+            direct=sources.submit(portfolio.classify,self,a,market,notes,deep,fetch)
+            external=sources.submit(portfolio.indexed_protocols,self.i,a)
+            if deep or self.i==2741:
+                index=sources.submit(self.discover,a,notes)
+                past=sources.submit(self.history,a,notes)
+                transfers=sources.submit(discovery.transfers,self,a,fetch,notes)
+                found=portfolio.attempt(notes,'Token index',index.result,[])
+                history=portfolio.attempt(notes,'History',past.result,[])
+                tokens,out['nfts']=portfolio.attempt(notes,'Transfers',transfers.result,([],[]))
+                found.extend(tokens)
+            direct_rows,out['coverage'],known=portfolio.attempt(notes,'Protocol checks',direct.result,([],{},{}))
+            rows.extend(direct_rows)
+            out['indexed']=portfolio.attempt(notes,'DeBank',external.result,[])
+        if deep:
+            portfolio.history_farms(self,a,history,notes,rows,out['coverage'])
         if self.i==1:
             out['stake']='unavailable'
 
         out['history']=history
         nft_contracts={x['contract'] for x in out['nfts']}
         found += [x['contract'] for x in history if x['contract'] not in (a,abstract.NATIVE,V3.get(self.i)) and x['contract'] not in nft_contracts]
-        known = list(AAVE.get(str(self.i),{}).get('tokens',{}))
-        cs=list(dict.fromkeys(x.lower() for x in extra+SEEDS.get(self.i,[])+known+found if isinstance(x,str) and ADDRESS.fullmatch(x)))
+        already={r['contract'] for r in rows if r.get('contract')}
+        verified=known
+        known=list(verified)
+        def source(c):
+            if market and c in market['tokens']:return 'Aave V3'
+            return 'Arbswap' if self.i==42161 else 'Veranta'
+        if market and (not out['coverage'].get('Aave reserves') or out['coverage'].get('Aave partial')):
+            known+=list(market['tokens'])[:6]
+        found=[c for c in found if isinstance(c,str) and c.lower() not in already]
+        cs=list(dict.fromkeys(x.lower() for x in known+extra+SEEDS.get(self.i,[])+found if isinstance(x,str) and x.lower() not in already and ADDRESS.fullmatch(x)))
         if len(cs)>100:notes.append('First 100 contracts checked. Add more individually.')
         out['contracts']=len(cs[:100])
         out['checked']=0
         with ThreadPoolExecutor(5) as pool:
-            jobs={pool.submit(self.inspect,c,a):c for c in cs[:100]}
+            jobs={pool.submit(self.inspect,c,a,verified.get(c)):c for c in cs[:100]}
             for c in stakes:jobs[pool.submit(self.staking,c,a)]=c
             if self.i in V3:jobs[pool.submit(self.v3,a,notes)]='V3'
             if self.i==2741 and myriad:jobs[pool.submit(abstract.scan_myriad,a,self.block)]='Myriad'
@@ -394,10 +444,17 @@ class Network:
                                 continue
                             rows.append(dict(draft=x.get('draft'),outcome=x.get('outcome_id'),kind='Myriad',contract=abstract.MYRIAD,title='Market #'+str(x['market_id']),amount=x.get('simulated_payout','—')+' USDC.e',status=x['status'],guide='Check the same market in Myriad. A successful claim returns USDC.e on Abstract. Bridging is a separate step.'))
                     elif isinstance(v,list):rows.extend(v)
-                    elif v:rows.append(v)
-                except Exception as e:notes.append(c+' · '+str(e)[:100])
+                    elif v:
+                        if c in verified:v.setdefault('protocol',source(c))
+                        rows.append(v)
+                except Exception as e:
+                    notes.append(c+' · '+str(e)[:100])
+                    if c in verified and c in cs and c not in stakes:
+                        rows.append(portfolio.row(source(c),c,'Details unavailable',str(verified[c])+' raw',
+                            'Balance confirmed in base units. Retry for details before interacting.',partial=True))
         if self.current:
             out['backup']=True
+        portfolio.attempt(notes,'Quotes',lambda:portfolio.prices(self.i,rows,fetch))
         notes[:]=list(dict.fromkeys(notes))
         rows.sort(key=lambda r:r['kind']=='Token')
         return out

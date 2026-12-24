@@ -1,0 +1,190 @@
+{
+  "1": {
+    "pools": {
+      "0x101816545f6bd2b1076434b54383a1e633390a2e": "ETH",
+      "0xdf0770df86a8034b3efef0a1bb3c889b8332ff56": "USDC",
+      "0x38ea452219524bb87e18de1c24d3bb59510bd783": "USDT",
+      "0x692953e758c3669290cb1677180c64183cee374e": "USDD",
+      "0x0faf1d2d3ced330824de3b8200fc8dc6e397850d": "DAI",
+      "0xfa0f307783ac21c39e939acff795e27b650f6e68": "FRAX",
+      "0x590d4f8a68583639f215f675f3a259ed84790580": "sUSD",
+      "0xe8f55368c82d38bbbbdb5533e7f56afc2e978cc2": "LUSD",
+      "0x9cef9a0b1be0d289ac9f4a98ff317c33eaa84eb8": "MAI",
+      "0xd8772edbf88bba2667ed011542343b0eddacda47": "METIS",
+      "0x430ebff5e3e80a6c58e7e6ada1d90f5c28aa116d": "metis.USDT",
+      "0xa572d137666dcbadfa47c3fc41f15e90134c618c": "mETH"
+    },
+    "farms": [
+      "0xb0d502e938ed5f4df2e681fe6e419ff29631d62b",
+      "0x1c3000b8f475a958b87c73a5cc5780ab763122fc"
+    ],
+    "staking": "0xff551feddbedc0aee764139ccd9cb644bb04a6bd",
+    "euler": "0x29a56a1b8214d9cf7c5561811750d5cbdb45cc8e",
+    "evc": "0x0c9a3dd6b8f28529d72d7f9ce918d493519ee383",
+    "reul": "0xf3e621395fc714b90da337aa9108771597b4e696"
+  },
+  "56": {
+    "pools": {
+      "0x9aa83081aa06af7208dcc7a4cb72c94d057d2cda": "USDT",
+      "0x98a5737749490856b401db5dc27f522fc314a4e1": "BUSD",
+      "0x4e145a589e4c03cbe3d28520e4bf3089834289df": "USDD",
+      "0x7bfd7f2498c4796f10b6c611d9db393d3052510c": "MAI",
+      "0x68c6c27fb0e02285829e69240be16f32c5f8befe": "metis.USDT"
+    },
+    "farms": [
+      "0x3052a0f6ab15b4ae1df39962d5ddefaca86dab47",
+      "0x447f2078a1b6b2c1190b7b7af98ef4b139d41f70"
+    ],
+    "staking": "0x26727c78b0209d9e787b2f9ac8f0238b122a3098",
+    "euler": "0x7f53e2755eb3c43824e162f7f6f087832b9c9df6",
+    "evc": "0xb2e5a73cee08593d1a076a2ae7a6e02925a640ea",
+    "reul": "0x5e13d41913adf18bb2acae34228e8d21f3c2f2eb"
+  },
+  "43114": {
+    "pools": {
+      "0x1205f31718499dbf1fca446663b532ef87481fe1": "USDC",
+      "0x29e38769f23701a2e4a8ef0492e19da4604be62c": "USDT",
+      "0x1c272232df0bb6225da87f4decd9d37c32f63eea": "FRAX",
+      "0x8736f92646b2542b3e5f3c63590ca7fe313e283b": "MAI",
+      "0xeae5c2f6b25933deb62f754f239111413a0a25ef": "metis.USDT"
+    },
+    "farms": [
+      "0x8731d54e9d02c286767d56ac03e8037c07e01e98"
+    ],
+    "staking": "0x8db623d439c8c4dfa1ca94e4cd3eb8b3aaff8331",
+    "euler": "0xaf4b4c18b17f6a2b32f6c398a3910bdcd7f26181",
+    "evc": "0xddcbe30a761edd2e19bba930a977475265f36fa1",
+    "reul": "0x2e3b32730b4f6b6502bdaa9122df3b026ede5391"
+  },
+  "137": {
+    "pools": {
+      "0x1205f31718499dbf1fca446663b532ef87481fe1": "USDC",
+      "0x29e38769f23701a2e4a8ef0492e19da4604be62c": "USDT",
+      "0x1c272232df0bb6225da87f4decd9d37c32f63eea": "DAI",
+      "0x8736f92646b2542b3e5f3c63590ca7fe313e283b": "MAI"
+    },
+    "farms": [
+      "0x8731d54e9d02c286767d56ac03e8037c07e01e98"
+    ],
+    "staking": "0x4694900bdba99edf07a2e46c4093f88f9106a90d",
+    "euler": "0xb1771a13e2a13fcafa89b00335915e732b9466b7",
+    "evc": "0x90811daca4bd23fc79a87fbdff7522bed2d24b4b",
+    "reul": "0xab1ca795ddcaca7df9ec350a4ada727e8b7212bd"
+  },
+  "42161": {
+    "pools": {
+      "0x915a55e36a01285a14f05de6e81ed9ce89772f8e": "ETH",
+      "0x892785f33cdee22a30aef750f285e18c18040c3e": "USDC",
+      "0xb6cfcf89a7b22988bfc96632ac2a9d6dab60d641": "USDT",
+      "0xaa4bf442f024820b2c28cd0fd72b82c63e66f56c": "FRAX",
+      "0xf39b7be294cb36de8c510e267b82bb588705d977": "MAI",
+      "0x600e576f9d853c95d58029093a16ee49646f3ca5": "LUSD"
+    },
+    "farms": [
+      "0x9774558534036ff2e236331546691b4eb70594b1"
+    ],
+    "staking": "0x3da4f8e456ac648c489c286b99ca37b666be7c4c",
+    "euler": "0x78df1cf5bf06a7f27f2acc580b934238c1b80d50",
+    "evc": "0x6302ef0f34100cddfb5489fbcb6ee1aa95cd1066",
+    "reul": "0xfa31599a4928c2d57c0dd77dfca5da1e94e6d2d2"
+  },
+  "10": {
+    "pools": {
+      "0xd22363e3762ca7339569f3d33eade20127d5f98c": "ETH",
+      "0xdecc0c09c3b5f6e92ef4184125d5648a66e35298": "USDC",
+      "0x165137624f1f692e69659f944bf69de02874ee27": "DAI",
+      "0x368605d9c6243a80903b9e326f1cddde088b8924": "FRAX",
+      "0x2f8bc9081c7fcfec25b9f41a50d97eaa592058ae": "sUSD",
+      "0x3533f5e279bdbf550272a199a223da798d9eff78": "LUSD",
+      "0x5421fa1a48f9ff81e4580557e86c7c0d24c18036": "MAI"
+    },
+    "farms": [
+      "0x4dea9e918c6289a52cd469cac652727b7b412cd2"
+    ],
+    "staking": "0xfbb5a71025bef1a8166c9bcb904a120aa17d6443"
+  },
+  "8453": {
+    "pools": {
+      "0x28fc411f9e1c480ad312b3d9c60c22b965015c6b": "ETH",
+      "0x4c80e24119cfb836cdf0a6b53dc23f04f7e652ca": "USDC"
+    },
+    "farms": [
+      "0x06eb48763f117c7be887296cdcdfad2e4092739c"
+    ],
+    "staking": "0xdfc47dcef7e8f9ab19a1b8af3eecf000c7ea0b80",
+    "euler": "0x7f321498a801a191a93c840750ed637149ddf8d0",
+    "evc": "0x5301c7dd20bd945d2013b48ed0dee3a284ca8989",
+    "reul": "0xe08e1f00d388e201e48842e53fa96195568e6813"
+  },
+  "59144": {
+    "pools": {
+      "0xaad094f6a75a14417d39f04e690fc216f080a41a": "ETH"
+    },
+    "farms": [
+      "0x4a364f8c717caad9a442737eb7b8a55cc6cf18d8"
+    ],
+    "euler": "0x84711986fd3bf0bfe4a8e6d7f4e22e67f7f27f04",
+    "evc": "0xd8cecee9a04ea3d941a959f68fb4486f23271d09",
+    "reul": "0xe15c5f31cd7b767883f5654cdd3afac28966b0a9"
+  },
+  "5000": {
+    "pools": {
+      "0xaad094f6a75a14417d39f04e690fc216f080a41a": "USDC",
+      "0x2b60473a7c41deb80eddaafd5560e963440eb632": "USDT",
+      "0xf52b354ffdb323e0667e87a0136040e3e4d9df33": "mETH"
+    },
+    "farms": [
+      "0x352d8275aae3e0c2404d9f68f6cee084b5beb3dd"
+    ],
+    "staking": "0x02dc1042e623a8677b002981164ccc05d25d486a"
+  },
+  "130": {
+    "pools": {},
+    "farms": [],
+    "euler": "0xbad8b5bdfb2bcbcd78cc9f1573d3aad6e865e752",
+    "evc": "0x2a1176964f5d7cae5406b627bf6166664fe83c60",
+    "reul": "0x1b0e3da51b2517e09ae74cd31b708e46b9158e8b"
+  },
+  "999": {
+    "pools": {},
+    "farms": [],
+    "euler": "0xcf5552580fd364cdbbfcb5ae345f75674c59273a",
+    "evc": "0xceaa7cdcd7ddbee8601127a9abb17a974d613db4",
+    "reul": "0x14dca6543ef03b932cbd801fbfd70e42a9b6122b"
+  },
+  "80094": {
+    "pools": {},
+    "farms": [],
+    "euler": "0x5c13fb43ae9bae8470f646ea647784534e9543af",
+    "evc": "0x45334608ece7b2775136bc847eb92b5d332806a9",
+    "reul": "0x56c44d2f484a61ce92fa0bcc849feb37abfeb59c"
+  },
+  "143": {
+    "pools": {},
+    "farms": [],
+    "euler": "0xba4dd672062de8feedb665dd4410658864483f1e",
+    "evc": "0x7a9324e8f270413fa2e458f5831226d99c7477cd",
+    "reul": "0xff074349c8b89bb7362bd25c58742896d817a862"
+  },
+  "146": {
+    "pools": {},
+    "farms": [],
+    "euler": "0xf075cc8660b51d0b8a4474e3f47edac5fa034cfb",
+    "evc": "0x4860c903f6ad709c3eda46d3d502943f184d4315",
+    "reul": "0x09e6cab47b7199b9d3839a2c40654f246d518a80"
+  },
+  "9745": {
+    "pools": {},
+    "farms": [],
+    "euler": "0x42388213c6f56d7e1477632b58ae6bba9adeeea3",
+    "evc": "0x7bdbd0a7114aa42ca957f292145f6a931a345583",
+    "reul": "0xe2011f2bf6556863c3bace991efc8dac26cd84c2"
+  },
+  "60808": {
+    "pools": {},
+    "farms": [],
+    "euler": "0x046a9837a61d6b6263f54f4e27ee072ba4bdc7e4",
+    "evc": "0x59f0feec4fa474ad4ffc357cc8d8595b68abe47d",
+    "reul": "0x9f395f610af9ffc98693a0769190446180dc7192"
+  }
+}

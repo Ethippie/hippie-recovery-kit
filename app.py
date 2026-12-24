@@ -31,7 +31,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/related':
                 result=discovery.related(network,a,fetch)
             else:
-                result=network.scan(a,extra,stakes,d.get('myriad') is True)
+                result=network.scan(a,extra,stakes,d.get('myriad') is True,d.get('mode')!='quick')
         except Exception as e:return self.send({'error':'Network check failed · '+str(e)[:130]},502)
         self.send(result)
 if __name__=='__main__':
