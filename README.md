@@ -43,7 +43,15 @@ The app does not sign, broadcast, or approve any transaction. Supported successf
 
 The selected aToken addresses, underlying assets and decimals in `aave.json` come from [Aave Address Book](https://github.com/bgd-labs/aave-address-book/tree/main/src). A supply balance is not a withdrawal guarantee. See [Aave withdrawals](https://aave.com/help/supplying/withdraw-tokens). Other supported protocols are described above. Unknown token balances may include unrecognized receipt tokens.
 
-Choose a language before scanning. Changing language reloads the page and clears results. The Russian UI is at http://127.0.0.1:8765/#ru. The main scan retries an alternate RPC after provider errors and checks chain IDs. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
+The main scan retries an alternate RPC after provider errors and checks chain IDs. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
+
+## Arbswap assisted exit
+
+The English interface includes **Check & simulate next step** for the Arbitrum One WETH / USDC.e pair only. It checks the [documented V2 factory and router](https://docs.arbswap.io/arbswap/contracts/smart-contracts), token order, LP balance, reserves and allowance. It never connects a wallet or broadcasts transactions.
+
+- Zero allowance runs an exact LP approval simulation. A partial allowance requires manual review.
+- Sufficient allowance runs a full removeLiquidity simulation back to the scanned wallet. Minimums use 99.5% of the reserve estimate, rounded down. The contract deadline is ten minutes from the check. The UI hides inputs after three minutes.
+- Fees are approximate for the current step. Review transfers and permissions independently before signing. An RPC response cannot guarantee settlement. Refresh after any change.
 
 ## Safety and privacy
 

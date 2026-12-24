@@ -1,5 +1,5 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import discovery
+import discovery, portfolio
 import json,webbrowser,threading,sys,pathlib
 from engine import CHAINS,Network,split,fetch
 ROOT=pathlib.Path(__file__).parent
@@ -17,7 +17,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Host')!=HOST or self.path not in ('/','/ui.js'):return self.send({},404)
         self.send((ROOT/('index.html' if self.path=='/' else 'ui.js')).read_bytes(),200,'text/html' if self.path=='/' else 'text/javascript')
     def do_POST(self):
-        if self.path not in ('/scan','/related') or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
+        if self.path not in ('/scan','/related','/arbswap-exit') or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<4096:raise ValueError()
@@ -27,8 +27,12 @@ class Handler(BaseHTTPRequestHandler):
             extra=split(d.get('extra',''),15);stakes=split(d.get('stakes',''),5)
         except Exception:return self.send({'error':'Invalid address or network'},400)
         try:
+            if self.path=='/arbswap-exit' and i!=42161:
+                return self.send({'error':'Select Arbitrum One'},400)
             network=Network(i)
-            if self.path=='/related':
+            if self.path=='/arbswap-exit':
+                result=portfolio.arbswap_exit(network,a)
+            elif self.path=='/related':
                 result=discovery.related(network,a,fetch)
             else:
                 result=network.scan(a,extra,stakes,d.get('myriad') is True,d.get('mode')!='quick')

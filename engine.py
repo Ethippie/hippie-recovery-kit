@@ -109,7 +109,7 @@ class Network:
         return result
 
     def rpc(self, m, p):
-        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs'):
+        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs','eth_estimateGas','eth_gasPrice'):
             raise ValueError('Read only')
         # A failed log range should not disable an otherwise healthy endpoint.
         tried = set()
@@ -288,9 +288,9 @@ class Network:
             if addr(self.value(f,'e6a43905'+aw(t0)+aw(t1)))!=c:raise ValueError('Pair mismatch')
             if self.i==42161 and f==portfolio.FACTORY:
                 row.update(protocol='Arbswap',guide='Verify the pair, router and both minimum outputs. No exit simulated.')
-                if addr(self.value('0xd01319f4b65b79124549de409d36f25e04b3e551','c45a0155'))!=f:
+                if addr(self.value(portfolio.ARB_ROUTER,'c45a0155'))!=f:
                     raise ValueError('Router mismatch')
-                row['router']='0xd01319f4b65b79124549de409d36f25e04b3e551'
+                row['router']=portfolio.ARB_ROUTER
                 return row
             if self.i not in ROUTES or f[2:]!=ROUTES[self.i][0]:return row
             router='0x'+ROUTES[self.i][1]
@@ -452,6 +452,12 @@ class Network:
                     if c in verified and c in cs and c not in stakes:
                         rows.append(portfolio.row(source(c),c,'Details unavailable',str(verified[c])+' raw',
                             'Balance confirmed in base units. Retry for details before interacting.',partial=True))
+        for item in rows:
+            if (self.i==42161 and item.get('contract')==portfolio.ARB_PAIR
+                    and item.get('protocol')=='Arbswap' and item.get('kind')=='V2 LP'
+                    and tuple(item.get('tokens',[]))==portfolio.ARB_ASSETS):
+                item.update(title='WETH / USDC.e',exitCheck=True,
+                            guide='Check the current allowance and simulate the next step on Arbitrum One.')
         if self.current:
             out['backup']=True
         portfolio.attempt(notes,'Quotes',lambda:portfolio.prices(self.i,rows,fetch))

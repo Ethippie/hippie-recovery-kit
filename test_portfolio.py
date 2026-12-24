@@ -81,3 +81,60 @@ class Portfolio(unittest.TestCase):
         self.assertEqual(r['title'],'AAA / BBB')
         self.assertEqual(r['parts'],['2','30'])
         self.assertNotIn('draft',r)
+
+
+class ArbswapExit(unittest.TestCase):
+    def setUp(self):
+        self.n=Mock(i=42161,num=123)
+        self.n.rpc.side_effect=['0x10000','0x10']
+        self.n.call.return_value=[1]
+        self.data=[[int(c,16)] for c in (p.FACTORY,p.FACTORY,p.ARB_PAIR,*p.ARB_ASSETS)]
+        self.data.extend([[18],[18],[6],[100],[0],[1000],[100000,50000,1]])
+        mock=patch.object(p,'batch',return_value=self.data)
+        mock.start()
+        self.addCleanup(mock.stop)
+
+    def test_exact_approval(self):
+        result=p.arbswap_exit(self.n,W)
+        self.assertEqual(result['state'],'approve')
+        self.assertEqual(result['fields'],dict(spender=p.ARB_ROUTER,amount='100'))
+        self.n.call.assert_called_once_with(p.ARB_PAIR,'095ea7b3'+p.pad(p.ARB_ROUTER)+p.word(100),W)
+        self.assertIn('fee',result)
+
+    def test_router_mismatch(self):
+        self.data[0]=[1]
+        with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
+        self.n.call.assert_not_called()
+
+    def test_partial_permission(self):
+        self.data[9]=[50]
+        result=p.arbswap_exit(self.n,W)
+        self.assertEqual(result['state'],'partial')
+        self.assertNotIn('fields',result)
+        self.n.call.assert_not_called()
+
+    def test_remove_to_owner(self):
+        self.data[9]=[100]
+        self.n.call.return_value=[10000,5000]
+        self.n.rpc.side_effect=ConnectionError()
+        result=p.arbswap_exit(self.n,W)
+        self.assertEqual(result['state'],'remove')
+        self.assertEqual(result['fields']['to'],W)
+        self.assertEqual(result['fields']['amountAMin'],'9950')
+        self.assertEqual(result['fields']['amountBMin'],'4975')
+        self.assertNotIn('fee',result)
+        target,code,sender=self.n.call.call_args.args
+        self.assertEqual((target,code[:8],sender),(p.ARB_ROUTER,'baa2abde',W))
+        self.assertEqual(code[-128:-64],p.pad(W))
+
+    def test_failed_checks(self):
+        self.n.i=1
+        with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
+        self.n.i=42161
+        self.n.call.return_value=[0]
+        with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
+        self.data[9]=[100]
+        self.n.call.return_value=[9949,5000]
+        with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
+        self.data[3]=None
+        with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)

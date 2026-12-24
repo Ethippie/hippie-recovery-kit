@@ -379,3 +379,70 @@ def record(out,c,label,data):
             return
         if 0<=pid<10000 and pid not in entry.get('pids',[]):
             entry.setdefault('pids',[]).append(pid)
+
+
+# Arbitrum One V2 fork, https://docs.arbswap.io/arbswap/contracts/smart-contracts
+ARB_ROUTER='0xd01319f4b65b79124549de409d36f25e04b3e551'
+ARB_PAIR='0x6e8aee8ed658fdcbbb7447743fdd98152b3453a0'
+ARB_ASSETS=('0x82af49447d8a07e3bd95bd0d56f35241523fbab1',
+            '0xff970a61a04b1ca14834a43f5de4533ebddb5cc8')
+
+
+def arbswap_exit(n,wallet):
+    """Read-only preflight. No client-supplied targets, recipient, or calldata."""
+    if n.i!=42161:
+        raise ValueError('Select Arbitrum One')
+    started=int(time.time())
+    pair,router=ARB_PAIR,ARB_ROUTER
+    a,b=ARB_ASSETS
+    checks=[(router,'c45a0155'),(pair,'c45a0155'),
+            (FACTORY,'e6a43905'+pad(a)+pad(b)),(pair,'0dfe1681'),(pair,'d21220a7'),
+            (pair,'313ce567'),(a,'313ce567'),(b,'313ce567'),
+            (pair,'70a08231'+pad(wallet)),(pair,'dd62ed3e'+pad(wallet)+pad(router)),
+            (pair,'18160ddd'),(pair,'0902f1ac')]
+    data=batch(n,checks,[])
+    if not all(data) or any(len(x)!=1 for x in data[:-1]) or len(data[-1])!=3:
+        raise ValueError('Pool data incomplete. Retry before interacting.')
+    values=[x[0] for x in data[:-1]]
+    if values[:8]!=[int(t,16) for t in (FACTORY,FACTORY,pair,a,b)]+[18,18,6]:
+        raise ValueError('Unexpected router, pair or assets. Stop here.')
+    lp,allowance,supply=values[8:]
+    if not 0<lp<=supply:
+        raise ValueError('No valid LP balance. Rescan the wallet.')
+    expected=[r*lp//supply for r in data[-1][:2]]
+    mins=[v*995//1000 for v in expected]
+    if not all(mins):
+        raise ValueError('Position too small to set nonzero minimums.')
+    out=dict(block=n.num,router=router,pair=pair,owner=wallet,lp=units(lp),allowance=units(allowance),
+             estimated=[units(expected[0]),units(expected[1],6)])
+    if allowance<lp:
+        if allowance:
+            return dict(out,state='partial')
+        target=pair
+        code='095ea7b3'+pad(router)+word(lp)
+        fields=dict(spender=router,amount=str(lp))
+        state='approve'
+        if n.call(pair,code,wallet)!=[1]:
+            raise ValueError('Approval simulation did not return true.')
+    else:
+        deadline=started+600
+        fields=dict(tokenA=a,tokenB=b,liquidity=str(lp),amountAMin=str(mins[0]),
+                    amountBMin=str(mins[1]),to=wallet,deadline=str(deadline))
+        code='baa2abde'+pad(a)+pad(b)+word(lp)+word(mins[0])+word(mins[1])+pad(wallet)+word(deadline)
+        target=router
+        state='remove'
+        result=n.call(router,code,wallet)
+        if len(result)!=2 or any(x<m for x,m in zip(result,mins)):
+            raise ValueError('Withdrawal simulation failed minimums.')
+        out.update(receive=[units(result[0]),units(result[1],6)],deadline=deadline)
+    tx=dict(to=target,data='0x'+code,**{'from':wallet})
+    try:
+        gas=int(n.rpc('eth_estimateGas',[tx]),16)
+        price=int(n.rpc('eth_gasPrice',[]),16)
+        if gas and price:
+            out['fee']=units(gas*price)
+    except Exception:
+        pass
+    if time.time()>started+180:
+        raise ValueError('Stale check. Refresh before continuing.')
+    return dict(out,state=state,fields=fields,target=target,expires=started+180)
