@@ -1,0 +1,36 @@
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import json,webbrowser,threading,sys,pathlib
+from engine import CHAINS,Network,split
+ROOT=pathlib.Path(__file__).parent
+HOST='127.0.0.1:8765'
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def send(self,data,code=200,typ='application/json'):
+        self.send_response(code)
+        self.send_header('Content-Type',typ+'; charset=utf-8')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(data if isinstance(data,bytes) else json.dumps(data).encode())
+    def do_GET(self):
+        if self.headers.get('Host')!=HOST or self.path not in ('/','/ui.js'):return self.send({},404)
+        self.send((ROOT/('index.html' if self.path=='/' else 'ui.js')).read_bytes(),200,'text/html' if self.path=='/' else 'text/javascript')
+    def do_POST(self):
+        if self.path!='/scan' or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
+        try:
+            n=int(self.headers.get('Content-Length',0))
+            if not 0<n<4096:raise ValueError()
+            d=json.loads(self.rfile.read(n));i=int(d['id'])
+            if i not in CHAINS:raise ValueError()
+            a,=split(d['wallet'],1)
+            extra=split(d.get('extra',''),15);stakes=split(d.get('stakes',''),5)
+        except Exception:return self.send({'error':'Invalid address or network'},400)
+        try:result=Network(i).scan(a,extra,stakes,d.get('myriad') is True)
+        except Exception as e:return self.send({'error':'Network check failed · '+str(e)[:130]},502)
+        self.send(result)
+if __name__=='__main__':
+    server=ThreadingHTTPServer(('127.0.0.1',8765),Handler)
+    print('http://'+HOST+'   Ctrl+C to stop')
+    if '--no-browser' not in sys.argv:threading.Timer(.5,webbrowser.open,args=['http://'+HOST]).start()
+    try:server.serve_forever()
+    except KeyboardInterrupt:server.server_close()
