@@ -19,15 +19,16 @@ select{font:inherit;color:inherit;padding:9px 16px;border:1px solid #bec9bd;bord
 .exit h3{margin-top:0}.exit button{padding:10px 15px}.exit .field{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #d5dacd;padding:8px 0;gap:6px}
 .field code{display:block;user-select:all}.field button{padding:6px 10px;font-size:12px}
 .exit .notice{background:#ffefd6}.exit a{display:inline-block;margin:4px 0}
+.wallet-recovery{border-top:1px solid #d5dacd;margin-top:12px;padding-top:12px}.wallet-recovery input{width:100%;padding:10px;border:1px solid #bccaba;border-radius:8px}.wallet-status{overflow-wrap:anywhere}
 </style>
-<main><header><b class="logo">☮ Hippie</b><span class="tag">READ ONLY</span></header>
-<h1>DeFi Recovery Kit</h1><p>Find DeFi deposits and check exit options. No wallet connection or signing.</p>
+<main><header><b class="logo">☮ Hippie</b><span class="tag">SCAN &amp; RECOVER</span></header>
+<h1>DeFi Recovery Kit</h1><p>Find DeFi deposits and recover supported positions. Scan any public address without connecting a wallet.</p>
 <form><label for="wallets"><b>Public wallet addresses</b></label><textarea id="wallets" rows="2" placeholder="0x…  ·  One address per line, up to 100" autocomplete="off" spellcheck="false"></textarea>
 <label for="agw"><b id="agwlabel">Abstract Global Wallet (optional)</b></label><textarea id="agw" rows="1" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea><p id="agwhint">Abstract checks registered wallets found through transfers and delegation. Add your portal address if known.</p><div class="line"><label for="mode"><b id="modeTitle">Scan mode</b></label><select id="mode"><option value="quick">Quick scan</option><option value="deep">Deep scan</option></select></div><p id="modehint"></p>
 <div class="line"><b id="chains">Networks</b><button type="button" class="alt" id="all">Select all</button></div><div id="nets"></div>
 <details><summary>Check specific contracts</summary><p>These addresses are checked on each selected network. Use one network for a targeted scan.</p><label>Tokens, vaults or V2 pairs · up to 15<textarea id="extra" rows="2"></textarea></label><label>StakingRewards contracts · up to 5<textarea id="stakes" rows="2"></textarea></label><label><input id="myriad" type="checkbox" checked> Include Myriad markets on Abstract</label></details>
-<p>Never paste a seed phrase or private key. RPC providers, explorers and enabled protocol APIs can see your queries. No wallet connection or signatures.</p>
+<p>Never paste a seed phrase or private key. RPC providers, explorers and enabled protocol APIs can see your queries. A wallet is only needed when you choose to recover funds.</p>
 <div class="line"><button id="run">Scan wallets →</button><button type="button" id="stop" hidden>Stop</button></div></form>
 <div class="line"><b id="status" role="status"></b><button hidden id="save">Export JSON ↓</button></div><progress hidden></progress><aside></aside><section></section>
 <footer>Coverage is partial. An empty scan cannot rule out other funds. A successful simulation does not guarantee a safe transaction or payout. Always verify contracts, recipients and expected balance changes.</footer></main>
-<script src="/ui.js"></script></html>
+<script src="/recovery.js"></script><script src="/ui.js"></script></html>

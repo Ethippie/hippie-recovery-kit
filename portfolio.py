@@ -445,4 +445,4 @@ def arbswap_exit(n,wallet):
         pass
     if time.time()>started+180:
         raise ValueError('Stale check. Refresh before continuing.')
-    return dict(out,state=state,fields=fields,target=target,expires=started+180)
+    return dict(out,state=state,fields=fields,target=target,expires=started+180,tx=dict(tx,value='0x0'),lp_raw=str(lp),allowance_raw=str(allowance))

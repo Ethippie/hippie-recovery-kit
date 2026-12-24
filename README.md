@@ -2,7 +2,7 @@
 
 Find forgotten on-chain positions and investigate ways to recover funds from protocols with unavailable frontends.
 
-**Early MVP** · Free and open source · Read-only wallet checks
+**Early MVP** · Free and open source · Read-only scanning · Optional wallet recovery
 
 ## Quick start
 
@@ -39,7 +39,7 @@ Pendle receives the public wallet address. Optionally set DEBANK_ACCESS_KEY in y
 | StakingRewards | Manually provided contract addresses |
 | Myriad on Abstract | Supported USDC.e market claims and trace-based payout verification |
 
-The app does not sign, broadcast, or approve any transaction. Supported successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.
+Scanning is read-only. For the supported Arbswap route, an injected wallet can submit user-confirmed transactions directly. The Python server never signs or broadcasts transactions. Other successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.
 
 The selected aToken addresses, underlying assets and decimals in `aave.json` come from [Aave Address Book](https://github.com/bgd-labs/aave-address-book/tree/main/src). A supply balance is not a withdrawal guarantee. See [Aave withdrawals](https://aave.com/help/supplying/withdraw-tokens). Other supported protocols are described above. Unknown token balances may include unrecognized receipt tokens.
 
@@ -47,11 +47,19 @@ The main scan retries an alternate RPC after provider errors and checks chain ID
 
 ## Arbswap assisted exit
 
-The English interface includes **Check & simulate next step** for the Arbitrum One WETH / USDC.e pair only. It checks the [documented V2 factory and router](https://docs.arbswap.io/arbswap/contracts/smart-contracts), token order, LP balance, reserves and allowance. It never connects a wallet or broadcasts transactions.
+The English interface includes **Recover funds** for the Arbitrum One WETH / USDC.e pair only. It checks the [documented V2 factory and router](https://docs.arbswap.io/arbswap/contracts/smart-contracts), token order, LP balance, reserves and allowance.
+
+1. Scan the owner address on Arbitrum One. Open the result and select Recover funds.
+2. Connect an injected EIP-1193 wallet (Rabby or MetaMask, discovered through EIP-6963 or the legacy provider). Use the browser where the extension is installed. No seed phrase is needed.
+3. Review the exact ALP approval and confirm it in the wallet if required. The app checks the receipt and refreshes the withdrawal simulation.
+4. Review the minimum WETH and USDC.e amounts and your own recipient address. Press Remove liquidity, then confirm separately in the wallet.
+5. The app checks the transaction and receipt against the known pair, router and transfer events. It reports the amounts received only when the expected transfers are verified.
+
+No application fee or intermediate wallet is used. Network gas is charged by the wallet. The browser independently reconstructs the calldata, checks account/chain/balance/allowance and calls the wallet's RPC for a latest-state simulation before requesting each transaction. The wallet chooses the gas settings and must show the expected transfers. A pending hash (or unknown submission marker) is stored locally to avoid accidental resubmission. If a transaction was replaced, enter the replacement hash from wallet activity. Never clear tracking before checking pending activity. Manual Arbiscan instructions remain available.
 
 - Zero allowance runs an exact LP approval simulation. A partial allowance requires manual review.
-- Sufficient allowance runs a full removeLiquidity simulation back to the scanned wallet. Minimums use 99.5% of the reserve estimate, rounded down. The contract deadline is ten minutes from the check. The UI hides inputs after three minutes.
-- Fees are approximate for the current step. Review transfers and permissions independently before signing. An RPC response cannot guarantee settlement. Refresh after any change.
+- Sufficient allowance runs a full removeLiquidity simulation back to the scanned wallet. Minimums use 99.5% of the reserve estimate, rounded down. The contract deadline is ten minutes from the check. The UI expires the reviewed inputs after three minutes. A pending transaction remains trackable.
+- Fees are approximate for the current step. Review transfers and permissions independently before signing. A simulated RPC response cannot guarantee settlement. Refresh after any change.
 
 ## Safety and privacy
 
@@ -83,3 +91,5 @@ Eight networks are selected by default. You can also enter just the portal addre
 The StakeLand check reads [sMEME](https://www.stakeland.com/about) directly and estimates value from a DefiLlama MEME quote no older than an hour. Rewards and unstake simulation are excluded. NFT transfer candidates are checked by ownerOf or ERC-1155 balance when identified. An NFT can also represent a V3 position. Off-chain points and unsupported protocols may be missing.
 
 Main interaction history covers up to three pages. Token transfer discovery and Routescan fallback on Ethereum cover up to five pages per feed. RPCs and explorers see public addresses. DefiLlama receives only the MEME token identifier. AGW constants follow @abstract-foundation/agw-client 1.12.3.
+
+Optional browser regression tests: install Python Playwright, install Chromium with `python -m playwright install chromium`, then run `python wallet_browser_test.py`. Tests use simulated injected providers and never submit real transactions.

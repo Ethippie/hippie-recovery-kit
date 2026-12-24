@@ -60,6 +60,11 @@ function render(r){
  if(r.source){
   add(el,'p','Possible AGW · ownership unverified. Found via '+(r.source==='transfer'?'transfer':'delegation')+' · '+r.parent,'notice')
  }else if(r.manual)add(el,'p','Manually added Abstract address')
+ if(r.id===42161&&Recovery.hasPending(r.wallet)&&!r.rows?.some(x=>x.exitCheck)){
+  const tracking=add(el,'div','','exit')
+  add(tracking,'h3','Arbswap transaction tracking')
+  Recovery.resume(tracking,r.wallet,()=>add(tracking,'p','Run a new scan to refresh the position.'))
+ }
  if(r.error){
   add(el,'small',r.wallet)
   add(el,'p','Network unavailable. Retry later or use another RPC.','notice')
@@ -202,16 +207,33 @@ function arbswapCard(parent,r,row){
  box.insertBefore(box.lastChild,assets)
  amounts(row.parts)
  add(box,'p','1. Check pool and allowance → 2. Approve only if needed → 3. Simulate removal')
- const run=add(box,'button','Check & simulate next step')
+ const run=add(box,'button','Recover funds')
  run.type='button'
  const result=add(box,'div')
+ const walletArea=add(box,'div')
  result.setAttribute('aria-live','polite')
- let timer
+ let timer,cleanup
  function expire(){
   result.replaceChildren()
   add(result,'p','This check has expired. Refresh for current values.','notice')
  }
+ function finished(){
+  clearTimeout(timer)
+  result.replaceChildren()
+  run.hidden=true
+  add(result,'p','Withdrawal confirmed. Scan again to update the position and wallet balances.')
+ }
+ function mountWallet(data){
+  if(cleanup)cleanup()
+  walletArea.replaceChildren()
+  cleanup=Recovery.mount(walletArea,r.wallet,data,()=>run.click(),finished)
+ }
+ cleanup=Recovery.resume(walletArea,r.wallet,()=>run.click(),finished)
  run.onclick=async()=>{
+  if(cleanup)cleanup()
+  walletArea.replaceChildren()
+  cleanup=Recovery.resume(walletArea,r.wallet,()=>run.click(),finished)
+  if(cleanup)return
   clearTimeout(timer)
   result.replaceChildren()
   run.disabled=true
@@ -236,12 +258,22 @@ function arbswapCard(parent,r,row){
     'Approval simulation passed. Withdrawal is still untested. Only approve the exact ALP amount below. Never approve WETH or USDC.e for this step.':
     'Removal simulation returned '+data.receive[0]+' WETH + '+data.receive[1]+' USDC.e. Check both incoming transfers in your wallet preview. A router response alone cannot confirm payment.')
    add(result,'p',data.fee?'Estimated gas for this step: '+data.fee+' ETH':'Gas estimate unavailable. Check the fee in your wallet.')
-   add(result,'p','Nothing was sent. If you choose to proceed, open the '+(approval?'LP token':'router')+' on Arbiscan. Use the same wallet and select '+(approval?'approve':'removeLiquidity')+' under Write Contract. Enter these raw values exactly. Send 0 ETH.')
-   add(result,'small','Contract for this step')
-   add(result,'p',data.target)
-   if(!approval)add(result,'p','Minimums allow 0.5% below the reserve estimate, rounded down. Deadline: '+new Date(data.deadline*1000).toLocaleString('en-US')+'.')
+   if(approval){
+    add(result,'p','Exact ALP allowance: '+data.lp+' ALP. Spender: '+data.fields.spender)
+   }else{
+    const fmt=(raw,dec)=>{const s=String(raw).padStart(dec+1,'0');return s.slice(0,-dec)+'.'+s.slice(-dec)}
+    add(result,'p','Minimum received: '+fmt(data.fields.amountAMin,18)+' WETH + '+fmt(data.fields.amountBMin,6)+' USDC.e')
+    add(result,'p','Recipient: '+data.fields.to)
+   }
+   mountWallet(data)
+   const manual=add(result,'details')
+   add(manual,'summary','Manual recovery via Arbiscan')
+   add(manual,'p','Only use this fallback if no recovery transaction is pending. Open the '+(approval?'LP token':'router')+' on Arbiscan. Use the same wallet and select '+(approval?'approve':'removeLiquidity')+' under Write Contract. Enter these raw values exactly. Send 0 ETH.')
+   add(manual,'small','Contract for this step')
+   add(manual,'p',data.target)
+   if(!approval)add(manual,'p','Minimums allow 0.5% below the reserve estimate, rounded down. Deadline: '+new Date(data.deadline*1000).toLocaleString('en-US')+'.')
    for(const [name,value] of Object.entries(data.fields)){
-    const field=add(result,'div','','field'),text=add(field,'div')
+    const field=add(manual,'div','','field'),text=add(field,'div')
     add(text,'small',name)
     add(text,'code',value)
     const copy=add(field,'button','Copy')
@@ -252,8 +284,8 @@ function arbswapCard(parent,r,row){
      catch{copy.textContent='Select value'}
     }
    }
-   add(result,'p',approval?'Verify the spender and amount in Rabby. After approval confirms, run the check again to simulate removal.':'Verify the recipient is your address and both minimums are positive. Stop if your wallet shows unexpected permissions or transfers.','notice')
-   link(result,'https://arbiscan.io/address/'+data.target+'#writeContract',approval?'View ALP on Arbiscan ↗':'View router on Arbiscan ↗','action')
+   add(manual,'p',approval?'Verify the spender and amount in Rabby. After approval confirms, run the check again to simulate removal.':'Verify the recipient is your address and both minimums are positive. Stop if your wallet shows unexpected permissions or transfers.','notice')
+   link(manual,'https://arbiscan.io/address/'+data.target+'#writeContract',approval?'View ALP on Arbiscan ↗':'View router on Arbiscan ↗','action')
    const ttl=data.expires*1000-Date.now()
    if(ttl<=0)return expire()
    timer=setTimeout(expire,Math.min(ttl,180000))

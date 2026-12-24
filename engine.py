@@ -99,7 +99,10 @@ class Network:
                 raise RuntimeError('Contract reverted')
             raise ValueError('Provider rejected '+method)
         result = r.get('result')
-        if method == 'eth_getLogs':
+        if method in ('eth_getTransactionReceipt','eth_getTransactionByHash'):
+            if result is not None and not isinstance(result,dict):
+                raise ValueError('Malformed transaction response')
+        elif method == 'eth_getLogs':
             if not isinstance(result, list):
                 raise ValueError('Malformed log response')
         elif not isinstance(result, str) or not re.fullmatch('0x[0-9a-fA-F]*', result):
@@ -109,7 +112,7 @@ class Network:
         return result
 
     def rpc(self, m, p):
-        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs','eth_estimateGas','eth_gasPrice'):
+        if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs','eth_estimateGas','eth_gasPrice','eth_getTransactionReceipt','eth_getTransactionByHash'):
             raise ValueError('Read only')
         # A failed log range should not disable an otherwise healthy endpoint.
         tried = set()
