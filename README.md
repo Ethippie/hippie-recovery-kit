@@ -19,13 +19,15 @@ Paste public wallet addresses, choose your networks, and scan. Expand results to
 
 ## Search modes
 
-Quick checks supported contracts directly. These include StakeLand, Arbswap on Arbitrum (up to 500 pairs), selected Stargate pools and farms, Aave supplies and variable debt, Euler collateral, controllers and rEUL balances, and the Veranta avUSDC vault on Base. Pendle market candidates come from the Pendle API and are checked against portfolio token balances. Abstract also runs discovery in Quick mode.
+Quick checks supported contracts directly. These include StakeLand, Fuel Points Phase 1 deposits on Ethereum (ETH and 26 selected ERC-20 assets), Arbswap on Arbitrum (up to 500 pairs), selected Stargate pools and farms, Aave supplies and variable debt, Euler collateral, controllers and rEUL balances, and the Veranta avUSDC vault on Base. Pendle market candidates come from the Pendle API and are checked against portfolio token balances. Abstract also runs discovery in Quick mode.
 
 Deep adds token and NFT discovery, history, possible farm deposits and up to 2,000 Euler vaults per supported network. Check partial scan warnings. A reward token held by the wallet may still be locked. Dollar estimates from DefiLlama use token addresses and can be missing. Historical interactions alone do not count as positions.
 
 Pendle receives the public wallet address. Optionally set DEBANK_ACCESS_KEY in your local environment for a separate DeBank Pro report on supported chains. This sends public addresses to DeBank and may consume paid API credits on each scan. External results can overlap direct checks. Keep your key out of reports and source control.
 
 ## Coverage
+
+Fuel checks the verified Ethereum pre-deposit proxy ledger directly and simulates a withdrawal back to the scanned wallet for nonzero deposits. A successful call does not verify a transfer. Fuel Ignition (FuelVM) itself is not scanned. Asset list is from [Fuel Labs verified assets](https://github.com/FuelLabs/verified-assets/blob/main/ASSETS.md) and its [Phase 1 announcement](https://paragraph.com/@fuel-labs-2/introducing-the-fuel-points-program).
 
 | Capability | Current support |
 | --- | --- |

@@ -51,6 +51,41 @@ REG=json.loads(Path(__file__).with_name('networks.json').read_text())
 FACTORY='0xd394e9cc20f43d2651293756f8d320668e850f1b'
 CHEF='0x41210a7c9853da7a65cad516c32c25fa5c7eb0b0'
 VERANTA='0x944766f715b51967e56afde5f0aa76ceacc9e7f9'
+# Fuel Points Phase 1 pre-deposit proxy (Ethereum L1).
+# https://paragraph.com/@fuel-labs-2/introducing-the-fuel-points-program
+# https://github.com/FuelLabs/verified-assets/blob/main/ASSETS.md (Ethereum L1)
+# Verified implementation ABI: 0xd2F5Cc4A954fE75c736aF92c2974C746F0229DDF
+FUEL_PREDEPOSIT='0x19b5cc75846bf6286d599ec116536a333c4c2c14'
+ZERO='0x'+'0'*40
+FUEL_ASSETS={
+    ZERO: ('ETH',18),
+    '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': ('WETH',18),
+    '0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee': ('weETH',18),
+    '0xa1290d69c65a6fe4df752f95823fae25cb99e5a7': ('rsETH',18),
+    '0xae78736cd615f374d3085123a210448e74fc6393': ('rETH',18),
+    '0xa2e3356610840701bdf5611a53974510ae27e2e1': ('wbETH',18),
+    '0x7a4effd87c2f3c55ca251080b1343b605f327e3a': ('rstETH',18),
+    '0x5fd13359ba15a84b76f7f87568309040176167cd': ('amphrETH',18),
+    '0x4041381e947cfd3d483d67a25c6aa9dc924250c5': ('Manta mBTC',18),
+    '0x8cdf550c04bc9b9f10938368349c9c8051a772b6': ('Manta mETH',18),
+    '0x3f24e1d7a973867fc2a03fe199e5502514e0e11e': ('Manta mUSD',18),
+    '0xf469fbd2abcd6b9de8e169d128226c0fc90a012e': ('pumpBTC',8),
+    '0xc96de26018a54d51c097160568752c4e3bd6c364': ('FBTC',8),
+    '0x7a56e1c57c7475ccf742a1832b028f0456652f97': ('SolvBTC',18),
+    '0xd9d920aa40f578ab794426f5c90f6c731d159def': ('SolvBTC.BBN',18),
+    '0xd5f7838f5c461feff7fe49ea5ebaf7728bb0adfa': ('Mantle mETH',18),
+    '0x83f20f44975d03b1b09e64809b757c47f942beea': ('sDAI',18),
+    '0xdac17f958d2ee523a2206206994597c13d831ec7': ('USDT',6),
+    '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': ('USDC',6),
+    '0x4c9edd5852cd905f086c759e8383e09bff1e68b3': ('USDe',18),
+    '0x9d39a5de30e57443bff2a8307a4256c8797a3497': ('sUSDe',18),
+    '0x82f5104b23ff2fa54c2345f821dac9369e9e0b26': ('rsUSDe',18),
+    '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0': ('wstETH',18),
+    '0xbf5495efe5db9ce00f80364c8b423567e58d2110': ('ezETH',18),
+    '0x8c9532a60e0e7c6bbd2b2c1303f63ace1c3e9811': ('pzETH',18),
+    '0x84631c0d0081fde56deb72f6de77abbfb6a9f93a': ('Re7LRT',18),
+    '0xbeef69ac7870777598a04b2bd4771c71212e6abc': ('steakLRT',18),
+}
 PENDLE='https://api-v2.pendle.finance/core/v1/'
 SLUG={1:'ethereum',42161:'arbitrum',43114:'avax',8453:'base',5000:'mantle',
       534352:'scroll',56:'bsc',137:'polygon',10:'optimism',59144:'linea',146:'sonic'}
@@ -235,6 +270,41 @@ def pendle(n,a,notes,rows,fetch,report):
     report['Pendle markets']=count
 
 
+def fuel_predeposits(n,a,notes,rows,report):
+    """Read the Phase 1 deposit ledger, independently of wallet token balances."""
+    if n.i != 1:
+        return
+    assets=list(FUEL_ASSETS)
+    results=batch(n,[(FUEL_PREDEPOSIT,'d4fac45d'+pad(a)+pad(t)) for t in assets],notes)
+    checked=0
+    for t,b in zip(assets,results):
+        if b is None or len(b)!=1 or not 0<=b[0]<2**240:
+            continue
+        checked+=1
+        if not b[0]:
+            continue
+        symbol,decimals=FUEL_ASSETS[t]
+        item=row('Fuel',FUEL_PREDEPOSIT,'Legacy pre-deposit · '+symbol,
+                 units(b[0],decimals)+' '+symbol,
+                 'Legacy Fuel Points Phase 1 deposit on Ethereum. On Etherscan, inspect '
+                 'the verified proxy and its withdraw(token, to, amount) method. '
+                 'Verify your own recipient, the raw amount, and payout in your wallet. No automatic exit.',
+                 tokens=[t],raw=str(b[0]),
+                 withdrawal_parameters={'token':t,'to':a,'amount':str(b[0])})
+        item['status']='Deposit balance verified'
+        rows.append(item)
+        try:
+            tx={'from':a,'to':FUEL_PREDEPOSIT,
+                'data':'0x7bdbd122'+pad(t)+pad(a)+word(b[0])}
+            if n.rpc('eth_call',[tx,n.block])!='0x':
+                raise ValueError('Unexpected withdraw response')
+            item['status']='Withdraw call passed · payout unverified'
+        except Exception:
+            item['reason']='Withdrawal simulation unavailable or reverted. Do not treat this balance as a confirmed payout.'
+    report['Fuel predeposit assets']=checked
+    if checked!=len(assets):
+        notes.append(f'Fuel pre-deposit checks incomplete: {checked}/{len(assets)} assets.')
+
 def classify(n,a,market,notes,deep,fetch):
     rows,report,known=[],{},{}
     r=REG.get(str(n.i),{})
@@ -255,6 +325,8 @@ def classify(n,a,market,notes,deep,fetch):
                 rows.append(row('Aave V3',c,'Debt · '+meta['symbol'],units(b,meta['decimals']),
                                 'Check health factor and repayment requirements.',liability=True))
     jobs=[]
+    if n.i==1:
+        jobs.append(('Fuel',lambda:fuel_predeposits(n,a,notes,rows,report)))
     if n.i==42161:
         jobs.extend([('Arbswap',lambda:known.update(arbswap(n,a,notes,report))),
                      ('Arbswap farms',lambda:farm(n,a,CHEF,'Arbswap',notes,rows,report))])
@@ -338,7 +410,7 @@ def prices(i,rows,fetch):
         except Exception:
             continue
         if len(values)==len(assets) and all(v.is_finite() and v>0 for v in values):
-            quotes.append((item,[(SLUG[i]+':'+t,v) for t,v in zip(assets,values)]))
+            quotes.append((item,[('coingecko:ethereum' if i==1 and t==ZERO else SLUG[i]+':'+t,v) for t,v in zip(assets,values)]))
     ids=list(dict.fromkeys(t for _,pairs in quotes for t,v in pairs))
     if not ids:
         return

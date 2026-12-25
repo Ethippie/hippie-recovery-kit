@@ -160,8 +160,10 @@ form.onsubmit=async e=>{
      add($('aside'),'p','Additional AGW candidate, scan manually: '+candidate.wallet,'notice')
     }
    }
-   if(data.notes.length||(!data.self&&!data.accounts.length)){
-    add($('aside'),'p',t.wallet.slice(0,8)+'… · '+'AGW search limited. Add the portal address if missing.','notice')
+   if(data.notes.length){
+    add($('aside'),'p',t.wallet.slice(0,8)+'… · Abstract wallet lookup incomplete. '+data.notes.join(' ')+' Add the portal address if needed.','notice')
+   }else if(!data.self&&!data.accounts.length){
+    add($('aside'),'small',t.wallet.slice(0,8)+'… · No linked Abstract wallet found. If you use Abstract Portal, add its address manually.')
    }
    progress()
   }catch{

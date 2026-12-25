@@ -138,3 +138,48 @@ class ArbswapExit(unittest.TestCase):
         with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
         self.data[3]=None
         with self.assertRaises(ValueError):p.arbswap_exit(self.n,W)
+
+
+class FuelPredeposit(unittest.TestCase):
+    @patch.object(p,'batch')
+    def test_native_deposit_and_own_recipient(self,batch):
+        n=Mock(i=1,block='0xa')
+        n.rpc.return_value='0x'
+        rows,notes,report=[],[],{}
+        batch.return_value=[[10**16]]+[[0]]*(len(p.FUEL_ASSETS)-1)
+        p.fuel_predeposits(n,W,notes,rows,report)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['amount'],'0.01 ETH')
+        self.assertEqual(rows[0]['withdrawal_parameters']['to'],W)
+        self.assertEqual(rows[0]['status'],'Withdraw call passed · payout unverified')
+        self.assertEqual(batch.call_args.args[1][0],(p.FUEL_PREDEPOSIT,'d4fac45d'+p.pad(W)+p.word(0)))
+        self.assertEqual(n.rpc.call_args.args,('eth_call',[{'from':W,'to':p.FUEL_PREDEPOSIT,'data':'0x7bdbd122'+p.word(0)+p.pad(W)+p.word(10**16)},'0xa']))
+        self.assertEqual(report['Fuel predeposit assets'],len(p.FUEL_ASSETS))
+
+    @patch.object(p,'batch')
+    def test_zero_and_partial_results(self,batch):
+        n=Mock(i=1)
+        batch.return_value=[[0],None]+[[0]]*(len(p.FUEL_ASSETS)-2)
+        rows,notes,report=[],[],{}
+        p.fuel_predeposits(n,W,notes,rows,report)
+        self.assertEqual(rows,[])
+        self.assertTrue(notes)
+        n.rpc.assert_not_called()
+
+    @patch.object(p,'batch')
+    def test_token_kept_if_withdraw_reverts(self,batch):
+        n=Mock(i=1,block='0xa')
+        n.rpc.side_effect=RuntimeError('Contract reverted')
+        assets=list(p.FUEL_ASSETS)
+        i=assets.index('0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48')
+        batch.return_value=[[10**6 if j==i else 0] for j in range(len(assets))]
+        rows=[]
+        p.fuel_predeposits(n,W,[],rows,{})
+        self.assertEqual(rows[0]['amount'],'1 USDC')
+        self.assertEqual(rows[0]['status'],'Deposit balance verified')
+        self.assertIn('simulation',rows[0]['reason'])
+
+    @patch.object(p,'batch')
+    def test_other_network_ignored(self,batch):
+        p.fuel_predeposits(Mock(i=8453),W,[],[],{})
+        batch.assert_not_called()
