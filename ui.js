@@ -31,25 +31,55 @@ function debug(el,data,label='Technical details'){
  add(d,'summary',label)
  add(d,'pre',typeof data==='string'?data:JSON.stringify(data,null,2))
 }
+// Links are explicitly curated, never taken from unknown token metadata or index responses.
+const protocolLinks={
+ 'StakeLand':['https://www.stakeland.com/','Open StakeLand'],
+ 'Aave V3':['https://app.aave.com/','Open Aave'],
+ 'Uniswap V2':['https://app.uniswap.org/positions','Open Uniswap'],
+ 'Uniswap V3':['https://app.uniswap.org/positions','Open Uniswap'],
+ 'Pendle V2':['https://app.pendle.finance/trade/pools','Open Pendle'],
+ 'Symbiotic':['https://app.symbiotic.fi/','Open Symbiotic'],
+ 'Veranta':['https://www.veranta.xyz/staking','Open Veranta'],
+ 'Stargate':['https://stargate.finance/','Open Stargate'],
+ 'Euler':['https://app.euler.finance/','Open Euler'],
+ 'ether.fi':['https://app.ether.fi/','Open ether.fi'],
+ 'Lido':['https://stake.lido.fi/','Open Lido'],
+ 'Sky · sUSDS':['https://app.sky.money/','Open Sky'],
+ 'Myriad':['https://myriad.markets/','Open Myriad'],
+ 'Fuel':['https://docs.fuel.network/','Fuel documentation']
+}
 function position(el,r,row){
- const d=add(el,'details'), name=row.protocol||row.kind
- const s=add(d,'summary',name+' · '+row.title)
+ const d=add(el,'details','','position-card'), name=row.protocol||row.kind, route=ExitFlow.route(r,row)
+ const s=add(d,'summary','','position-summary')
+ const info=add(s,'div','','position-info')
+ add(info,'strong',name)
+ add(info,'span',row.title,'asset-label')
+ const value=add(s,'div','','position-value')
+ add(value,'strong',row.usd?(row.usd==='<0.01'?'< $0.01':'$'+row.usd):row.amount)
+ if(row.usd)add(value,'span',row.amount,'asset-label')
+ const chip=add(s,'span',row.exitCheck||route?'Recovery route':row.wallet_receipt?'Wallet receipt':row.candidate?'Unverified':row.kind==='Token'?'Wallet token':row.liability?'Debt':'Manual exit','position-chip')
+ if(row.exitCheck||route)chip.classList.add('route-available')
  if(row.protocol==='StakeLand'||row.exitCheck)d.open=true
- add(s,'span',row.amount+(row.usd?(row.usd==='<0.01'?' < $0.01':' ≈ $'+row.usd):'')+'  ·  '+row.status.replaceAll('_',' '))
+ add(d,'p',row.status.replaceAll('_',' '),'position-status')
  if(row.exitCheck){
   arbswapCard(d,r,row)
  }else if(row.kind!=='Token'){
   add(d,'b','How to exit')
-  add(d,'p',row.guide)
+  if(!route)add(d,'p',row.guide)
+  else add(d,'p','Review the recovery amount and simulate the current withdrawal before connecting your wallet.')
   if(row.reward_amount)add(d,'p','Rewards: '+row.reward_amount+(row.reward_status?' · '+row.reward_status:''))
   else if(row.pending_raw)add(d,'p','Pending reward in raw units: '+row.pending_raw)
   if(row.market)link(d,r.explorer+row.market,'Market ↗')
-  if(name==='StakeLand')link(d,'https://www.stakeland.com/','Open StakeLand ↗','action')
-  if(name==='Aave V3')link(d,'https://app.aave.com/','Open Aave ↗','action')
-  if(['Uniswap V2','Uniswap V3'].includes(name))link(d,'https://app.uniswap.org/positions','Open Uniswap ↗','action')
+  if(!row.candidate&&Object.hasOwn(protocolLinks,name)){
+   const [url,label]=protocolLinks[name];link(d,url,label+' ↗','action')
+  }
+  if(name==='Arbswap')add(d,'p','Use verified contract instructions rather than the old Arbswap website.','notice')
+  if(route)ExitFlow.mount(d,r,row,route)
+  else if(!row.liability&&!row.wallet_receipt)add(d,'p',row.draft?'Simulation details available; in-app signing not enabled for this route.':'No verified in-app withdrawal route yet. Use the protocol interface or verified contract instructions.','notice')
  }else add(d,'p','Token names can be forged. Verify the contract.')
- add(d,'p','Contract')
- link(d,r.explorer+row.contract,row.contract+' ↗')
+ const contract=add(d,'details','','contract-details')
+ add(contract,'summary','Contract address')
+ link(contract,r.explorer+row.contract,row.contract+' ↗')
  if(row.protocol==='StakeLand')add(d,'p',row.usd?'Estimate using the MEME quote from DefiLlama. Rewards excluded.':'Fresh USD price unavailable.')
  if(row.reason)add(d,'p',row.reason,'warn')
  if(row.draft)add(d,'p','Simulation only. Nothing was sent. Check the recipient and balance changes independently.','warn')

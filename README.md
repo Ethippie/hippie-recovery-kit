@@ -41,11 +41,34 @@ Fuel checks the verified Ethereum pre-deposit proxy ledger directly and simulate
 | StakingRewards | Manually provided contracts and up to 80 historical contract candidates in Deep mode |
 | Myriad on Abstract | Supported USDC.e market claims and trace-based payout verification |
 
-Scanning is read-only. For the supported Arbswap route, an injected wallet can submit user-confirmed transactions directly. The Python server never signs or broadcasts transactions. Other successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.
+Scanning is read-only. For explicitly supported recovery routes, an injected wallet can submit user-confirmed transactions directly. The Python server never signs or broadcasts transactions. Other successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.
 
 The selected aToken addresses, underlying assets and decimals in `aave.json` come from [Aave Address Book](https://github.com/bgd-labs/aave-address-book/tree/main/src). A supply balance is not a withdrawal guarantee. See [Aave withdrawals](https://aave.com/help/supplying/withdraw-tokens). Other supported protocols are described above. Unknown token balances may include unrecognized receipt tokens.
 
 The main scan tries independent RPC providers after connection errors and checks chain IDs. Soneium and BOB each have four built-in endpoints. A successful fallback becomes the preferred endpoint for the current scan. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
+
+## In-app recovery · verified routes
+
+Each detected position now shows whether it has a configured recovery route or requires manual review. Known protocols include curated interface/documentation links. Unknown tokens and candidates never supply transaction targets or links. The former Arbswap site is deliberately not linked.
+
+Select **Simulate withdrawal** (or **Simulate claim**) to obtain a fresh read-only quote. The supported single-call routes are:
+
+| Protocol | In-app action |
+| --- | --- |
+| StakeLand (Ethereum) | Unstake sMEME principal using an empty reward proof array; does not claim pending rewards. Check rewards first. |
+| Fuel Points Phase 1 (Ethereum) | Withdraw supported legacy deposits to the scanned owner; not FuelVM. |
+| Symbiotic (Ethereum) | Withdraw default collateral from factory-registered contracts; excludes vault epoch queues. |
+| Aave V3 | Withdraw registered supply only when the account has no debt. |
+| Sky sUSDS and Veranta avUSDC | Redeem currently available shares in the two known ERC-4626 vaults. |
+| Veranta (Base) | Claim AVNT rewards; does not unstake the principal. |
+| Stargate V1 (Avalanche) | Instant local USDC redemption from the documented pool 1; full nonzero return required. |
+| Arbswap (Arbitrum) | Existing two-step assisted exit for the WETH/USDC.e pair below. |
+
+The browser constructs the exact call from known route parameters, verifies the account and network, rechecks balances and runs a fresh wallet-RPC simulation before asking for a separate signature. No arbitrary calldata, unlimited approvals, third-party recipient or server-side signing. Quotes expire after two minutes. Review the wallet's transfer preview, network gas and any warnings. A successful call is not a guarantee of balance changes or settlement. The app records submission tracking in local storage and verifies matching transaction receipt and expected ERC-20 transfer events when possible; native ETH receipts require independent payout verification. Do not retry unknown or pending submissions.
+
+Pendle (including reward-call estimates), Euler, liquid staking queues, other LPs/farms, and Myriad can still require the official interface or manual contract review. Unknown interfaces cannot be treated as trustworthy simply because a simulated call succeeds. This is intentionally not a universal signing engine.
+
+Sources: [StakeLand unstake transaction](https://etherscan.io/tx/0x3b8d92c3de2cebddce4376e1d7304b34b082372b34d16af6a9bcc6cbed79697b), [Symbiotic contracts](https://github.com/symbioticfi/core), [Stargate V1 deployed addresses](https://stargateprotocol.gitbook.io/stargate/developers/contract-addresses/mainnet), [Stargate router](https://github.com/stargate-protocol/stargate/blob/main/contracts/Router.sol), and the registry sources above.
 
 ## Arbswap assisted exit
 

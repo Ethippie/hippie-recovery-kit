@@ -1,5 +1,5 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import discovery, portfolio, recovery
+import discovery, portfolio, recovery, exits
 import json,webbrowser,threading,sys,pathlib
 from engine import CHAINS,Network,split,fetch
 ROOT=pathlib.Path(__file__).parent
@@ -14,10 +14,10 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data if isinstance(data,bytes) else json.dumps(data).encode())
     def do_GET(self):
-        if self.headers.get('Host')!=HOST or self.path not in ('/','/ui.js','/recovery.js'):return self.send({},404)
-        self.send((ROOT/('index.html' if self.path=='/' else self.path[1:])).read_bytes(),200,'text/html' if self.path=='/' else 'text/javascript')
+        if self.headers.get('Host')!=HOST or self.path not in ('/','/ui.js','/recovery.js','/exits.js','/aave.json'):return self.send({},404)
+        self.send((ROOT/('index.html' if self.path=='/' else self.path[1:])).read_bytes(),200,'text/html' if self.path=='/' else 'application/json' if self.path=='/aave.json' else 'text/javascript')
     def do_POST(self):
-        if self.path not in ('/scan','/related','/arbswap-exit','/arbswap-receipt') or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
+        if self.path not in ('/scan','/related','/arbswap-exit','/arbswap-receipt','/exit-quote','/exit-receipt') or self.headers.get('Host')!=HOST or self.headers.get('Origin')!='http://'+HOST or self.headers.get_content_type()!='application/json':return self.send({},403)
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<4096:raise ValueError()
@@ -37,6 +37,14 @@ class Handler(BaseHTTPRequestHandler):
                 result=recovery.verify_receipt(network,a,tx_hash)
             elif self.path=='/arbswap-exit':
                 result=portfolio.arbswap_exit(network,a)
+            elif self.path=='/exit-receipt':
+                result=exits.receipt(network,a,d['hash'],d['tx'],d['asset'],d['expected_raw'])
+            elif self.path=='/exit-quote':
+                contract,=split(d['contract'],1)
+                asset=d.get('asset')
+                if asset is not None and asset!=portfolio.ZERO:
+                    asset,=split(asset,1)
+                result=exits.quote(network,a,d['route'],contract,asset)
             elif self.path=='/related':
                 result=discovery.related(network,a,fetch)
             else:

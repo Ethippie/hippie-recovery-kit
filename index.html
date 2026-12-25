@@ -20,9 +20,64 @@ select{font:inherit;color:inherit;padding:9px 16px;border:1px solid #bec9bd;bord
 .field code{display:block;user-select:all}.field button{padding:6px 10px;font-size:12px}
 .exit .notice{background:#ffefd6}.exit a{display:inline-block;margin:4px 0}
 .wallet-recovery{border-top:1px solid #d5dacd;margin-top:12px;padding-top:12px}.wallet-recovery input{width:100%;padding:10px;border:1px solid #bccaba;border-radius:8px}.wallet-status{overflow-wrap:anywhere}
+
+/* Calm recovery workspace: strong hierarchy, readable financial data. */
+:root{color-scheme:light;--ink:#172a23;--muted:#607269;--line:#dce4db;--accent:#d9f995;--surface:#fff}
+body{background:#f3f5ef;color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;padding:0 36px 56px}
+header{border:0;padding:24px 0 18px}
+b.logo{font:800 22px/1.2 system-ui;letter-spacing:-.07em}
+header .tag{background:none;border:1px solid #c9d6c6;color:#415c4a;font:600 11px/1.4 system-ui;letter-spacing:.08em}
+.hero{background:#153a2b;color:#f5f8ee;border-radius:26px;padding:38px 40px 36px;margin:6px 0 24px;position:relative;overflow:hidden}
+.hero h1{font:750 clamp(36px,6vw,62px)/1.04 system-ui;letter-spacing:-.06em;margin:8px 0 12px;max-width:800px}
+.hero p{color:#cbd9c7;max-width:650px;font-size:16px;margin:0}
+.hero .eyebrow{color:#d9f995;font-weight:650;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+form,article{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 6px #19342306;padding:25px;margin:16px 0}
+form label b{font-size:14px}
+textarea,select{background:#f7f9f5;border:1px solid #cad7ca;border-radius:10px}
+textarea{min-height:44px}
+textarea:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #78a85d;outline-offset:3px}
+#nets{gap:7px;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));margin:12px 0 24px}
+#nets label{font-size:13px;border-radius:9px;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:9px 10px}
+#nets label:has(:checked){background:#e8f4dc;border-color:#c5dabb}
+button{background:#193b2b;color:white;border:1px solid transparent;letter-spacing:-.015em;border-radius:10px}
+button:hover{background:#305e44}
+#run{background:var(--accent);color:#152f20;font-weight:750;padding:15px 26px;border-color:#c9e682}
+#run:hover{background:#c9ed7d}
+.action{background:#fff;color:#245844;border:1px solid #cdd9ce;font-size:13px;font-weight:650;margin:4px 8px 4px 0}
+.action:hover{background:#f0f7e9}
+article h2{font-size:22px;letter-spacing:-.035em;font-weight:750}
+article>small{display:block;color:var(--muted);margin:7px 0}
+article .balance{background:#f3f7f0;border:1px solid #e2e9df;border-radius:14px;color:#51655a;font-size:13px}
+article .balance strong{font:700 26px/1.35 system-ui;color:var(--ink);letter-spacing:-.04em}
+article h3{margin:18px 0 10px}
+.position-card{border:1px solid #dfe7dd;border-radius:13px;margin:9px 0;padding:13px 15px;background:#fcfdfb}
+.position-card[open]{background:white;border-color:#bdcdbb}
+.position-summary{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) max-content;gap:12px;align-items:center;list-style:none;padding-right:2px}
+.position-summary::-webkit-details-marker{display:none}
+.position-summary::after{content:'+';grid-column:4;color:#526d5b;font-weight:700}
+.position-card[open]>.position-summary::after{content:'−'}
+.position-summary strong{font-size:15px;display:block;font-weight:700;letter-spacing:-.02em}
+.position-summary .asset-label{font:12px/1.45 system-ui;color:var(--muted);margin:3px 0 0;overflow-wrap:anywhere}
+.position-value{text-align:right}
+.position-summary .position-chip{font:650 11px/1.2 system-ui;color:#5d6b61;background:#eef0ec;border:1px solid #e0e5df;padding:6px 9px;border-radius:99px;margin:0;white-space:nowrap}
+.position-summary .route-available{background:#e4f6d5;color:#2e5b3a;border-color:#cce6bf}
+.position-status{margin:14px 0 9px;font-size:12px!important;font-weight:650;color:#53705b}
+article details.contract-details{border:0;margin-top:8px;padding:0}
+article details.contract-details summary{font-size:12px}
+.exit{background:#f0f7e9;border:1px solid #d6e8cd;border-radius:13px;padding:18px;margin:12px 0}
+.exit h3{font-size:17px;font-weight:750}
+.exit p{margin:8px 0;line-height:1.55}
+.exit .line{justify-content:flex-start;gap:8px}
+.exit button{background:#193b2b}
+.recovery-panel .notice{font-size:13px}
+.notice{border:1px solid #f1dfbd;background:#fff7e7;color:#785019}
+#status{font-weight:650}
+#save{font-size:13px;padding:9px 14px}
+@media(max-width:650px){main{padding:0 13px 30px}.hero{padding:25px;border-radius:18px}form,article{padding:16px}.position-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 16px;gap:7px}.position-summary .position-chip{grid-column:1/3;justify-self:start;margin-top:2px}.position-summary::after{grid-column:3;grid-row:1}.position-value strong{font-size:14px}#nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<main><header><b class="logo">☮ Hippie</b><span class="tag">SCAN &amp; RECOVER</span></header>
-<h1>DeFi Recovery Kit</h1><p>Find DeFi deposits and recover supported positions. Scan any public address without connecting a wallet.</p>
+<main><header><b class="logo">☮ Hippie</b><span class="tag">READ-ONLY SCAN</span></header>
+<div class="hero"><div class="eyebrow">DeFi Recovery Kit</div><h1>Dead protocols.<br>Live funds.</h1><p>Find forgotten DeFi positions and recover supported funds. Scan any public address without connecting a wallet.</p></div>
 <form><label for="wallets"><b>Public wallet addresses</b></label><textarea id="wallets" rows="2" placeholder="0x…  ·  One address per line, up to 100" autocomplete="off" spellcheck="false"></textarea>
 <label for="agw"><b id="agwlabel">Abstract Global Wallet (optional)</b></label><textarea id="agw" rows="1" placeholder="0x…" autocomplete="off" spellcheck="false"></textarea><p id="agwhint">Abstract checks registered wallets found through transfers and delegation. Add your portal address if known.</p><div class="line"><label for="mode"><b id="modeTitle">Scan mode</b></label><select id="mode"><option value="quick">Quick scan</option><option value="deep" selected>Deep scan (recommended)</option></select></div><p id="modehint"></p>
 <div class="line"><b id="chains">Networks</b><button type="button" class="alt" id="all">Select all</button></div><div id="nets"></div>
@@ -31,4 +86,4 @@ select{font:inherit;color:inherit;padding:9px 16px;border:1px solid #bec9bd;bord
 <div class="line"><button id="run">Scan wallets →</button><button type="button" id="stop" hidden>Stop</button></div></form>
 <div class="line"><b id="status" role="status"></b><button hidden id="save">Export JSON ↓</button></div><progress hidden></progress><aside></aside><section></section>
 <footer>Coverage is partial. An empty scan cannot rule out other funds. A successful simulation does not guarantee a safe transaction or payout. Always verify contracts, recipients and expected balance changes.</footer></main>
-<script src="/recovery.js"></script><script src="/ui.js"></script></html>
+<script src="/recovery.js"></script><script src="/exits.js"></script><script src="/ui.js"></script></html>
