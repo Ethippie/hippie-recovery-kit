@@ -43,7 +43,7 @@ Scanning is read-only. For the supported Arbswap route, an injected wallet can s
 
 The selected aToken addresses, underlying assets and decimals in `aave.json` come from [Aave Address Book](https://github.com/bgd-labs/aave-address-book/tree/main/src). A supply balance is not a withdrawal guarantee. See [Aave withdrawals](https://aave.com/help/supplying/withdraw-tokens). Other supported protocols are described above. Unknown token balances may include unrecognized receipt tokens.
 
-The main scan retries an alternate RPC after provider errors and checks chain IDs. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
+The main scan tries independent RPC providers after connection errors and checks chain IDs. Soneium and BOB each have four built-in endpoints. A successful fallback becomes the preferred endpoint for the current scan. Custom RPC overrides are exclusive. The Myriad subscan uses its own Abstract RPC path. Index fallbacks check alternate token balances on Blockscout-style networks, then up to 1,000 or 100 recent blocks. The scan inspects at most 100 token candidates per address and chain, prioritizing manual and known contracts.
 
 ## Arbswap assisted exit
 

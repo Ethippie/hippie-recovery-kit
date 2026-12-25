@@ -48,6 +48,15 @@ MORE={
 }
 CHAINS.update({i:m[:4] for i,m in MORE.items()})
 BACKUPS.update({i:m[4] for i,m in MORE.items()})
+# Independent public providers, checked against the expected chain ID before use.
+# Soneium: https://docs.soneium.org/docs/builders/sfa
+# BOB: https://chainlist.org/chain/60808
+RPC_POOL = {
+    1868: ('soneium-rpc.publicnode.com', 'rpc.soneium.org',
+           'soneium.drpc.org', '1868.rpc.thirdweb.com'),
+    60808: ('rpc.gobob.xyz', '60808.rpc.thirdweb.com',
+            'bob.rpc.sentio.xyz', 'rpc.swiftnodes.io/rpc/bob'),
+}
 ROUTES={
 1:('5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f','7a250d5630b4cf539739df2c5dacb4c659f2488d'),
 10:('0c3c1c532f1e39edf36be9fe0be1410313e074bf','4a7b5da61326a6379179b40d00f57e5bbdc962c2'),
@@ -82,7 +91,7 @@ class Network:
         self.i=i
         self.name,self.host,self.index,self.explorer=CHAINS[i]
         override = os.getenv('RPC_'+str(i))
-        self.urls = [override] if override else ['https://'+self.host, 'https://'+BACKUPS[i]]
+        self.urls = [override] if override else ['https://'+host for host in RPC_POOL.get(i,(self.host,BACKUPS[i]))]
         self.lock = Lock()
         self.current = 0
         self.verified = False
@@ -114,37 +123,43 @@ class Network:
     def rpc(self, m, p):
         if m not in ('eth_chainId','eth_blockNumber','eth_getBalance','eth_call','eth_getLogs','eth_estimateGas','eth_gasPrice','eth_getTransactionReceipt','eth_getTransactionByHash'):
             raise ValueError('Read only')
-        # A failed log range should not disable an otherwise healthy endpoint.
-        tried = set()
-        while True:
-            with self.lock:
-                idx = self.current
-                if idx in tried:
-                    idx = next(j for j in range(len(self.urls)) if j not in tried)
-                verified = idx == self.current and self.verified
-            tried.add(idx)
+        # Snapshot the current preference. Each attempt is independent and
+        # a successful fallback is promoted only after the method succeeds.
+        # Log-range limits must not displace an otherwise healthy endpoint.
+        with self.lock:
+            first, verified = self.current, self.verified
+        errors = []
+        last_error = None
+        for offset in range(len(self.urls)):
+            idx = (first + offset) % len(self.urls)
             url = self.urls[idx]
             try:
-                if not verified:
+                if not (idx == first and verified):
                     if int(self.request(url,'eth_chainId',[]),16) != self.i:
                         raise ValueError('Wrong chain ID')
-                    with self.lock:
-                        if idx == self.current:
-                            self.verified = True
-                return self.request(url,m,p)
+                result = self.request(url,m,p)
+                with self.lock:
+                    if m != 'eth_getLogs' or self.current == idx:
+                        self.current = idx
+                        self.verified = True
+                return result
             except RuntimeError:
                 raise
             except Exception as exc:
-                if len(tried) == len(self.urls):
-                    if 'CERTIFICATE_VERIFY_FAILED' in str(exc):
-                        raise ConnectionError('TLS certificate check failed. Install certifi with python3 -m pip install -U certifi and restart.') from exc
-                    reason = str(exc) if isinstance(exc, ValueError) else 'HTTP '+str(getattr(exc,'code','unavailable'))
-                    raise ConnectionError(f'{m} failed ({reason}). Retry or set RPC_{self.i}.') from exc
-                if m != 'eth_getLogs':
-                    with self.lock:
-                        if idx == self.current:
-                            self.current = 1 - idx
-                            self.verified = False
+                last_error = exc
+                if 'CERTIFICATE_VERIFY_FAILED' in str(exc):
+                    reason = 'TLS certificate check failed'
+                elif isinstance(exc, ValueError):
+                    reason = str(exc)[:40]
+                elif getattr(exc,'code',None):
+                    reason = 'HTTP '+str(exc.code)
+                else:
+                    reason = 'unavailable'
+                errors.append(reason)
+        if all(e == 'TLS certificate check failed' for e in errors):
+            raise ConnectionError('TLS certificate check failed. Install certifi with python3 -m pip install -U certifi and restart.') from last_error
+        reasons = ', '.join(dict.fromkeys(errors))
+        raise ConnectionError(f'{m} failed on {len(errors)} RPC(s) ({reasons}). Retry or set RPC_{self.i}.') from last_error
 
     def call(self,c,d,a=None):
         tx={'to':c,'data':'0x'+d}
