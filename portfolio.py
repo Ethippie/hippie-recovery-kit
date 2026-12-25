@@ -51,6 +51,19 @@ REG=json.loads(Path(__file__).with_name('networks.json').read_text())
 FACTORY='0xd394e9cc20f43d2651293756f8d320668e850f1b'
 CHEF='0x41210a7c9853da7a65cad516c32c25fa5c7eb0b0'
 VERANTA='0x944766f715b51967e56afde5f0aa76ceacc9e7f9'
+VERANTA_STAKING='0xd546040f08e6b3a4f1d21683b9bd9935d73bd9e9'
+AVNT='0x696f9436b67233384889472cd7cd58a6fb5df4f1'
+# Symbiotic DefaultCollateralFactory and VaultFactory on Ethereum.
+# https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/symbiotic/index.js
+SYMBIOTIC_COLLATERAL='0x1bc8fcfbe6aa17e4a7610f51b888f34583d202ec'
+SYMBIOTIC_VAULTS='0xaeb6bdd95c502390db8f52c8909f703e9af6a346'
+# Liquid staking receipts, not an additional balance on top of wallet holdings.
+LIQUID_STAKING={
+    '0x35fa164735182de50811e8e2e824cfb9b6118ac2':('ether.fi','eETH'),
+    '0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee':('ether.fi','weETH'),
+    '0xae7ab96520de3a18e5e111b5eaab095312d7fe84':('Lido','stETH'),
+    '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0':('Lido','wstETH'),
+}
 # Fuel Points Phase 1 pre-deposit proxy (Ethereum L1).
 # https://paragraph.com/@fuel-labs-2/introducing-the-fuel-points-program
 # https://github.com/FuelLabs/verified-assets/blob/main/ASSETS.md (Ethereum L1)
@@ -180,6 +193,7 @@ def farm(n,a,c,name,notes,rows,report,ids=None):
         entry=row(name,c,title,amount,'Staked balance. Review pool rules, locks and rewards before unstaking. No transaction prepared.',pool_id=i,lp_token=token,staked_raw=str(v[0]))
         if ids is not None:
             entry['status']='Unverified farm interface'
+            entry['candidate']=True
         rows.append(entry)
         reward=batch(n,[(c,s+word(i)+pad(a)) for s in ('2f607fdd','4e86b808','c4a27f54','98969e82')],notes)
         for x in reward:
@@ -248,26 +262,173 @@ def indexed(wallet,minute,fetch):
     return fetch(PENDLE+'dashboard/positions/database/'+wallet)['positions']
 
 
-def pendle(n,a,notes,rows,fetch,report):
+def pendle(n,a,notes,rows,fetch,report,deep=False):
     count=0
     for chain in indexed(a,int(time.time()/120),fetch):
         if int(chain['chainId'])!=n.i:
             continue
-        for pos in chain['openPositions'][:50]:
-            market=address(pos['marketId'].split('-')[-1])
+        candidates=chain.get('openPositions',[])
+        if deep:
+            candidates=candidates+chain.get('closedPositions',[])[:20]
+        markets=list(dict.fromkeys(address(str(p.get('marketId','')).split('-')[-1])
+                                    for p in candidates))
+        if len(markets)>50:
+            notes.append('Pendle discovery limited to 50 indexed markets.')
+        for market in markets[:50]:
             if not market:
                 continue
-            sy,pt,yt=map(addr,n.call(market,'2c8ce6bc'))
-            held=balances(n,a,[market,pt,yt,sy],notes)
-            count+=1
-            if not held:
-                notes.append('Pendle index position not confirmed by wallet balances.')
-            for t,kind in [(market,'LP'),(pt,'PT'),(yt,'YT'),(sy,'SY')]:
-                if not held.get(t) or any(x['contract']==t for x in rows):
-                    continue
-                rows.append(row('Pendle V2',t,kind+' · '+n.symbol(pt),n.amount(t,held[t])+' '+kind,
-                                'Check market expiry and available redemption in Pendle. No exit simulated.',market=market,raw=str(held[t])))
+            def check():
+                nonlocal count
+                sy,pt,yt=map(addr,n.call(market,'2c8ce6bc'))
+                held=balances(n,a,[market,pt,yt,sy],notes)
+                count+=1
+                guide='Check market expiry and available redemption in Pendle. No exit simulated.'
+                lp=None
+                for t,kind in [(market,'LP'),(pt,'PT'),(yt,'YT'),(sy,'SY')]:
+                    if not held.get(t) or any(x['contract']==t for x in rows):
+                        continue
+                    item=row('Pendle V2',t,kind+' · '+n.symbol(pt),
+                             n.amount(t,held[t])+' '+kind,guide,market=market,raw=str(held[t]))
+                    rows.append(item)
+                    if kind=='LP':
+                        lp=item
+                if lp:
+                    def underlying():
+                        state=n.call(market,'794052f3'+word(0))
+                        total_pt,total_sy,total_lp=state[:3]
+                        if not total_lp or held[market]>total_lp or min(total_pt,total_sy)<0:
+                            raise ValueError('Invalid market state')
+                        pt_share=total_pt*held[market]//total_lp
+                        sy_share=total_sy*held[market]//total_lp
+                        asset=sy
+                        sy_name=n.symbol(sy)
+                        # Preview conversion to the yield token when supported.
+                        try:
+                            token=addr(n.value(sy,'76d5de85'))
+                            converted=n.value(sy,'cbe52ae3'+pad(token)+word(sy_share))
+                            if converted>0:
+                                asset,sy_share,sy_name=token,converted,n.symbol(token)
+                        except Exception:
+                            pass
+                        parts=[n.amount(pt,pt_share)+' '+n.symbol(pt),
+                               n.amount(asset,sy_share)+' '+sy_name]
+                        lp.update(amount=' + '.join(parts),parts=parts,tokens=[pt,asset],
+                                  underlying_estimate=True,status='Estimated LP share')
+                    attempt(notes,'Pendle LP share',underlying)
+                if lp or deep:
+                    def rewards():
+                        tokens=array(n.call(market,'c4f59f9b'))
+                        if not tokens:
+                            return
+                        values=n.call(market,'9262187b'+pad(a),a)
+                        if values[:2]!=[32,len(tokens)] or len(values)!=2+len(tokens):
+                            raise ValueError('Invalid reward result')
+                        rewards=[dict(token=t,amount=n.amount(t,v)+' '+n.symbol(t),raw=str(v))
+                                 for t,v in zip(tokens,values[2:]) if v>0]
+                        if not rewards:
+                            return
+                        target=lp
+                        if target is None:
+                            target=row('Pendle V2',market,'Rewards',
+                                       ' + '.join(x['amount'] for x in rewards),guide,market=market)
+                            rows.append(target)
+                        target['rewards']=rewards
+                        target['reward_amount']=' + '.join(x['amount'] for x in rewards)
+                        target['reward_status']='Reward call returned amounts · payout unverified'
+                    attempt(notes,'Pendle rewards',rewards)
+            attempt(notes,'Pendle market',check)
     report['Pendle markets']=count
+
+
+def registry_entities(n,factory,notes,report,label,limit):
+    count=n.value(factory,'5cd8b15e')
+    if count>limit:
+        notes.append(f'{label} limited to {limit}/{count} entries.')
+    values=batch(n,[(factory,'b42ba2a2'+word(i)) for i in range(min(count,limit))],notes)
+    result=[]
+    for v in values:
+        if v and len(v)==1 and 0<v[0]<2**160:
+            result.append(addr(v[0]))
+    report[label]=len(result)
+    if len(result)!=min(count,limit):
+        notes.append(label+' registry incomplete.')
+    return result
+
+
+def symbiotic(n,a,notes,rows,report,deep):
+    def collateral():
+        entities=registry_entities(n,SYMBIOTIC_COLLATERAL,notes,report,'Symbiotic collateral contracts',300)
+        for c,b in balances(n,a,entities,notes).items():
+            def add():
+                asset=addr(n.value(c,'38d52e0f')); symbol=n.symbol(asset)
+                rows.append(row('Symbiotic',c,'Default collateral · '+symbol,
+                                n.amount(asset,b)+' '+symbol,
+                                'Check collateral withdrawal rules in Symbiotic. No exit simulated.',
+                                tokens=[asset],raw=str(b)))
+            attempt(notes,'Symbiotic collateral details',add)
+    attempt(notes,'Symbiotic collateral registry',collateral)
+    if deep:
+        def vaults():
+            entities=registry_entities(n,SYMBIOTIC_VAULTS,notes,report,'Symbiotic vault contracts',500)
+            results=batch(n,[(c,'59f769a9'+pad(a)) for c in entities],notes)
+            for c,b in zip(entities,results):
+                if not b or len(b)!=1 or not b[0]:
+                    continue
+                def add():
+                    asset=addr(n.value(c,'d8dfeb45')); symbol=n.symbol(asset)
+                    rows.append(row('Symbiotic',c,'Active vault deposit · '+symbol,
+                                    n.amount(asset,b[0])+' '+symbol,
+                                    'Review vault epochs, queued withdrawals and slashing. No exit simulated.',
+                                    tokens=[asset],raw=str(b[0])))
+                attempt(notes,'Symbiotic vault details',add)
+            # Newer vaults expose ERC-4626 shares instead of activeBalanceOf.
+            newer=[c for c,b in zip(entities,results) if b is None]
+            for c,b in balances(n,a,newer,notes).items():
+                def add():
+                    asset=addr(n.value(c,'38d52e0f'))
+                    assets=n.value(c,'07a2d13a'+word(b))
+                    symbol=n.symbol(asset)
+                    rows.append(row('Symbiotic',c,'Vault · '+symbol,
+                                    n.amount(asset,assets)+' '+symbol,
+                                    'Review vault epochs, queued withdrawals and slashing. No exit simulated.',
+                                    tokens=[asset],shares_raw=str(b),underlying_raw=str(assets)))
+                attempt(notes,'Symbiotic ERC-4626 vault details',add)
+        attempt(notes,'Symbiotic vault registry',vaults)
+
+
+def veranta_staking(n,a,notes,rows,report):
+    held,total,stored=batch(n,[(VERANTA_STAKING,s) for s in
+                               ('70a08231'+pad(a),'18160ddd','7e90d7ef'+pad(a))],notes)
+    if any(v is None or len(v)!=1 for v in (held,total,stored)):
+        notes.append('Veranta staking ledger incomplete.')
+    stake=held[0] if held and len(held)==1 else 0
+    rewards=stored[0] if stored and len(stored)==1 else 0
+    if held and total and len(held)==len(total)==1:
+        pending=batch(n,[(VERANTA_STAKING,'c4b3f43a'+pad(a)+word(stake)+word(total[0]))],notes)[0]
+        if pending and len(pending)==1:
+            rewards+=pending[0]
+            report['Veranta pending rewards']=True
+        else:
+            notes.append('Veranta newly accrued rewards unavailable.')
+    if stake or rewards:
+        parts=([units(stake,18)+' AVNT'] if stake else [])+([units(rewards,18)+' AVNT rewards'] if rewards else [])
+        item=row('Veranta',VERANTA_STAKING,'Staking and rewards',' + '.join(parts),
+                 'Check unstaking and claim rules in Veranta. No exit simulated.',
+                 tokens=[AVNT]*len(parts),parts=parts,staked_raw=str(stake),pending_raw=str(rewards))
+        if rewards:
+            item['reward_amount']=units(rewards,18)+' AVNT'
+            item['reward_status']='Estimated accrued rewards · payout unverified'
+        rows.append(item)
+    report['Veranta staking']=sum(v is not None and len(v)==1 for v in (held,total,stored))
+
+
+def liquid_staking(n,a,notes,rows,report):
+    for c,b in balances(n,a,list(LIQUID_STAKING),notes).items():
+        name,symbol=LIQUID_STAKING[c]
+        rows.append(row(name,c,'Liquid staking · '+symbol,units(b,18)+' '+symbol,
+                        'Receipt token already held in the wallet, not an additional deposit. Review redemption rules and liquidity. No exit simulated.',
+                        tokens=[c],raw=str(b),wallet_receipt=True))
+    report['Liquid staking receipts']=len(LIQUID_STAKING)
 
 
 def fuel_predeposits(n,a,notes,rows,report):
@@ -326,12 +487,15 @@ def classify(n,a,market,notes,deep,fetch):
                                 'Check health factor and repayment requirements.',liability=True))
     jobs=[]
     if n.i==1:
-        jobs.append(('Fuel',lambda:fuel_predeposits(n,a,notes,rows,report)))
+        jobs.extend([('Fuel',lambda:fuel_predeposits(n,a,notes,rows,report)),
+                     ('Symbiotic',lambda:symbiotic(n,a,notes,rows,report,deep)),
+                     ('Liquid staking',lambda:liquid_staking(n,a,notes,rows,report))])
     if n.i==42161:
         jobs.extend([('Arbswap',lambda:known.update(arbswap(n,a,notes,report))),
                      ('Arbswap farms',lambda:farm(n,a,CHEF,'Arbswap',notes,rows,report))])
     if n.i==8453:
-        jobs.append(('Veranta',lambda:known.update(balances(n,a,[VERANTA],notes))))
+        jobs.extend([('Veranta vault',lambda:known.update(balances(n,a,[VERANTA],notes))),
+                     ('Veranta staking',lambda:veranta_staking(n,a,notes,rows,report))])
     if market:
         jobs.append(('Aave',aave))
     if r.get('pools'):
@@ -349,7 +513,7 @@ def classify(n,a,market,notes,deep,fetch):
     if r.get('euler'):
         jobs.append(('Euler',lambda:euler(n,a,r,notes,rows,report,deep)))
     if n.i in SLUG or deep:
-        jobs.append(('Pendle',lambda:pendle(n,a,notes,rows,fetch,report)))
+        jobs.append(('Pendle',lambda:pendle(n,a,notes,rows,fetch,report,deep)))
     with ThreadPoolExecutor(5) as pool:
         futures=[pool.submit(attempt,notes,label,fn) for label,fn in jobs]
         for future in futures:
@@ -439,6 +603,37 @@ def history_farms(n,a,history,notes,rows,report):
             break
         seen.add(c)
         attempt(notes,'Farm interface',lambda:farm(n,a,c,'Possible farm',notes,rows,report,entry['pids']))
+
+
+def history_staking(n,a,history,notes,rows,report,skip=()):
+    """Candidate discovery only. Unknown contracts may implement misleading methods."""
+    seen=set(skip)|{x['contract'] for x in rows}
+    contracts=list(dict.fromkeys(x['contract'] for x in history
+                                 if address(x['contract']) and x['contract'] not in seen))
+    if len(contracts)>80:
+        notes.append('Staking interface discovery limited to 80 historical contracts.')
+    contracts=contracts[:80]
+    probes=batch(n,[(c,s) for c in contracts for s in ('72f702f3','d1af0c7d')],notes)
+    candidates=[]
+    for i,c in enumerate(contracts):
+        t,r=probes[2*i:2*i+2]
+        if all(v and len(v)==1 and 0<v[0]<2**160 for v in (t,r)):
+            candidates.append((c,addr(t[0]),addr(r[0])))
+    values=batch(n,[(c,s+pad(a)) for c,_,_ in candidates for s in ('70a08231','008cc262')],notes)
+    for i,(c,t,r) in enumerate(candidates):
+        b,e=values[2*i:2*i+2]
+        if not all(v and len(v)==1 for v in (b,e)) or not (b[0] or e[0]):
+            continue
+        def add():
+            parts=[n.amount(token,v)+' '+n.symbol(token)+suffix
+                   for token,v,suffix in ((t,b[0],' staked'),(r,e[0],' earned')) if v]
+            item=row('Possible staking',c,'Historical staking contract',' + '.join(parts),
+                     'Unverified interface. Confirm the protocol and token addresses independently. No exit simulated.',
+                     candidate=True,staked_raw=str(b[0]),pending_raw=str(e[0]),tokens=[t,r])
+            item['status']='Unverified staking interface'
+            rows.append(item)
+        attempt(notes,'Historical staking details',add)
+    report['Historical staking interfaces']=len(contracts)
 
 
 def record(out,c,label,data):

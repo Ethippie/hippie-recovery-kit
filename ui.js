@@ -6,7 +6,7 @@ const add=(el,tag,text='',cls='')=>{
 }
 for(const [id,name] of networks){
  const label=add($('#nets'),'label'), box=add(label,'input')
- box.type='checkbox';box.value=id;box.checked=[1,42161,43114,5000,534352,8453,2741,130].includes(id);label.append(' '+name)
+ box.type='checkbox';box.value=id;box.checked=true;label.append(' '+name)
 }
 const boxes=[...document.querySelectorAll('#nets input')]
 function update(){ $('#all').textContent=boxes.every(b=>b.checked)?'Clear all':'Select all' }
@@ -21,7 +21,7 @@ function link(el,url,name,cls=''){const l=add(el,'a',name,cls);l.href=url;l.targ
 const mode=$('#mode')
 function describe(){
  $('#modehint').textContent=mode.value==='deep'?
- 'Includes Quick checks, history, NFT ownership, Euler vaults and farm candidates. May take several minutes.':
+ 'Includes direct checks, wallet history, liquidity pools, staking candidates, rewards and NFTs. May take several minutes. Coverage is not exhaustive.':
  'Direct protocol checks. For other tokens and older deposits, use Deep scan.'
 }
 mode.onchange=describe
@@ -41,7 +41,8 @@ function position(el,r,row){
  }else if(row.kind!=='Token'){
   add(d,'b','How to exit')
   add(d,'p',row.guide)
-  if(row.pending_raw)add(d,'p','Pending reward in raw units: '+row.pending_raw)
+  if(row.reward_amount)add(d,'p','Rewards: '+row.reward_amount+(row.reward_status?' · '+row.reward_status:''))
+  else if(row.pending_raw)add(d,'p','Pending reward in raw units: '+row.pending_raw)
   if(row.market)link(d,r.explorer+row.market,'Market ↗')
   if(name==='StakeLand')link(d,'https://www.stakeland.com/','Open StakeLand ↗','action')
   if(name==='Aave V3')link(d,'https://app.aave.com/','Open Aave ↗','action')
@@ -70,8 +71,8 @@ function render(r){
   add(el,'p','Network unavailable. Retry later or use another RPC.','notice')
   add(el,'p',r.error,'warn');return
  }
- const positions=r.rows.filter(x=>x.kind!=='Token'&&!x.liability&&x.status!=='Unverified farm interface'), tokens=r.rows.filter(x=>x.kind==='Token')
- const other=r.rows.filter(x=>x.liability||x.status==='Unverified farm interface')
+ const positions=r.rows.filter(x=>x.kind!=='Token'&&!x.liability&&!x.candidate&&x.status!=='Unverified farm interface'), tokens=r.rows.filter(x=>x.kind==='Token')
+ const other=r.rows.filter(x=>x.liability||x.candidate||x.status==='Unverified farm interface')
  add(head,'span','Positions'+' · '+positions.length,'tag')
  link(el,r.explorer+r.wallet,r.wallet+' ↗')
  const balance=add(el,'div','In wallet · excludes deposits','balance')
@@ -91,13 +92,13 @@ function render(r){
  if(!positions.length)add(el,'p','No confirmed positions in supported checks. Other deposits may exist.')
  for(const row of positions)position(el,r,row)
  for(const x of other){
-  add(el,'h3',x.liability?'Debt':'Possible farm · verify manually')
+  add(el,'h3',x.liability?'Debt':'Possible position · verify manually')
   position(el,r,x)
  }
  if(r.indexed?.length){
-  const feed=add(el,'details')
+  const feed=add(el,'details');feed.open=true
   add(feed,'summary','DeBank · '+r.indexed.length)
-  add(feed,'p','External estimates may overlap with the balances above.')
+  add(feed,'p','External index results are not independently verified and may overlap with positions above.')
   for(const x of r.indexed){
    add(feed,'b',x.name+' · '+x.type+(Number.isFinite(x.net_usd)?' ≈ $'+x.net_usd.toFixed(4):''))
    add(feed,'p',x.assets.map(t=>t.type+' '+t.amount+' '+t.symbol).join(' · '))
@@ -110,6 +111,7 @@ function render(r){
  if(r.history?.length){const d=add(el,'details');add(d,'summary','Past contract interactions (not confirmed deposits)'+' · '+r.history.length);for(const x of r.history){const p=add(d,'p',x.label+' · ');link(p,r.explorer+x.contract,x.contract)}}
  if(r.myriad)add(el,'p','Myriad · '+r.myriad.candidate_markets+' markets checked · '+r.myriad.confirmed_payout+' USDC.e traced in simulation')
  add(el,'small','Token checks'+' '+r.checked+'/'+r.contracts+' · Block '+r.block+(r.backup?' · Backup RPC':''))
+ if(r.index_enabled===false)add(el,'small','Optional DeBank index not enabled on this network. Direct checks still run.')
  if(r.coverage)debug(el,r.coverage,'Protocol checks attempted')
  if(r.notes.length)debug(el,r.notes.join('\n'),'What was missed')
 }
@@ -136,7 +138,7 @@ form.onsubmit=async e=>{
  lock(true);$('aside').replaceChildren();$('section').replaceChildren();bar.max=tasks.length;bar.value=0;bar.hidden=false;$('#save').hidden=true
  function progress(){
   const failures=report.results.filter(r=>r.error).length
-  const matches=report.results.reduce((n,r)=>n+(r.rows||[]).filter(x=>x.kind!=='Token'&&!x.liability&&x.status!=='Unverified farm interface').length,0)
+  const matches=report.results.reduce((n,r)=>n+(r.rows||[]).filter(x=>x.kind!=='Token'&&!x.liability&&!x.candidate&&x.status!=='Unverified farm interface').length,0)
   statusText.textContent='Positions: '+matches+' · '+report.state+' · '+report.results.length+' / '+tasks.length+' · Failed '+failures
  }
 

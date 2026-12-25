@@ -183,3 +183,86 @@ class FuelPredeposit(unittest.TestCase):
     def test_other_network_ignored(self,batch):
         p.fuel_predeposits(Mock(i=8453),W,[],[],{})
         batch.assert_not_called()
+
+
+class ExpandedDiscovery(unittest.TestCase):
+    def test_symbiotic_factory_positions(self):
+        n=Mock(i=1)
+        n.value.side_effect=[2,12]
+        n.symbol.return_value='ETHFI'
+        n.amount.return_value='84'
+        rows,report,notes=[],{},[]
+        with patch.object(p,'batch',side_effect=[[[13],[14]],[[84*10**18],[0]]]):
+            p.symbiotic(n,W,notes,rows,report,False)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['amount'],'84 ETHFI')
+        self.assertEqual(rows[0]['contract'],D)
+        self.assertEqual(report['Symbiotic collateral contracts'],2)
+        self.assertNotIn('draft',rows[0])
+
+    def test_symbiotic_registry_partial_visible(self):
+        n=Mock(i=1)
+        n.value.return_value=2
+        notes=[]
+        with patch.object(p,'batch',return_value=[[13],None]):
+            self.assertEqual(p.registry_entities(n,p.SYMBIOTIC_COLLATERAL,notes,{},'Factory',2),[D])
+        self.assertTrue(notes)
+
+    def test_veranta_rewards_only(self):
+        n=Mock(i=8453)
+        rows,report=[],{}
+        with patch.object(p,'batch',side_effect=[[[0],[100],[10**18]],[[0]]]):
+            p.veranta_staking(n,W,[],rows,report)
+        self.assertEqual(rows[0]['reward_amount'],'1 AVNT')
+        self.assertEqual(rows[0]['staked_raw'],'0')
+        self.assertEqual(rows[0]['parts'],['1 AVNT rewards'])
+        self.assertNotIn('draft',rows[0])
+
+    def test_veranta_stake_plus_accrued(self):
+        rows=[]
+        n=Mock(i=8453)
+        with patch.object(p,'batch',side_effect=[[[10**18],[10**20],[2*10**18]],[[10**18]]]):
+            p.veranta_staking(n,W,[],rows,{})
+        self.assertEqual(rows[0]['parts'],['1 AVNT','3 AVNT rewards'])
+        self.assertEqual(rows[0]['tokens'],[p.AVNT,p.AVNT])
+
+    def test_liquid_staking_dust(self):
+        token=next(iter(p.LIQUID_STAKING))
+        rows=[]
+        with patch.object(p,'balances',return_value={token:1}):
+            p.liquid_staking(Mock(i=1),W,[],rows,{})
+        self.assertEqual(rows[0]['amount'],'0.000000000000000001 eETH')
+        self.assertTrue(rows[0]['wallet_receipt'])
+
+    def test_pendle_lp_share_and_rewards(self):
+        n=Mock(i=5000)
+        market=p.addr(20)
+        n.call.side_effect=[[12,13,14],[400,200,100],[32,1,15],[32,1,7]]
+        n.value.side_effect=RuntimeError()
+        n.symbol.side_effect=lambda t:'PT' if t==D else 'SY'
+        n.amount.side_effect=lambda t,v:str(v)
+        rows=[]
+        fetch=Mock(return_value={'positions':[{'chainId':5000,'openPositions':[{'marketId':'5000-'+market}]}]})
+        with patch.object(p,'balances',return_value={market:10}):
+            p.pendle(n,W,[],rows,fetch,{})
+        self.assertEqual(rows[0]['parts'],['40 PT','20 SY'])
+        self.assertEqual(rows[0]['rewards'][0]['raw'],'7')
+        self.assertNotIn('draft',rows[0])
+        self.assertEqual(n.call.call_args.args,(market,'9262187b'+p.pad(W),W))
+
+    def test_history_staking_is_only_candidate(self):
+        n=Mock(i=1)
+        n.amount.side_effect=lambda t,v:str(v)
+        n.symbol.return_value='TKN'
+        rows=[]
+        with patch.object(p,'batch',side_effect=[[[12],[13]],[[53],[10]]]):
+            p.history_staking(n,W,[{'contract':p.addr(20)}],[],rows,{})
+        self.assertTrue(rows[0]['candidate'])
+        self.assertEqual(rows[0]['status'],'Unverified staking interface')
+        self.assertNotIn('draft',rows[0])
+
+    def test_history_ordinary_contract_not_staking(self):
+        rows=[]
+        with patch.object(p,'batch',side_effect=[[None,[13]],[]]):
+            p.history_staking(Mock(i=1),W,[{'contract':p.addr(20)}],[],rows,{})
+        self.assertEqual(rows,[])

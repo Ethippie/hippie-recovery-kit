@@ -19,9 +19,9 @@ Paste public wallet addresses, choose your networks, and scan. Expand results to
 
 ## Search modes
 
-Quick checks supported contracts directly. These include StakeLand, Fuel Points Phase 1 deposits on Ethereum (ETH and 26 selected ERC-20 assets), Arbswap on Arbitrum (up to 500 pairs), selected Stargate pools and farms, Aave supplies and variable debt, Euler collateral, controllers and rEUL balances, and the Veranta avUSDC vault on Base. Pendle market candidates come from the Pendle API and are checked against portfolio token balances. Abstract also runs discovery in Quick mode.
+Quick checks supported contracts directly. These include StakeLand, Fuel Points Phase 1 deposits on Ethereum (ETH and 26 selected ERC-20 assets), Arbswap on Arbitrum (up to 500 pairs), selected Stargate pools and farms, Aave supplies and variable debt, Euler collateral, controllers and rEUL balances, Symbiotic default collateral registry, ether.fi and Lido liquid-staking receipts, and Veranta avUSDC vault and AVNT staking including rewards on Base. Pendle indexed markets are verified against token balances, with estimated LP underlying shares and independently queried market rewards. Abstract also runs discovery in Quick mode.
 
-Deep adds token and NFT discovery, history, possible farm deposits and up to 2,000 Euler vaults per supported network. Check partial scan warnings. A reward token held by the wallet may still be locked. Dollar estimates from DefiLlama use token addresses and can be missing. Historical interactions alone do not count as positions.
+Deep is the default, with all 25 networks selected. It adds token and NFT discovery, history, possible farm and StakingRewards deposits (unverified interfaces), up to 2,000 Euler vaults and up to 500 Symbiotic active vaults per supported network, and a bounded search of closed Pendle markets. Partial scan warnings and caps matter: no universal interface exists for finding every deposit, and custom contracts or unavailable indexes can be missed. Active Symbiotic vaults do not include queued withdrawals or every vault architecture. Liquid-staking receipts are wallet holdings, not extra deposits. Dollar estimates from DefiLlama use token addresses and can be missing. Historical interactions alone do not count as positions.
 
 Pendle receives the public wallet address. Optionally set DEBANK_ACCESS_KEY in your local environment for a separate DeBank Pro report on supported chains. This sends public addresses to DeBank and may consume paid API credits on each scan. External results can overlap direct checks. Keep your key out of reports and source control.
 
@@ -38,7 +38,7 @@ Fuel checks the verified Ethereum pre-deposit proxy ledger directly and simulate
 | V2 liquidity | Reserve-share estimate; simulation for configured routers with sufficient existing allowance |
 | ERC-4626 vaults | maxRedeem, previewRedeem and redeem simulation |
 | Uniswap V3 | Enumerable position NFT ownership checks on selected chains |
-| StakingRewards | Manually provided contract addresses |
+| StakingRewards | Manually provided contracts and up to 80 historical contract candidates in Deep mode |
 | Myriad on Abstract | Supported USDC.e market claims and trace-based payout verification |
 
 Scanning is read-only. For the supported Arbswap route, an injected wallet can submit user-confirmed transactions directly. The Python server never signs or broadcasts transactions. Other successful simulations may provide unsigned call data for independent review. It does not search for every smart-account relationship, bridge, lending market or custom protocol.

@@ -416,15 +416,17 @@ class Network:
             direct_rows,out['coverage'],known=portfolio.attempt(notes,'Protocol checks',direct.result,([],{},{}))
             rows.extend(direct_rows)
             out['indexed']=portfolio.attempt(notes,'DeBank',external.result,[])
+            out['index_enabled']=bool(portfolio.os.environ.get('DEBANK_ACCESS_KEY') and self.i in portfolio.DEBANK)
         if deep:
             portfolio.history_farms(self,a,history,notes,rows,out['coverage'])
+            portfolio.history_staking(self,a,history,notes,rows,out['coverage'],skip=[*stakes,*known])
         if self.i==1:
             out['stake']='unavailable'
 
         out['history']=history
         nft_contracts={x['contract'] for x in out['nfts']}
         found += [x['contract'] for x in history if x['contract'] not in (a,abstract.NATIVE,V3.get(self.i)) and x['contract'] not in nft_contracts]
-        already={r['contract'] for r in rows if r.get('contract')}
+        already={r['contract'] for r in rows if r.get('contract') and not r.get('candidate')}
         verified=known
         known=list(verified)
         def source(c):
